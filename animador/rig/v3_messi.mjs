@@ -61,18 +61,25 @@ const BAND = `<linearGradient id="bandB" x1="0" y1="0" x2="0" y2="1"><stop offse
 
 
 // ---------- cenários ----------
-const face = (M, fc, x, hy, s, o = {}) => who("front", { face: fc, armL: o.arms ?? [8, 6], armR: o.arms ?? [8, 6], handL: o.hand, handR: o.hand, headRot: o.rot ?? 0, bob: 0 }, M, x, hy + 700 * s, s, { close: true });
+const face = (M, fc, x, hy, s, o = {}) => whoV("front", { face: fc, armL: o.arms ?? [8, 6], armR: o.arms ?? [8, 6], handL: o.hand, handR: o.hand, headRot: o.rot ?? 0, bob: 0 }, M, x, hy + 700 * s, s, { close: true });
 // rua de Rosario (doodle quente)
-const NITE = `<linearGradient id="nite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#1c2a4a"/></linearGradient><rect width="1080" height="1920" fill="url(#nite)"/>`;
+// céu azul-noite da marca + poeira de luz subindo (o fundo nunca congela: pose viva sem traço tremido)
+const NITE = (l) => `<linearGradient id="nite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#1c2a4a"/></linearGradient><rect width="1080" height="1920" fill="url(#nite)"/>` + dust(l, 1150, 72);
+// pose viva: respiração (1,2% de altura, ciclo de 2,6 s, fase pela posição) + piscada de 3 quadros a cada 3 s
+let FR = 0;
+function whoV(v, pose, M, x, y, s, o) { const ph = x * 0.013, k = Math.sin((2 * Math.PI * FR) / 62 + ph), amp = Math.min(0.012, 6 / (700 * s));
+  const blink = (FR + Math.round(ph * 23)) % 72 < 3 && !(pose.face && pose.face.eyes);
+  const pz = blink ? { ...pose, face: { ...(pose.face ?? {}), eyes: "closed" } } : pose;
+  return `<g transform="translate(${f2(x)} ${f2(y)}) scale(${f2(1 - amp * 0.3 * k)} ${f2(1 + amp * k)}) translate(${f2(-x)} ${f2(-y)})">` + who(v, pz, M, x, y, s, o) + `</g>`; }
 function street(l) {
-  let s = NITE;
+  let s = NITE(l);
   for (let i = 0; i < 6; i++) s += `<rect x="${-60 + i * 200}" y="${960 + (i % 2) * 50}" width="180" height="${300 - (i % 2) * 50}" fill="${["#e9c79a", "#d8a878", "#f0d8b0"][i % 3]}" stroke="#1b1424" stroke-width="5"/><rect x="${-20 + i * 200}" y="${1040 + (i % 2) * 50}" width="50" height="70" fill="#1b1424" fill-opacity="0.7"/>`;
   s += `<rect y="1250" width="1080" height="670" fill="#2b2f3a"/><rect y="1250" width="1080" height="14" fill="#c9c2b0"/>` + Array.from({ length: 6 }, (_, i) => `<rect x="${f2(i * 200 + 40)}" y="1560" width="110" height="10" fill="#c9c2b0" fill-opacity="0.8"/>`).join("");
   return s;
 }
 // o campinho do clube visto do alambrado: a avó fica à esquerda, do lado de fora (ESPELHO: a mesma câmera em todos os jogos)
 function pitch(l, o = {}) {
-  let s = NITE + (o.dusk ? `<rect width="1080" height="1150" fill="#000" fill-opacity="0.25"/>` : "") + `<rect y="1150" width="1080" height="770" fill="#2f7a33"/>` + Array.from({ length: 6 }, (_, i) => `<rect y="${1150 + i * 130}" width="1080" height="65" fill="#3a8a3c" fill-opacity="0.5"/>`).join("") + `<rect y="1150" width="1080" height="8" fill="#f4f4f0" fill-opacity="0.9"/>`;
+  let s = NITE(l) + (o.dusk ? `<rect width="1080" height="1150" fill="#000" fill-opacity="0.25"/>` : "") + `<rect y="1150" width="1080" height="770" fill="#2f7a33"/>` + Array.from({ length: 6 }, (_, i) => `<rect y="${1150 + i * 130}" width="1080" height="65" fill="#3a8a3c" fill-opacity="0.5"/>`).join("") + `<rect y="1150" width="1080" height="8" fill="#f4f4f0" fill-opacity="0.9"/>`;
   s += `<g transform="translate(940 1250)"><rect x="-4" y="-150" width="8" height="150" fill="#f4f4f0"/><rect x="-4" y="-150" width="120" height="8" fill="#f4f4f0"/><path d="M4,-142 L110,-120 L110,0" stroke="#f4f4f0" stroke-width="2" fill="none" stroke-dasharray="8 6"/></g>`;
   return s;
 }
@@ -102,43 +109,43 @@ function shSky(l) { const len = S.ros - S.sky, u = BZ.io(clamp(l / 30)), c = cam
 // 1 · Rosario: a avó e o menino de mãos dadas a caminho do treino (RITUAL 1)
 const sw = (p) => PZ({ ...REST, footN: [X0 + 60 * Math.sin(p), 1536 - Math.max(0, 22 * Math.cos(p))], footF: [X0 - 60 * Math.sin(p), 1536 - Math.max(0, -22 * Math.cos(p))], upN: -20 * Math.sin(p), foreN: -15, upF: 20 * Math.sin(p), foreF: -15 });
 function pair(l, x, y, s) { const w = sw((2 * Math.PI * l) / 22), wk = sw((2 * Math.PI * l) / 16 + 1);
-  return who("side", { ...w, upN: 10, foreN: -10, handN: "open", face: { mouth: "smile", look: [3, 3] } }, C.celia, x, y, s) +
-    who("side", { ...wk, upF: -30, foreF: -20, face: { mouth: "smile", look: [-2, -3] } }, C.leo, x + 70 * s, y, s * 0.55); }
+  return whoV("side", { ...w, upN: 10, foreN: -10, handN: "open", face: { mouth: "smile", look: [3, 3] } }, C.celia, x, y, s) +
+    whoV("side", { ...wk, upF: -30, foreF: -20, face: { mouth: "smile", look: [-2, -3] } }, C.leo, x + 70 * s, y, s * 0.55); }
 function shRos(l) { const c = camBlock(l, S.tiny - S.ros, [{ s0: 1.0, s1: 1.05, x0: 20, x1: -20 }], 540, 1350);
   return doodle(l, c.open + street(l) + pair(l, 300 + l * 2.6, 1700, 0.95) + c.close); }
 // "A tiny boy, too small for anyone's team." — o menino ao lado dos maiores
 function shTiny(l) { const c = camBlock(l, S.walk - S.tiny, [{ s0: 1.0, s1: 1.05 }], 540, 1400);
-  return doodle(l, c.open + pitch(l) + who("front", { bob: 0, armL: [8, 6], armR: [8, 6], face: { mouth: "smile" } }, C.k1, 300, 1780, 0.85) + who("front", { bob: 0, armL: [8, 6], armR: [8, 6], headRot: -6, face: { look: [-3, 4] } }, C.k2, 800, 1780, 0.88) +
-    who("front", { bob: 0, armL: [8, 6], armR: [8, 6], face: { mouth: "press", brow: 0.4, look: [0, -4] } }, C.leo, 550, 1780, 0.55) + c.close); }
+  return doodle(l, c.open + pitch(l) + whoV("front", { bob: 0, armL: [8, 6], armR: [8, 6], face: { mouth: "smile" } }, C.k1, 300, 1780, 0.85) + whoV("front", { bob: 0, armL: [8, 6], armR: [8, 6], headRot: -6, face: { look: [-3, 4] } }, C.k2, 800, 1780, 0.88) +
+    whoV("front", { bob: 0, armL: [8, 6], armR: [8, 6], face: { mouth: "press", brow: 0.4, look: [0, -4] } }, C.leo, 550, 1780, 0.55) + c.close); }
 function shWalk(l) { const c = camBlock(l, S.short - S.walk, [{ s0: 1.0, s1: 1.05 }], 540, 1350);
   return doodle(l, c.open + pitch(l) + fence(0, 420) + pair(l, 60 + l * 2.6, 1720, 0.95) + c.close); }
 // 2 · faltou um jogador: o técnico conta; ela aponta o neto — "Put him in."
 function shShort(l) { const c = camBlock(l, S.tells - S.short, [{ s0: 1.0, s1: 1.05 }], 540, 1350);
-  let s = pitch(l); for (let i = 0; i < 5; i++) s += who("front", { bob: 0, armL: [8, 6], armR: [8, 6] }, i % 2 ? C.k1 : C.k2, 110 + i * 110 + (i > 2 ? 90 : 0), 1600, 0.5);
-  s += `<ellipse cx="${f2(600)}" cy="1590" rx="40" ry="10" fill="#000" fill-opacity="0.15"/>` + who("side", { ...PZ({ ...REST, upN: -120, foreN: -30, headRot: 6 }), handR: "point", face: { mouth: "press", brow: -0.4 } }, C.coach, 880, 1820, 0.95, { mirror: true });
+  let s = pitch(l); for (let i = 0; i < 5; i++) s += whoV("front", { bob: 0, armL: [8, 6], armR: [8, 6] }, i % 2 ? C.k1 : C.k2, 110 + i * 110 + (i > 2 ? 90 : 0), 1600, 0.5);
+  s += `<ellipse cx="${f2(600)}" cy="1590" rx="40" ry="10" fill="#000" fill-opacity="0.15"/>` + whoV("side", { ...PZ({ ...REST, upN: -120, foreN: -30, headRot: 6 }), handR: "point", face: { mouth: "press", brow: -0.4 } }, C.coach, 880, 1820, 0.95, { mirror: true });
   return doodle(l, c.open + s + c.close); }
 function shTells(l) { const c = camBlock(l, S.scores - S.tells, [{ s0: 1.05, s1: 1.1 }], 540, 1350);
-  return doodle(l, c.open + pitch(l) + who("side", { ...PZ({ ...REST, upN: -85, foreN: -5, headRot: -4 }), handN: "point", handR: "point", handL: "point", face: { mouth: Math.floor(l / 6) % 2 ? "o" : "press", brow: 0.6 } }, C.celia, 260, 1800, 0.95) +
-    who("front", { bob: 0, armL: [8, 6], armR: [8, 6], face: { mouth: "o", brow: 0.9, look: [-4, 2] } }, C.leo, 470, 1800, 0.52) + who("side", { ...PZ({ ...REST, headRot: -8 }), face: { mouth: "o", brow: 0.8 } }, C.coach, 820, 1800, 0.95, { mirror: true }) + c.close); }
+  return doodle(l, c.open + pitch(l) + whoV("side", { ...PZ({ ...REST, upN: -85, foreN: -5, headRot: -4 }), handN: "point", handR: "point", handL: "point", face: { mouth: Math.floor(l / 6) % 2 ? "o" : "press", brow: 0.6 } }, C.celia, 260, 1800, 0.95) +
+    whoV("front", { bob: 0, armL: [8, 6], armR: [8, 6], face: { mouth: "o", brow: 0.9, look: [-4, 2] } }, C.leo, 470, 1800, 0.52) + whoV("side", { ...PZ({ ...REST, headRot: -8 }), face: { mouth: "o", brow: 0.8 } }, C.coach, 820, 1800, 0.95, { mirror: true }) + c.close); }
 // "He scores." — o pequeno passa por todos e chuta
 function shScores(l) { const c = camBlock(l, S.never - S.scores, [{ s0: 1.0, s1: 1.05, x0: 20, x1: -20 }], 540, 1400), k = l;
   const x = 140 + k * 13, kick = k > 18 && k < 26, bx = k < 22 ? x + 50 : x + 50 + (k - 22) * 34, by = k < 22 ? 1750 : 1750 - 100 * Math.sin(clamp((k - 22) / 12) * Math.PI);
   const pose = kick ? PZ({ ...REST, hip: [X0, 1560 - 24 - 335 + 10], lean: -6, footN: [X0 + 140, 1460], footF: [X0 - 30, 1536], upN: 30, foreN: -20, upF: -30, foreF: -40 }) : runPose((2 * Math.PI * k) / 8, X0, { lean: 14 });
-  return doodle(l, c.open + pitch(l) + who("side", runPose((2 * Math.PI * k) / 10 + 2, X0, { lean: 10 }), C.k1, 60 + k * 8, 1660, 0.72) + who("side", pose, C.leo, Math.min(x, 520), 1760, 0.52) + ballAt(Math.min(bx, 1000), by, 14) + c.close); }
+  return doodle(l, c.open + pitch(l) + whoV("side", runPose((2 * Math.PI * k) / 10 + 2, X0, { lean: 10 }), C.k1, 60 + k * 8, 1660, 0.72) + whoV("side", pose, C.leo, Math.min(x, 520), 1760, 0.52) + ballAt(Math.min(bx, 1000), by, 14) + c.close); }
 // "He never leaves." — abraço na avó, no alambrado
 function shNever(l) { const c = camBlock(l, S.there - S.never, [{ s0: 1.0, s1: 1.05 }], 470, 1350);
-  return doodle(l, c.open + pitch(l) + who("side", { ...PZ({ ...REST, upN: -40, foreN: -70, upF: -30, foreF: -60, headRot: 14, lean: 8 }), face: { mouth: "smile", eyes: "happy" } }, C.celia, 300, 1760, 0.95) +
-    who("side", { ...PZ({ ...REST, upN: -50, foreN: -40, upF: -40, foreF: -40, headRot: -6 }), face: { mouth: "smile", eyes: "happy" } }, C.leo, 470, 1760, 0.55, { mirror: true }) + c.close); }
+  return doodle(l, c.open + pitch(l) + whoV("side", { ...PZ({ ...REST, upN: -40, foreN: -70, upF: -30, foreF: -60, headRot: 14, lean: 8 }), face: { mouth: "smile", eyes: "happy" } }, C.celia, 300, 1760, 0.95) +
+    whoV("side", { ...PZ({ ...REST, upN: -50, foreN: -40, upF: -40, foreF: -40, headRot: -6 }), face: { mouth: "smile", eyes: "happy" } }, C.leo, 470, 1760, 0.55, { mirror: true }) + c.close); }
 // 3 · ESPELHO (a mesma câmera em todos os jogos): ela no alambrado, ele procura por ela
 function mirrorCam(l, o) { const c = camBlock(l, o.len, [{ s0: 1.0, s1: 1.04, x0: 10, x1: -10 }], 540, 1380);
   let s = pitch(l, { dusk: o.dusk }) + fence(0, 420);
-  if (o.gran) s += who("side", { ...PZ({ ...REST, upN: -60 + 30 * Math.abs(Math.sin(l * 0.4)), foreN: -100, upF: -50 + 30 * Math.abs(Math.sin(l * 0.4)), foreF: -100, headRot: 4 }), handL: "open", handR: "open", face: { mouth: "grin", eyes: "happy" } }, C.celia, 250, 1760, 0.95);
+  if (o.gran) s += whoV("side", { ...PZ({ ...REST, upN: -60 + 30 * Math.abs(Math.sin(l * 0.4)), foreN: -100, upF: -50 + 30 * Math.abs(Math.sin(l * 0.4)), foreF: -100, headRot: 4 }), handL: "open", handR: "open", face: { mouth: "grin", eyes: "happy" } }, C.celia, 250, 1760, 0.95);
   s += o.kid; return c.open + s + c.close; }
-function shThere(l) { return doodle(l, mirrorCam(l, { len: S.looks - S.there, gran: 1, kid: who("side", runPose((2 * Math.PI * l) / 9, X0, { lean: 12 }), C.leo, 980 - l * 4, 1720, 0.55, { mirror: true }) })); }
-function shLooks(l) { const t = clamp(l / 10); return doodle(l, mirrorCam(l, { len: S.died - S.looks, gran: 1, kid: who("front", { bob: 0, armL: [8 + 150 * BZ.out(clamp((l - 12) / 8)), 6], armR: [8, 6], handL: "open", headRot: -18 * t, face: { mouth: "grin", eyes: l > 24 ? "happy" : undefined, look: [-6 * t, 0] } }, C.leo, 700, 1760, 0.55) })); }
+function shThere(l) { return doodle(l, mirrorCam(l, { len: S.looks - S.there, gran: 1, kid: whoV("side", runPose((2 * Math.PI * l) / 9, X0, { lean: 12 }), C.leo, 980 - l * 4, 1720, 0.55, { mirror: true }) })); }
+function shLooks(l) { const t = clamp(l / 10); return doodle(l, mirrorCam(l, { len: S.died - S.looks, gran: 1, kid: whoV("front", { bob: 0, armL: [8 + 150 * BZ.out(clamp((l - 12) / 8)), 6], armR: [8, 6], handL: "open", headRot: -18 * t, face: { mouth: "grin", eyes: l > 24 ? "happy" : undefined, look: [-6 * t, 0] } }, C.leo, 700, 1760, 0.55) })); }
 // 4 · "He was ten when she died." — a MESMA câmera, o alambrado vazio
-function shDied(l) { return doodle(l, mirrorCam(l, { len: S.never2 - S.died, dusk: 1, kid: who("front", { bob: 0, armL: [8, 6], armR: [8, 6], headRot: -18, face: { mouth: "sad", brow: -0.5, look: [-6, 2] } }, C.leo10, 700, 1760, 0.68) }), 1.2); }
-function shNever2(l) { const c = camBlock(l, S.card - S.never2, [{ s0: 1.0, s1: 1.04 }], 540, 950);
+function shDied(l) { return doodle(l, mirrorCam(l, { len: S.never2 - S.died, dusk: 1, kid: whoV("front", { bob: 0, armL: [8, 6], armR: [8, 6], headRot: -18, face: { mouth: "sad", brow: -0.5, look: [-6, 2] } }, C.leo10, 700, 1760, 0.68) }), 1.2); }
+function shNever2(l) { const c = camBlock(l, S.card - S.never2, [{ s0: 1.0, s1: 1.09 }], 540, 950);
   return doodle(l, c.open + pitch(l, { dusk: 1 }) + face(C.leo10, { mouth: "sad", brow: -0.7, tears: 0.5, look: [-5, 3] }, 540, 960, 2.5, { rot: -4 }) + c.close, 1.2); }
 // cartela 1998 ↓ 2004
 function card(l, a, b) { const u = BZ.out(clamp(l / 12)), v = BZ.out(clamp((l - 8) / 12)), z = 1 + 0.0015 * l;
@@ -160,7 +167,7 @@ function shClose(l) { const c = camBlock(l, S.end - S.close, [{ s0: 1.0, s1: 1.1
 
 const HOOK = [["EVERY TIME HE SCORES,|HE POINTS UP.", 4], ["HERE'S|WHY.", 1]];
 export function frame(f) {
-  resetSat(); ddN = 0; DOODLE = 0; let sc = "", tx = "";
+  resetSat(); ddN = 0; DOODLE = 0; FR = f; let sc = "", tx = "";
   if (f < S.sky) { sc = shCover(f, S.sky) + SHADE(900, 0.75); tx = COVER(); }
   else if (f < S.ros) { sc = shSky(f - S.sky) + SHADE(700, 0.6); }
   else if (f < S.tiny) { const l = f - S.ros; sc = shRos(l) + SHADE(700, 0.5); tx = text("ROSARIO,|ARGENTINA", 1, l - 2, { size: 110, y: 700, style: "wipe" }); }
@@ -188,5 +195,5 @@ export function frame(f) {
   return svgFrame(sc + tx);
 }
 // poeira de luz subindo (o céu nunca fica parado)
-function dust(l) { let s = ""; for (let i = 0; i < 46; i++) { const R = rng(4200 + i), sp = 7 + R() * 8, x = (R() * 1080 + 40 * Math.sin(l * 0.05 + i)) % 1080, y = 1920 - ((R() * 1920 + l * sp) % 2100), r = 3 + R() * 9;
-  s += `<circle cx="${f2(x)}" cy="${f2(y)}" r="${f2(r)}" fill="#fff6d8" fill-opacity="${f2(0.12 + 0.25 * Math.abs(Math.sin(l * 0.09 + i)))}"/>`; } return s; }
+function dust(l, yMax = 1920, n = 46) { let s = ""; for (let i = 0; i < n; i++) { const R = rng(4200 + i), sp = 7 + R() * 8, x = (R() * 1080 + 40 * Math.sin(l * 0.05 + i)) % 1080, y = 1920 - ((R() * 1920 + l * sp) % 2100), r = 3 + R() * 9;
+  if (y < yMax) s += `<circle cx="${f2(x)}" cy="${f2(y)}" r="${f2(r)}" fill="#fff6d8" fill-opacity="${f2(0.12 + 0.25 * Math.abs(Math.sin(l * 0.09 + i)))}"/>`; } return s; }
