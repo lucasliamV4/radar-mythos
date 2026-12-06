@@ -7,4 +7,4 @@ raw = subprocess.check_output(["ffmpeg", "-v", "error", "-ss", str(t), "-i", p, 
 im = np.frombuffer(raw, np.uint8).reshape(1920, 1080, 3)[y0:y1]
 hsv = cv2.cvtColor(im, cv2.COLOR_BGR2HSV).astype(np.float32) / 255
 g = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)
-print(json.dumps(dict(video=p.split("/")[-1], t=t, faixa=[y0, y1], luma=round(float(hsv[..., 2].mean()), 3), sat=round(float(hsv[..., 1].mean()), 3), nitidez=round(float(cv2.Laplacian(g, cv2.CV_64F).var()), 0)), ensure_ascii=False))
+print(json.dumps(dict(video=p.split("/")[-1], t=t, faixa=[y0, y1], luma=round(float(hsv[..., 2].mean()), 3), escuro_p20=round(float(np.percentile(hsv[..., 2], 20)), 3), sat=round(float(hsv[..., 1].mean()), 3), nitidez=round(float(cv2.Laplacian(g, cv2.CV_64F).var()), 0)), ensure_ascii=False))

@@ -32,7 +32,7 @@ Precisa de Node 18 ou mais novo (sem pacotes npm).
    bash /work/animador/novo_video.sh <v>
    ```
    Ela cria `lote3/<v>/` (`frames`, `bg`, `txt`, atalho para as texturas) e um `som.py` copiado do modelo.
-4. **Módulo.** Copie `rig/v3_neymar.mjs` para `rig/v3_<v>.mjs` (é o modelo mais novo, já no brief de 05/12) e reescreva os planos.
+4. **Módulo.** Copie `rig/v3_neymar.mjs` para `rig/v3_<v>.mjs` (é o modelo mais novo, já no brief de 05/12) e reescreva os planos. Para história afetiva com planos parados, copie a pose viva (`whoV`, `NITE`, `dust`) de `rig/v3_messi.mjs` (v8). Estilo e critérios: `referencia/metodos/processo-animacao.md` e `criterios-animacao.md`.
    - O módulo exporta:
      - `N` (total de quadros) e `D0`;
      - `TL` (tempos para o som);
@@ -90,7 +90,7 @@ Precisa de Node 18 ou mais novo (sem pacotes npm).
   - frente e costas: `{ bob, armL: [ângulo, cotovelo], armR, handL, handR, headRot, face: { mouth: "smile"|"sad"|"press"|"open", brow: -1..1, look: [x, y], eyes } }`.
 - **Adulto parece adulto** (regra do dono): `build: { head: 0.8, arm: 1.2, sx: 1.16, sy: 1.22, adult: 1 }`.
   - Barba, bigode e rala ajudam a ler a idade.
-  - Torcida (`torcida.mjs`, `fans(l, "cheer"|"boo"|"still"|"clap", {...})`) já tem rosto de adulto.
+  - Torcida de bonecos (`torcida.mjs`, `fans(...)`): **desligada por padrão** (`FM_SEM_BONECOS=1` no `render3.sh`); os publicados não têm bonecos, só a arquibancada de pontinhos do `stadium()`.
 - **Elencos**: `casts_lote1.mjs` (`CASTS_L1.p10_neymar`...) e `castL1Plain(id)`.
   - Camisa com nome nas costas: use `player(KIT, {...})` de `chars.mjs`.
   - As camisas ficam em `kits5.mjs`: `kit({ base, line, collar: crew(cor, l), cuff, name, number, nameStyle, numStyle, shorts: shorts(...), sock: sock(...), armband, front/back/side: listras })`.
@@ -99,7 +99,7 @@ Precisa de Node 18 ou mais novo (sem pacotes npm).
 
 ## 4. Regras de tela (valem para todo vídeo)
 - **Legenda queimada** em todas as falas:
-  - `y = 362`, `x = 130`, tamanho 84, `maxW = 820`, caixa alta;
+  - `y = 362`, `x = 130`, tamanho 84, `maxW = 820`; caixa alta ou frase como no roteiro, sempre com a palavra-chave em limão (`hlIndex`);
   - texto branco com sombra e sem retângulo;
   - não aparece durante cartelas nem na capa.
 - **Área segura**: 288–1248 px (vertical) e 120–888 px (horizontal).

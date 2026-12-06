@@ -16,10 +16,11 @@ Assine todo registro como `[DD/MM HH:MM · Football Mythos Animador]` (lista ofi
 
 ## 2. O que ler, nesta ordem
 1. `radar_config.prompt_animador`: o que fazer nesta execução.
-2. `radar_config.criterios_animacao`: os critérios do revisor. Em **v0 (vazio)**, nada de vídeo final.
+2. `radar_config.criterios_animacao` (**v1 desde 06/12**) e o espelho `referencia/metodos/criterios-animacao.md`: faixas medidas e como medir.
 3. `radar_config.ciclo_revisao_animacao`: as regras do ciclo de aprovação.
-4. `referencia/metodos/processo-animacao.md` (quando existir): o processo do animador-lote3, partes A (Figma) e B (render).
-5. `referencia/pipeline-original/` (quando existir): as texturas e o código que geraram os vídeos publicados. Use no lugar dos gerados pelo `setup.sh`.
+4. `referencia/metodos/processo-animacao.md`: o processo do animador-lote3 (A Figma · B estilo de desenho · C estilo de animação · D render, som e narração · E medida · F histórico).
+4b. `referencia/exemplos/README.md`: os vídeos mais vistos e os 3 primeiros, com folhas de quadros e quadros de referência certo/errado.
+5. `referencia/pipeline-original/LEIA.md`: o código que gerou os publicados (lotes 1 e 2, **sem doodle**) e as texturas originais do doodle do lote 3 (só referência; o render limpo não usa textura).
 6. `referencia/metodos/animador.md` e `animador/LEIA.md`: o método e o passo a passo técnico.
 7. `animation_reviews`: as suas submissões já revisadas (as reprovadas trazem as notas a aplicar).
 8. `ops_incidents`: os erros a não repetir e os acertos a repetir.
@@ -46,14 +47,19 @@ O acompanhamento do animador-lote3 vale só no início (decisão do dono, 06/12)
 - Regras e contador: `radar_config.ciclo_revisao_animacao`.
 
 ## 4. Figma
-O dono definiu que os personagens nascem no Figma. O `animador/LEIA.md` atual descreve personagens desenhados por código (`rig/*.mjs`), com o Figma como etapa de desenho e conferência (o comando antigo `/fj figma` exportava para o Figma e trazia vetor e traço de volta para o código). O passo a passo exato (arquivos, páginas, componentes, como passar para o código) é a **parte A do `processo-animacao.md`**, que o animador-lote3 está escrevendo (tarefa #59). Até lá:
-- **não invente personagem** no Figma (foi a decisão certa na 1ª execução);
-- quando o processo existir, siga-o literalmente e submeta a folha frente/costas/lado como etapa `personagem`.
+Passo a passo exato na **parte A do `processo-animacao.md`**. Resumo:
+- arquivo `sRQqTxSmdNDziuggdQmkcv` (Football Mythos — Avatar e Banner, conta do dono);
+- página **Personagens — Folhas (vetor, do código)** (`28:18`): uma folha frente · costas · lado por personagem, gerada com `FIGMA=1 node animador/rig/figma_folha.mjs <elenco> <personagem> <saida.svg> [--adulto]` e enviada com `upload_assets` (SVG vira vetor editável);
+- página **Elencos — referência** (`28:19`): os 18 elencos em PNG.
+
+O código é a fonte da verdade; **não desenhe personagem à mão no Figma** e não invente traço que não esteja no elenco.
 
 ## 5. Visual: o que os vídeos publicados têm e o que foi reprovado
-Evidência medida em 06/12 (`referencia/validacao/2026-12-06/`):
-- **Tremor:** use `referencia/ferramentas/medir_tremor_periodo3.py <mp4>`. Vídeos publicados: `pico_periodo3` de 0,1–0,5. Messi v7 reprovado: **20,6** (o pós "doodle" troca as texturas a cada 3 quadros). Até chegar o pipeline original, renderize com `FM_SEM_DOODLE=1`.
-- **Torcida:** nos publicados, a torcida é um padrão de pontos escuro/dessaturado ao fundo, e quem aparece em primeiro plano é silhueta preta. O Del Piero v8 reprovado tem **bonecos coloridos de torcedor em primeiro plano**. Use `FM_SEM_BONECOS=1` e não chame `fans()`. O veredito final sobre o padrão de pontos é do animador-lote3.
+Faixas e medidas em `criterios-animacao.md` (v1); quadros certo/errado em `referencia/exemplos/quadros/`.
+- **Tremor:** `pico_periodo3` ≤ 1,0 (publicados 0,0–0,7; Messi v7 20,6 e Del Piero v8 1,4 reprovados). O `render3.sh` já renderiza limpo por padrão (`FM_SEM_DOODLE=1`).
+- **Papel/sépia:** luminância mediana ≤ 0,40 (publicados 0,21–0,34; Messi v7 0,75).
+- **Arquibancada:** faixa de **pontinhos nas cores dos times** sobre fundo escuro (`stadium()`), **sem bonecos** (`FM_SEM_BONECOS=1`, padrão). Medida com `torcida_qa.py`: `escuro_p20` ≤ 0,12 (fundo escuro entre os pontinhos) e luminância ≤ 0,42, fora de flash.
+- **Parado não congela:** sem o doodle, use a pose viva (respiração, piscada, poeira de luz) de `rig/v3_messi.mjs` (`whoV`, `NITE`).
 - **Capa e tela:** um elemento ≥ 60% da tela, 3–5 palavras no terço de cima (1 em #b8f135), legenda no alto (y 362), área segura x 120–888 / y 288–1248.
 
 ## 6. Narração

@@ -1,0 +1,20 @@
+{
+ "football-mythos_messi_v8.mp4": {
+  "formato": "1080x1920@24",
+  "duracao_s": 45.0,
+  "lufs": -15.1,
+  "pico_db": -1.9,
+  "tremor_mediana_calma": 0.86,
+  "tremor_p90_calma": 2.55,
+  "pico_periodo3": 0.7,
+  "cortes": 27,
+  "plano_medio_s": 1.61,
+  "plano_max_s": 24.62,
+  "mortos_fora_hold": [],
+  "movimento_1s": 4.04,
+  "sat_p10": 0.498,
+  "sat_media": 0.57,
+  "luma_mediana": 0.301,
+  "mb": 11.1
+ }
+}
