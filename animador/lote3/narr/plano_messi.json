@@ -1,0 +1,113 @@
+{
+ "dur": 44.14,
+ "pecas": [
+  [
+   "/work/animador/lote3/narr/novas/messi_00.wav",
+   null,
+   null,
+   0.0
+  ],
+  [
+   "/work/animador/lote3/narr/novas/messi_01.wav",
+   null,
+   null,
+   4.25
+  ],
+  [
+   "antiga",
+   5.9,
+   39.5,
+   5.9
+  ],
+  [
+   "/work/animador/lote3/narr/novas/messi_02.wav",
+   null,
+   null,
+   39.82
+  ]
+ ],
+ "segs": [
+  [
+   0,
+   3.8
+  ],
+  [
+   4.25,
+   5.54
+  ],
+  [
+   6.08,
+   8.0
+  ],
+  [
+   8.68,
+   11.88
+  ],
+  [
+   12.92,
+   15.18
+  ],
+  [
+   16.28,
+   18.38
+  ],
+  [
+   19.04,
+   20.92
+  ],
+  [
+   22.06,
+   22.9
+  ],
+  [
+   23.5,
+   24.54
+  ],
+  [
+   25.56,
+   27.12
+  ],
+  [
+   27.82,
+   29.64
+  ],
+  [
+   30.8,
+   32.44
+  ],
+  [
+   33.26,
+   35.12
+  ],
+  [
+   36.22,
+   37.94
+  ],
+  [
+   38.66,
+   39.32
+  ],
+  [
+   39.82,
+   43.84
+  ]
+ ],
+ "textos": [
+  "Every time Messi scores, he points to the sky.",
+  "Here's who he's pointing at.",
+  "Rosario, Argentina.",
+  "A tiny boy, too small for anyone's team.",
+  "His grandmother takes him to every training.",
+  "One day, the team is a player short.",
+  "She tells the coach: \"Put him in.\"",
+  "He scores.",
+  "He never leaves.",
+  "Every match, she's there.",
+  "Every match, he looks for her.",
+  "He was ten when she died.",
+  "She never saw him become a professional.",
+  "So he still looks for her.",
+  "Every goal.",
+  "Greatest celebration ever… or Ronaldo's Siuuu?"
+ ]
+}
