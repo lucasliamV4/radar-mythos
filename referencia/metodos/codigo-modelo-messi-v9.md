@@ -1,4 +1,4 @@
-# Código modelo — Messi v9 (`animador/rig/v3_messi.mjs`, commit 2635499)
+# Código modelo — Messi v9 (`animador/rig/v3_messi.mjs`, commit f710e25)
 
 Trechos para copiar em módulos novos. O arquivo inteiro está na `main`. Funções de `fm2.mjs`/`fmkit.mjs` usadas aqui: `camBlock`, `text`, `who`, `stadium`, `rng`, `f2`, `clamp`, `BZ`, `spring`, `PZ`, `REST`, `runPose`, `X0`. A função `dust(l, yMax, n)` está no mesmo módulo (poeira de luz).
 
