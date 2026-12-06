@@ -7,14 +7,16 @@
 - calibrada nos 9 vídeos publicados;
 - calibrada também nos dois vídeos reprovados em 06/12: Messi v7, com tremor, papel sépia e bonecos na arquibancada, e Del Piero v8, com tremor leve e cor lavada.
 
-Toda mudança gera v2, v3…, com data e motivo. Só o revisor muda critério.
+**Motivo da v2:** nota do dono no Messi v8 ("bola e cenário pobres"); entram os critérios 19 e 20.
+
+Toda mudança gera v3, v4…, com data e motivo. Só o revisor muda critério.
 
 ## Ferramentas de medida (todas em `referencia/ferramentas/`)
 
 | ferramenta | uso | o que mede |
 |---|---|---|
 | `qa_video.py` | `python3 qa_video.py video.mp4 --holds "a-b,c-d" --json` | formato, duração, LUFS, pico, tremor, pico período-3, quadros mortos fora dos holds, movimento no 1º segundo, saturação e luminância, tamanho em MB |
-| `torcida_qa.py` | `python3 torcida_qa.py video.mp4 <segundo> <y0> <y1>` | luminância e saturação da faixa da arquibancada num quadro de estádio |
+| `torcida_qa.py` | `python3 torcida_qa.py video.mp4 <segundo> <y0> <y1>` | luminância, escuro_p20 e saturação da faixa da arquibancada num quadro de estádio |
 | `medir_tremor_periodo3.py` | igual ao `qa_video.py` (só o tremor) | pico período-3 |
 | `animador/lote3/tools/revisar.py` | folha de contato e quadros mortos com gráfico | conferência visual |
 
@@ -26,7 +28,7 @@ python3 -c "import json;d=json.load(open('<pasta>/tl.json'));print(','.join(f'{a
 
 ## Faixas medidas nos publicados (base da calibração)
 
-| vídeo publicado | views (YT+TT, 06/12) | pico per.3 | luma mediana | sat média | mov. 1º s | MB |
+| vídeo | views (YT+TT, 06/12) | pico per.3 | luma mediana | sat média | mov. 1º s | MB |
 |---|---|---|---|---|---|---|
 | manutd99-elevador v10 | 3.181 | 0,1 | 0,333 | 0,395 | 18,4 | 18,8 |
 | dortmund-bellingham v2 | 1.448 | 0,1 | 0,205 | 0,444 | 9,1 | 13,1 |
@@ -39,6 +41,7 @@ python3 -c "import json;d=json.load(open('<pasta>/tl.json'));print(','.join(f'{a
 | leicester-vardy v3 | 206 | 0,3 | 0,339 | 0,530 | 11,8 | 14,0 |
 | **reprovado:** messi v7 (rotina) | — | **20,6** | **0,749** | 0,461 | 4,0 | 30,4 |
 | **reprovado:** delpiero v8 (rotina) | — | **1,4** | 0,345 | **0,291** | 12,4 | 29,9 |
+| **modelo aprovado:** messi v9 | — | 0,3 | 0,316 | 0,527 | 4,0 | 12,6 |
 
 Arquibancada (`torcida_qa.py`, faixa da arquibancada; `escuro_p20` = luminância do 20º percentil, ou seja, o fundo escuro entre os pontinhos):
 
@@ -46,6 +49,7 @@ Arquibancada (`torcida_qa.py`, faixa da arquibancada; `escuro_p20` = luminância
 |---|---|---|
 | publicados: united99 4,5 s · dortmund 2 s · portugal 16,5 s | 0,04–0,08 | 0,23–0,29 |
 | reprovado: messi v7 37,5 s, com bonecos e papel | 0,27 | 0,47 |
+| modelo: messi v9 39,5 s | 0,114 | 0,368 |
 
 A saturação não entra na faixa: time de camisa branca (Real Madrid) dá pontinhos brancos, que é o certo.
 
@@ -76,7 +80,7 @@ A saturação não entra na faixa: time de camisa branca (Real Madrid) dá ponti
 | 16 | **Loudness** | `qa_video.py` → `lufs`, `pico_db` | **−16 a −13 LUFS** (publicados −14,3 a −15,9); pico ≤ −0,5 dB | P2 | — |
 | 17 | **Ritmo** | `qa_video.py` → `plano_max_s` (aproximado: só conta como corte diff ≥ 15; troca entre planos parecidos não conta, então confirme na folha de contato) | plano sem corte ≤ 8 s, fora dos holds (publicados 3,7–6,6; Barça 10,8) | P2 | — |
 | 18 | **Cartela (data, placar)** | duração na timeline | 1,0–1,5 s parada, depois corta | P2 | — |
-| 19 | **Bola com detalhe** | o módulo usa `bola()` de `rig/v3_messi.mjs` (gomos, costuras, sombra, brilho, sombra no chão); conferir 1 quadro a 540 px | raio ≈ 44 × escala do personagem: criança (s 0,5–0,75) 24–34 px; adulto (s 0,95) 50–56 px; achatamento 0,84 no contato do chute; rastro só em voo rápido | P1 | `videos/13-messi/messi_v9_bola_e_cenario.png` |
+| 19 | **Bola com detalhe** | o módulo usa `bola()` de `rig/v3_messi.mjs` (gomos, costuras, sombra, brilho, sombra no chão); conferir 1 quadro a 540 px | raio ≈ 57 × escala do personagem, ±10% (s 0,52 → 30 px; s 0,72 → 41 px; s 0,95 → 54 px); achatamento 0,84 no contato do chute; rastro só em voo rápido | P1 | `videos/13-messi/messi_v9_bola_e_cenario.png` |
 | 20 | **Cenário em camadas** | folha de contato a 360 px, contando as camadas por plano | ≥ 3 camadas: fundo (construções ou árvores com luzes, ou arquibancada), meio (refletores, muro, alambrado, placas) e chão com faixas em perspectiva e detalhes (cal, terra, tufos). Nunca céu liso + grama lisa | P1 | `videos/13-messi/football-mythos_messi_v9.mp4` (`pitch()`, `street()` e o estádio do `shStill`) |
 
 ## Notas de revisão

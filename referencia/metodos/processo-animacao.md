@@ -156,7 +156,7 @@ Referências: `referencia/exemplos/quadros/*.jpg` e as folhas `*_folha.jpg`.
    - cartela de data ou placar: tela cheia, 1–1,5 s.
 7. **Bola** (critério 19, nota do dono em 06/12: "bola muito pequena e sem detalhes"):
    - use sempre `bola(x, y, r, {ground, sq, ang, trail, spin})` de `rig/v3_messi.mjs`: gomos pretos (pentágonos), costuras cinza, sombra lateral, brilho, contorno `#1b1424` e sombra elíptica no chão (`ground` = y do chão);
-   - raio ≈ 44 × escala do personagem: criança (s 0,5–0,75) 24–34 px; adulto (s 0,95) 50–56 px;
+   - raio ≈ 57 × escala do personagem, ±10% (s 0,52 → 30 px; s 0,72 → 41 px; s 0,95 → 54 px);
    - centro da bola parada = chão − r (a bola encosta na grama);
    - os gomos giram com a distância (`spin` = x / r × 57,3); achatamento `sq: 0.84` só no quadro do contato; `trail` (3 cópias claras) só em voo rápido.
 8. **Cenário em camadas** (critério 20, mesma nota do dono: "cenário pobre"). Todo plano tem pelo menos 3 camadas, com parallax (fundo 10–15%, meio 40%, chão 100% do movimento da câmera):
@@ -173,6 +173,7 @@ Referências: `referencia/exemplos/quadros/*.jpg` e as folhas `*_folha.jpg`.
 - bonecos de torcedor coloridos em primeiro plano: Messi v7, Del Piero v8;
 - cor lavada: Del Piero v8, saturação 0,29;
 - cenário bege "de memória": Messi v7, luminância 0,75.
+- bola pequena (r 14–20) e lisa, céu liso e grama lisa: Messi v8 (nota do dono 06/12 16:52).
 
 Veja `exemplos/quadros/ERRADO_*.jpg`.
 
@@ -234,7 +235,7 @@ As regras completas estão na skill olho-de-artista. O que mais pesa no canal:
 
    Não desligue essas chaves sem pedido escrito do dono. Se o mp4 passar de 50 MB, renderize de novo com `CRF=24` (arquivo novo, versão nova).
 
-   Tempo medido no clone limpo (2 CPUs): ~0,4 s por quadro, ~8 min para 45 s.
+   Tempo medido (2 CPUs): ~0,3 s por quadro, 4–6 min para 45 s (Messi v8: 5 min 22 s no clone limpo; v9: 4 min 19 s).
 3. **Som** (`lote3/<v>/som.py`, com `audio/sfx2.py`):
    - batidas, chute, rede, whoosh e pad sintetizados no quadro do evento;
    - torcida sintética (ou Mixkit 2097, 3022 e 2110, se baixados; ver `pipeline-original/LEIA.md`);

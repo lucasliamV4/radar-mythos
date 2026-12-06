@@ -24,7 +24,7 @@
 2. **Sem papel, sépia ou cenário bege.** O fundo é azul-noite `#0b1020 → #1c2a4a` e a grama `#2f7a33`. A faixa é `luma_mediana` ≤ 0,40.
 3. **Arquibancada:** só os pontinhos do `stadium()` nas cores da torcida da casa, **zero `fans()`** (o padrão é `FM_SEM_BONECOS=1`). Nos planos 3D, fileiras de pílulas escuras.
 4. **Parado não congela.** Use a pose viva: `whoV()` (respiração e piscada) e poeira de luz no céu (`NITE(l)`). Zero trechos parados fora dos `HOLDS`.
-5. **Bola com gomos e no tamanho certo:** `bola()`, com r ≈ 44 × escala do personagem (criança 24–34 px, adulto 50–56 px). Nunca um círculo branco.
+5. **Bola com gomos e no tamanho certo:** `bola()`, com r ≈ 57 × escala do personagem, ±10% (criança s 0,52 → 30 px; adulto s 0,95 → 54 px). Nunca um círculo branco.
 6. **Cenário em pelo menos 3 camadas:** fundo com luzes, meio com refletores, muro ou alambrado, e chão com faixas em perspectiva e detalhes. Nunca céu liso com grama lisa.
 7. **Adulto com build adulto:** head 0.8 · arm 1.2 · sx 1.16 · sy 1.22 · adult 1.
 8. **Legenda:** Barlow Condensed ExtraBold Italic, branca, com a palavra-chave em limão `#b8f135` (tabela `HL`), sem caixa atrás, no alto (y ≈ 362).

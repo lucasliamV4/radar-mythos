@@ -159,8 +159,8 @@ function sky(l, glow = 0) { let s = `<linearGradient id="skyM" x1="0" y1="0" x2=
   for (let i = 0; i < 70; i++) { const R = rng(800 + i); s += `<circle cx="${f2(R() * 1080)}" cy="${f2(R() * 1900)}" r="${f2(1.5 + R() * 3)}" fill="#fff" fill-opacity="${f2(0.3 + 0.6 * Math.abs(Math.sin(l * 0.06 + i)))}"/>`; }
   return s + (glow ? `<radialGradient id="glw"><stop offset="0" stop-color="#fff6d8" stop-opacity="${f2(0.35 * glow)}"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient><circle cx="540" cy="520" r="${f2(420 + 20 * Math.sin(l * 0.1))}" fill="url(#glw)"/>` : ""); }
 // bola com gomos (mesmo desenho da Croácia 98): pentágonos pretos que giram com a distância, sombra lateral, brilho,
-// contorno 3,2 px e sombra no chão. Tamanho pela escala do personagem: r = 44·s (adulto s 0.95 → 42 px; criança s 0.55 → 24 px),
-// ~1/6 da altura do personagem com 25% de exagero para ler a 360 px. sq = achatamento no impacto (1 = redonda).
+// contorno e sombra no chão. Tamanho pela escala do personagem: r ≈ 57·s, ±10% (s 0.52 → 30 px; s 0.72 → 41 px; s 0.95 → 54 px),
+// com exagero para ler a 360 px (nota do dono 06/12: bola pequena). sq = achatamento no impacto (1 = redonda).
 let BALLN = 0;
 function bola(x, y, r, o = {}) {
   const id = `bl${BALLN++}`, spin = o.spin ?? (x / r) * 57.3, sq = o.sq ?? 1, ang = o.ang ?? 0, gy = o.ground ?? null;

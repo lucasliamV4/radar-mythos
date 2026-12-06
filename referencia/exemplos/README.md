@@ -2,7 +2,7 @@
 
 Gravado em 06/12/2026 pelo animador não agendado 1.
 
-Visualizações tiradas do Supabase (`posts` + `post_metrics`, última captura de 06/12), somando YouTube Shorts e TikTok de @footballmythostv. Todos os MP4 estão na `main`, com menos de 50 MB.
+Caminhos relativos a `referencia/` na `main` de `lucasliamV4/radar-mythos`. Visualizações tiradas do Supabase (`posts` + `post_metrics`, última captura de 06/12), somando YouTube Shorts e TikTok de @footballmythostv. Todos os MP4 estão na `main`, com menos de 50 MB.
 
 ## Ranking por visualizações
 
@@ -34,11 +34,13 @@ Detalhe em `metodos/processo-animacao.md` (parte B) e, medido, em `metodos/crite
 - **Texto** branco com palavra-chave em limão, sem caixa, no alto da área segura. Veja `quadros/ref_legenda_e_luz_croacia.jpg`.
 - **Adulto com build adulto**. Veja `quadros/ref_personagem_adulto_united99.jpg`.
 - **Ritmo:** troca de plano ou movimento novo a cada 0,5–1,5 s. Quadro 0 com o gancho escrito.
+- **Bola com gomos e cenário em camadas** (critérios 19 e 20). Veja `videos/13-messi/messi_v9_bola_e_cenario.png`.
 
 ## O que NÃO copiar
 
 - `quadros/ERRADO_messi_v7_sepia_papel_doodle.jpg`: papel, sépia e traço tremido.
 - `quadros/ERRADO_messi_v7_bonecos_na_arquibancada.jpg`: bonecos de torcedor na frente da arquibancada.
+- Messi v8: bola pequena e lisa (r 14–20), céu liso e grama lisa. O dono reprovou como "pobre".
 - Os vídeos do lote 3 em `videos/*/` com sufixo `_comprimido` ou versões até v7 do Messi e v8 do Del Piero têm o traço "doodle". Ficam como histórico, **não** como referência de estilo.
 
 ## A correção modelo

@@ -1,6 +1,6 @@
 # Código modelo — Messi v9 (`animador/rig/v3_messi.mjs`, commit f710e25)
 
-Trechos para copiar em módulos novos. O arquivo inteiro está na `main`. Funções de `fm2.mjs`/`fmkit.mjs` usadas aqui: `camBlock`, `text`, `who`, `stadium`, `rng`, `f2`, `clamp`, `BZ`, `spring`, `PZ`, `REST`, `runPose`, `X0`. A função `dust(l, yMax, n)` está no mesmo módulo (poeira de luz).
+Trechos para copiar em módulos novos. O arquivo inteiro está na `main`. Funções de `fm2.mjs`/`fmkit.mjs` usadas aqui: `camBlock`, `text`, `who`, `stadium`, `rng`, `f2`, `clamp`, `BZ`, `spring`, `PZ`, `REST`, `runPose`, `X0`. A função `dust(l, yMax, n)` está no mesmo módulo (poeira de luz). O `radialGradient id="halo"` nasce em `skyRos()`: plano que use `refletores()` ou `street()` sem `skyRos()` precisa declarar o halo.
 
 ## Pose viva + céu com poeira (NITE, whoV)
 
@@ -13,8 +13,9 @@ function whoV(v, pose, M, x, y, s, o) { const ph = x * 0.013, k = Math.sin((2 * 
   const blink = (FR + Math.round(ph * 23)) % 72 < 3 && !(pose.face && pose.face.eyes);
   const pz = blink ? { ...pose, face: { ...(pose.face ?? {}), eyes: "closed" } } : pose;
   return `<g transform="translate(${f2(x)} ${f2(y)}) scale(${f2(1 - amp * 0.3 * k)} ${f2(1 + amp * k)}) translate(${f2(-x)} ${f2(-y)})">` + who(v, pz, M, x, y, s, o) + `</g>`; }
-// rua de bairro em Rosario à noite: casas geminadas coloridas (portas, janelas com grade, sacadas, toldo), poste com luz, calçada de lajotas, meio-fio, fios
 ```
+
+Uso: troque `who(` por `whoV(` em todo personagem de plano parado e chame `FR = f` no começo do `frame(f)`.
 
 ## Rua de Rosario em camadas (street)
 
@@ -113,8 +114,8 @@ const fence = (x0 = 0, x1 = 360) => { let s = `<clipPath id="alam"><rect x="${x0
 
 ```js
 // bola com gomos (mesmo desenho da Croácia 98): pentágonos pretos que giram com a distância, sombra lateral, brilho,
-// contorno 3,2 px e sombra no chão. Tamanho pela escala do personagem: r = 44·s (adulto s 0.95 → 42 px; criança s 0.55 → 24 px),
-// ~1/6 da altura do personagem com 25% de exagero para ler a 360 px. sq = achatamento no impacto (1 = redonda).
+// contorno e sombra no chão. Tamanho pela escala do personagem: r ≈ 57·s, ±10% (s 0.52 → 30 px; s 0.72 → 41 px; s 0.95 → 54 px),
+// com exagero para ler a 360 px (nota do dono 06/12: bola pequena). sq = achatamento no impacto (1 = redonda).
 let BALLN = 0;
 function bola(x, y, r, o = {}) {
   const id = `bl${BALLN++}`, spin = o.spin ?? (x / r) * 57.3, sq = o.sq ?? 1, ang = o.ang ?? 0, gy = o.ground ?? null;
