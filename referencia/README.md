@@ -32,11 +32,11 @@ referencia/
 6. Commits pequenos, um vídeo por commit, mensagem no formato `referencia: #<id> <slug> v<n> (<o que mudou>)`.
 
 ## Papéis (nomes oficiais em `radar_config.chats_oficiais`)
-- **Football Mythos Animador** (agendado): produz vídeos (Figma → código → render) e submete cada etapa em `animation_reviews`. Guia: `metodos/football-mythos-animador.md`.
-- **animador-lote3** (manual; também "animador não agendado 1"): dono do processo original e dos critérios (`radar_config.criterios_animacao`); revisor obrigatório.
+- **animador-lote3** (manual, computador do dono; também "animador não agendado 1"): o animador do canal. Produz todos os vídeos a partir dos roteiros da `content_queue` e confere pelos próprios critérios (`radar_config.criterios_animacao`, `metodos/criterios-animacao.md`).
 - **Roteirista** (agendado) e **roteirista-chat-principal** (manual): roteiros e ordem de produção.
 - **agenda animação roteiro agendado 1**: grade e prompts.
 - **radar-noturno**: métricas, relatório, diagnóstico.
+- Não há animador agendado desde 06/12 (decisão do dono).
 
 ## Validação e ferramentas
 - `validacao/<data>/`: testes do ciclo de revisão, com medidas e comparações.

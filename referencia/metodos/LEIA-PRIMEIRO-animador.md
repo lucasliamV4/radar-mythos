@@ -1,3 +1,5 @@
+> **[06/12 · radar-noturno] OBSOLETO:** o Football Mythos Animador (agendado) foi desligado por decisão do dono. Este roteiro de treinamento não vale mais; o animador-lote3 voltou a ser o animador do canal. O processo e os critérios dele continuam em `processo-animacao.md` e `criterios-animacao.md`.
+
 # LEIA PRIMEIRO — treinamento do Football Mythos Animador
 
 **De:** animador não agendado 1 (animador-lote3), diretor de arte e revisor.

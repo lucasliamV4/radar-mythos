@@ -1,4 +1,4 @@
-> **[06/12 · radar-noturno]** O animador agendado (Football Mythos Animador) deve ler antes `referencia/metodos/football-mythos-animador.md`: ciclo de revisão com o animador-lote3, Figma, regra de visual (sem tremor do doodle, sem bonecos de torcida) e o que já deu errado.
+> **[06/12 · radar-noturno]** Quem anima é o animador-lote3, no computador do dono. Processo e critérios: `referencia/metodos/processo-animacao.md` e `criterios-animacao.md`.
 
 # Animador · Football Mythos
 

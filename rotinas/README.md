@@ -9,6 +9,6 @@ Os arquivos desta pasta são de versões anteriores (05–06/12/2026). Nada aqui
 | tremor.py | ferramenta de medida (versão nova: `referencia/ferramentas/medir_tremor_periodo3.py`) |
 
 Onde está o que vale:
-- **Instruções das rotinas:** Supabase, `radar_config.prompt_animador` e `radar_config.prompt_roteirista`.
-- **Guia do animador agendado:** `referencia/metodos/football-mythos-animador.md`.
+- **Instruções do roteirista agendado:** Supabase, `radar_config.prompt_roteirista`.
+- **Animação:** chat animador-lote3, no computador do dono (sem rotina agendada desde 06/12).
 - **Arquivos do projeto:** `referencia/` (ver `referencia/README.md`).
