@@ -86,3 +86,12 @@ Render local de 4 min 19 s. Saída: `referencia/videos/13-messi/football-mythos_
 | loudness | −15,1 LUFS | −16 a −13 |
 
 Aprovado nos critérios v2, que incluem o 19 (bola) e o 20 (cenário em camadas). O detalhe está em `referencia/videos/13-messi/messi_v9_bola_e_cenario.png`.
+
+## Teste do material de treinamento (06/12 17:10, clone limpo da `main`, commit d9f226d)
+
+O que o teste conferiu:
+- **Seções no Supabase:** as 7 seções vigentes estão em `migration_context` (ids 15–21) e a consulta do `prompt_animador` v4 devolve todas.
+- **Caminhos citados:** 167 nomes de arquivo aparecem nos 7 documentos, e todos existem no clone. A exceção é o `PLANO.md`, que ficou de fora de propósito, e o `tl.json`, que só nasce no render.
+- **Ferramentas:** `setup.sh`, `figma_folha.mjs`, `qa_video.py` e `torcida_qa.py` rodaram. As medidas do v9 vindas do clone batem com as da máquina: pico 0,3, escuro_p20 0,114, `fans(` = 0 e build adulto padrão.
+
+**Erro achado e corrigido:** o `prev.sh` quebrava num clone novo, porque a pasta `frames/` não existe antes do primeiro render, e mesmo assim terminava como se tivesse dado certo. Agora ele cria a pasta, para no primeiro erro (`set -e`) e avisa qual quadro não renderizou. Repetido no clone: a folha de 3 quadros saiu.
