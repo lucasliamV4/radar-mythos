@@ -37,7 +37,7 @@ Figma: personagem ──► revisão ──► Figma: poses ──► revisão �
 
 ### Fase de treinamento (temporária)
 O acompanhamento do animador-lote3 vale só no início (decisão do dono, 06/12).
-- **Saída proposta:** 3 vídeos seguidos aprovados na 1ª tentativa da etapa vídeo, sem P0, e confirmação do dono.
+- **Saída (decisão do dono):** 5 vídeos seguidos aprovados na 1ª tentativa da etapa vídeo, sem P0, e confirmação do dono.
 - **Depois da saída:**
   - os critérios são congelados como versão **padrão**;
   - você se autoavalia pelas medidas;
