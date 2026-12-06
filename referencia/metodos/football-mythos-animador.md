@@ -35,6 +35,16 @@ Figma: personagem ──► revisão ──► Figma: poses ──► revisão �
 - Só `status='pronto'` (e só entra na grade) com a etapa **vídeo aprovada**.
 - Máximo de 3 tentativas por vídeo por execução. Revisão pendente há mais de 24 h vira incidente e aviso ao dono.
 
+### Fase de treinamento (temporária)
+O acompanhamento do animador-lote3 vale só no início (decisão do dono, 06/12).
+- **Saída proposta:** 3 vídeos seguidos aprovados na 1ª tentativa da etapa vídeo, sem P0, e confirmação do dono.
+- **Depois da saída:**
+  - os critérios são congelados como versão **padrão**;
+  - você se autoavalia pelas medidas;
+  - a revisão do animador-lote3 vira amostral (1 a cada 5 vídeos) ou só acontece quando algum parâmetro sair da faixa;
+  - mudar o padrão exige aprovação do dono.
+- Regras e contador: `radar_config.ciclo_revisao_animacao`.
+
 ## 4. Figma
 O dono definiu que os personagens nascem no Figma. O `animador/LEIA.md` atual descreve personagens desenhados por código (`rig/*.mjs`), com o Figma como etapa de desenho e conferência (o comando antigo `/fj figma` exportava para o Figma e trazia vetor e traço de volta para o código). O passo a passo exato (arquivos, páginas, componentes, como passar para o código) é a **parte A do `processo-animacao.md`**, que o animador-lote3 está escrevendo (tarefa #59). Até lá:
 - **não invente personagem** no Figma (foi a decisão certa na 1ª execução);
