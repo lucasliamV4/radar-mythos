@@ -58,3 +58,31 @@ Conferência visual:
   5. United 99 publicado, como referência.
 
 **Veredito do revisor:** aprovado nos critérios v1 (P0 e P1 dentro da faixa; P2 com nota). A publicação continua dependendo da aprovação do dono.
+
+## Atualização: Messi v9 (06/12 17:00, ajuste do dono)
+
+Nota do dono no v8: "a bola e o cenário estão pobres, bola muito pequena e sem detalhes e cenário pobre".
+
+**Mudanças no `v3_messi.mjs`:**
+- **bola:** `bola()` com gomos, costuras, sombra, brilho e sombra no chão. Raio de 14–20 px subiu para 32 px na criança e 54 px no adulto.
+- **campinho:** passou a ter 3 camadas, com bairro de Rosario ao fundo, refletores com cone de luz, muro, grama em perspectiva, terra, cal, tufos e gol com rede.
+- **alambrado:** ganhou mourões.
+- **rua:** casas coloridas, portas, janelas com grade, sacadas, toldo, lajotas e poste.
+- **estádio:** placas lisas.
+
+Render local de 4 min 19 s. Saída: `referencia/videos/13-messi/football-mythos_messi_v9.mp4` (12,6 MB).
+
+**Medidas:**
+
+| medida | v9 | faixa |
+|---|---|---|
+| pico período-3 | 0,3 | ≤ 1,0 |
+| luma mediana | 0,316 | ≤ 0,40 |
+| sat média | 0,527 | ≥ 0,38 |
+| quadros mortos | 0 | 0 |
+| movimento no 1º segundo | 4,04 | ≥ 1,5 |
+| plano máximo | 8,0 s | ≤ 8 s |
+| arquibancada (escuro_p20 / luma) | 0,114 / 0,368 | ≤ 0,12 / ≤ 0,42 |
+| loudness | −15,1 LUFS | −16 a −13 |
+
+Aprovado nos critérios v2, que incluem o 19 (bola) e o 20 (cenário em camadas). O detalhe está em `referencia/videos/13-messi/messi_v9_bola_e_cenario.png`.
