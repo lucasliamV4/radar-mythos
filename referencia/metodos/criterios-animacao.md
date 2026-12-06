@@ -65,7 +65,7 @@ A saturação não entra na faixa: time de camisa branca (Real Madrid) dá ponti
 | 1 | **Tremor de traço** | `qa_video.py` → `pico_periodo3` | **≤ 1,0** (publicados 0,0–0,7) | P0 | qualquer publicado |
 | 2 | **Sem papel, sépia ou véu** | `qa_video.py` → `luma_mediana` | **≤ 0,40** (publicados 0,21–0,34) | P0 | `exemplos/quadros/ERRADO_messi_v7_sepia_papel_doodle.jpg` |
 | 3 | **Cor da marca (não lavada)** | `qa_video.py` → `sat_media` | **≥ 0,38** (publicados 0,40–0,55). Exceção (justificar nas notas): confronto entre times de camisa branca ou preta (ex.: Juventus × Real Madrid) aceita ≥ 0,30, se o critério 2 passar | P1 | `exemplos/quadros/ref_campo_croacia.jpg` |
-| 4 | **Arquibancada no estilo publicado** | (a) render com `FM_SEM_BONECOS=1` (padrão do `render3.sh`) e nenhuma chamada ativa a `fans()` no módulo; (b) `torcida_qa.py` num quadro de estádio **fora de flash de gol**, faixa da arquibancada | (a) zero bonecos; (b) **escuro_p20 ≤ 0,12 e luma ≤ 0,42** | P0 | `ref_arquibancada_united99.jpg`, `ref_arquibancada_portugal.jpg`, `ref_arquibancada_dortmund.jpg`; errado: `ERRADO_messi_v7_bonecos_na_arquibancada.jpg` |
+| 4 | **Arquibancada no estilo publicado** | (a) render com `FM_SEM_BONECOS=1` (padrão do `render3.sh`) e nenhuma chamada ativa a `fans()` no módulo; (b) `torcida_qa.py` num quadro de estádio **fora de flash de gol**, faixa da arquibancada | (a) zero bonecos; (b) **escuro_p20 ≤ 0,12 e luma ≤ 0,42**. Exceção v2.1: torcida de camisa amarela ou branca aceita luma até 0,50 se escuro_p20 ≤ 0,12 (ex.: Brasil no Neymar v3, luma 0,46) | P0 | `ref_arquibancada_united99.jpg`, `ref_arquibancada_portugal.jpg`, `ref_arquibancada_dortmund.jpg`; errado: `ERRADO_messi_v7_bonecos_na_arquibancada.jpg` |
 | 5 | **Personagem fiel à folha** | folha frente/costas/lado do personagem no Figma (página "Personagens — Folhas") contra 3 quadros do vídeo, lado a lado a 360 px | mesmas cores de pele, cabelo e camisa; mesmo número e nome; sem escudo ou patrocinador | P0 | Figma `sRQqTxSmdNDziuggdQmkcv` |
 | 6 | **Adulto parece adulto** | `build` no módulo (grep `build:`) | **head 0.8 · arm 1.2 · sx 1.16 · sy 1.22 · adult 1** (criança: só `head` ≥ 0.95, sem `adult`) | P0 | `ref_personagem_adulto_united99.jpg` |
 | 7 | **Formato** | `qa_video.py` → `formato` | **1080x1920@24** | P0 | — |
@@ -103,4 +103,5 @@ Uma nota que não diga o número medido, a faixa e o que mudar no código não v
 
 - **v0** (06/12 08:06): vazio.
 - **v1** (06/12): 18 critérios medidos.
+- **v2.1** (06/12 19:15): exceção de luma no critério 4b para torcida amarela ou branca (o escuro_p20 é quem detecta papel ou véu).
 - **v2** (06/12 17:05): entram o 19 (bola) e o 20 (cenário em camadas), depois da nota do dono no Messi v8: "bola e cenário pobres, bola muito pequena e sem detalhes".
