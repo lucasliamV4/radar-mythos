@@ -12,10 +12,10 @@ const NAR = "/work/animador/lote3/narr";
 const SEG = JSON.parse(readFileSync(`${NAR}/segs.json`, "utf8")).glass, TXT = JSON.parse(readFileSync(`${NAR}/textos.json`, "utf8")).glass;
 export const D0 = 2;
 const q = (sec) => Math.round(sec * 24) + D0;
-export const N = q(53.6) + 50;
-export const TL = { N, starts: SEG.map(([a]) => q(a)), ends: SEG.map(([, b]) => q(b)), qOn: N - 50, loopAt: N, virada: q(29.1), silence: [q(50.2), q(50.9)] };
+const N = q(53.6) + 50;
+const TL0 = { N, starts: SEG.map(([a]) => q(a)), ends: SEG.map(([, b]) => q(b)), qOn: N - 50, loopAt: N, virada: q(29.1), silence: [q(50.2), q(50.9)] };
 export const FREEZE = [];
-export const HOLDS = [[q(46.0), N]];
+const HOLDS0 = [[q(46.0), N]];
 const B = castL1Plain("p5_glass"), AD = { head: 0.8, arm: 1.2, sx: 1.16, sy: 1.22, adult: 1 }, adult = (M, o = {}) => ({ ...M, ...o, build: AD });
 const C = Object.fromEntries(Object.entries(B).map(([k, M]) => [k, adult(M)]));
 const crew = (color, w = 9) => ({ type: "crew", color, w });
@@ -150,7 +150,7 @@ function shInvasion(l) { const c = camBlock(l, 40, [{ s0: 1.0, s1: 1.06 }], 540,
 function shMirB(l) { return doodle(l, seats(l, { len: 120, mode: "cheer", up: 0.6, hug: 1, moves: [{ s0: 1.0, s1: 1.06 }], dadFace: { mouth: "grin", eyes: "happy", tears: 0.4 }, kidFace: { mouth: "grin", eyes: "happy" }, dadHead: 8, kidHead: -8 }), 1.0); }
 
 const S = { hook: 0, rit: q(5.3), lose: q(13.4), card: q(15.0), stad: q(15.0) + 30, board: q(23.6), clock: q(24.9), leave: q(26.8), corner: q(29.0), run: q(32.8), goal: q(39.4), inv: q(46.0), mirB: q(48.0) };
-export function frame(f) {
+function frameSrc(f) {
   resetSat(); ddN = 0; DOODLE = 0; let sc = "", tx = "", cap = true;
   if (f < S.rit) { sc = shHook(f) + SHADE(900, 0.6); const h = f < q(1.4) ? ["YOU'RE|TWELVE.", 1] : ["YOUR DAD SAYS:|“WE NEVER|LEAVE EARLY.”", 3]; tx = textStatic(h[0], h[1], { size: 110, y: 430 }); cap = false; }
   else if (f < S.lose) sc = shRitual(f - S.rit);
@@ -174,3 +174,43 @@ export function frame(f) {
   if (process.env.FM_LAYER === "txt") return svgFrame(tx);
   return svgFrame(sc + tx);
 }
+
+// ====== brief 05/12: remontagem = capa (CF quadros) + trechos do tempo antigo (KEEP, em segundos de segs.json) + pergunta (QF quadros) ======
+// v4: abre no relógio do estádio no 90' (capa) → o ritual pai e filho → o último jogo → o goleiro marca → "We never leave early." → pergunta
+const KEEP = [[5.4, 9.2], [15.8, 31.8], [32.85, 50.2]], CF = 84, QF = 102, VIRADA = 29.1; // 06/12: capa e pergunta no tamanho das falas gravadas
+function clockScene(l, o = {}) {
+  const c = camBlock(l, o.len ?? CF, [{ s0: o.s0 ?? 1.0, s1: o.s1 ?? 1.12, y0: 0, y1: -30 }], 540, 1150);
+  const sec = o.tick ? Math.min(59, Math.floor(l / 24)) : 0, blink = o.tick && Math.floor(l / 12) % 2 ? 0.35 : 1;
+  let s = `<radialGradient id="clkBg" cx="0.5" cy="0.6" r="0.75"><stop offset="0" stop-color="#16306a"/><stop offset="1" stop-color="#03060f"/></radialGradient><rect width="1080" height="1920" fill="url(#clkBg)"/>`;
+  s += Array.from({ length: 16 }, (_, i) => { const R = rng(900 + i), x = (i % 8) * 140 + 40 + R() * 40, y = 1560 + Math.floor(i / 8) * 150 + R() * 40, d = (o.tick ? l : 0) * (0.6 + R() * 0.6) * (i % 2 ? 1 : -1); return `<g transform="translate(${f2(x + d)} ${f2(y)})" fill="#04060b"><circle cx="0" cy="-60" r="34"/><path d="M-80,40 Q-78,-20 0,-22 Q78,-20 80,40 L80,260 L-80,260 Z"/></g>`; }).join("");
+  s += `<rect x="180" y="760" width="16" height="1200" fill="#1a1d24"/><rect x="884" y="760" width="16" height="1200" fill="#1a1d24"/>`;
+  s += `<rect x="110" y="760" width="860" height="620" rx="30" fill="#0a0b0e" stroke="#4a505c" stroke-width="14"/><rect x="150" y="800" width="780" height="540" rx="16" fill="#111318"/>`;
+  s += `<text x="540" y="1180" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="400" fill="#f2b233" letter-spacing="6">90<tspan fill-opacity="${blink}">:</tspan>${String(sec).padStart(2, "0")}</text>`;
+  s += `<text x="540" y="1300" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="96" fill="#f2b233" fill-opacity="0.85">1 – 1</text>`;
+  s += `<radialGradient id="clkGl" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#f2b233" stop-opacity="${f2(0.16 + 0.04 * Math.sin(l * 0.2))}"/><stop offset="1" stop-color="#f2b233" stop-opacity="0"/></radialGradient><ellipse cx="540" cy="1070" rx="620" ry="460" fill="url(#clkGl)"/>`;
+  return c.open + s + c.close;
+}
+const coverScene = (f) => [clockScene(f) + SHADE(760, 0.7), textStatic("DON'T LEAVE|EARLY.", 2, { size: 170, y: 440, maxW: 900 })];
+const questionScene = (l) => [clockScene(l + CF, { len: QF + CF, s0: 1.07, s1: 1.11, tick: 1 }) + `<rect width="1080" height="1920" fill="#000" fill-opacity="${f2(0.25 * BZ.out(clamp(l / 10)))}"/>` + SHADE(900, 0.75),
+  text("GREATEST LAST-MINUTE|GOAL EVER… OR|AGÜERO 2012?", 4, l, { size: 108, y: 400, maxW: 900, style: "blur", stagger: 1 })];
+
+const KQ = KEEP.map(([a, b]) => [q(a), q(b)]), BODY = KQ.reduce((s, [a, b]) => s + b - a, 0), NN = CF + BODY + QF;
+const toNew = (sf) => { let o = CF; for (const [a, b] of KQ) { if (sf >= a && sf < b) return o + sf - a; o += b - a; } return null; };
+const srcOf = (f) => { let k = f - CF; for (const [a, b] of KQ) { if (k < b - a) return a + k; k -= b - a; } return KQ[KQ.length - 1][1] - 1; };
+const HM = HOLDS0.flatMap(([a, b]) => KQ.flatMap(([x, y]) => { const lo = Math.max(a, x), hi = Math.min(b, y); return hi > lo ? [[toNew(lo), toNew(lo) + hi - lo]] : []; }));
+export { NN as N };
+export const HOLDS = [...HM, [NN - QF + 30, NN]];
+export const TL = { N: NN, starts: [0, ...SEG.map(([a]) => toNew(q(a))).filter((x) => x !== null), NN - QF], qOn: NN - QF, loopAt: NN, virada: toNew(q(VIRADA)) ?? CF, silence: [NN - QF - 12, NN - QF], gaps: [], KEEP };
+export function frame(f) {
+  if (f >= CF && f < NN - QF) return frameSrc(srcOf(f));
+  resetSat(); ddN = 0; DOODLE = 0;
+  const [sc0, tx] = f < CF ? coverScene(f) : questionScene(f - (NN - QF)), sc = sc0 + dust(f) + vig();
+  if (process.env.FM_LAYER === "bg") return svgFrame(sc);
+  if (process.env.FM_LAYER === "txt") return svgFrame(tx);
+  return svgFrame(sc + tx);
+}
+// poeira de luz subindo (capa e pergunta nunca ficam paradas)
+function dust(l) { let s = ""; for (let i = 0; i < 46; i++) { const R = rng(4200 + i), sp = 3 + R() * 5, x = (R() * 1080 + 40 * Math.sin(l * 0.05 + i)) % 1080, y = 1920 - ((R() * 1920 + l * sp) % 2100), r = 3 + R() * 9;
+  s += `<circle cx="${f2(x)}" cy="${f2(y)}" r="${f2(r)}" fill="#fff6d8" fill-opacity="${f2(0.12 + 0.25 * Math.abs(Math.sin(l * 0.09 + i)))}"/>`; } return s; }
+// remontagem do som (lote3/tools/som_remonta.py): linha do tempo antiga + capa/pergunta
+export const REMIX = { TL0, CF, QF, KEEP };

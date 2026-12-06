@@ -11,10 +11,10 @@ const NAR = "/work/animador/lote3/narr";
 const SEG = JSON.parse(readFileSync(`${NAR}/segs.json`, "utf8")).mwepu, TXT = JSON.parse(readFileSync(`${NAR}/textos.json`, "utf8")).mwepu;
 export const D0 = 2;
 const q = (sec) => Math.round(sec * 24) + D0;
-export const N = q(55.3) + 50;
-export const TL = { N, starts: SEG.map(([a]) => q(a)), ends: SEG.map(([, b]) => q(b)), qOn: N - 50, loopAt: N, virada: q(34.5), silence: [q(52.2), q(52.9)] };
+const N = q(55.3) + 50;
+const TL0 = { N, starts: SEG.map(([a]) => q(a)), ends: SEG.map(([, b]) => q(b)), qOn: N - 50, loopAt: N, virada: q(34.5), silence: [q(52.2), q(52.9)] };
 export const FREEZE = [];
-export const HOLDS = [[q(21.6), q(22.8)], [q(49.0), N]];
+const HOLDS0 = [[q(21.6), q(22.8)], [q(49.0), N]];
 const B = castL1Plain("p2_mwepu"), AD = { head: 0.8, arm: 1.2, sx: 1.16, sy: 1.22, adult: 1 }, adult = (M, o = {}) => ({ ...M, ...o, build: AD });
 const C = Object.fromEntries(Object.entries(B).map(([k, M]) => [k, adult(M)]));
 C.old = adult(player(SHIRT_DAD, { skin: "negra", hair: "grisalho", style: "curto" }));
@@ -140,11 +140,11 @@ function shMirB(l) { const p = q(50.9) - q(48.9), back = q(53.0) - q(48.9);
   return wallCam(l, { len: 200, laugh: 0, mouth: "press", brow: 0.3, look: [0, 0], sat: 0.85 }); }
 
 const S = { hook: 0, ger: q(7.4), anthem: q(10.6), score: q(16.0), hotel: q(20.0), scared: q(24.0), fk: q(29.2), run: q(34.4), laugh: q(40.0), tv: q(41.9), tv2: q(43.8), card: q(45.75), old: q(45.75) + 30, mirB: q(48.9) };
-export function frame(f) {
+function frameSrc(f) {
   resetSat(); ddN = 0; DOODLE = 0; let sc = "", tx = "", cap = true;
   if (f < S.ger) { sc = shHook(f); const h = f < q(3.7) ? ["THE WORLD LAUGHED|FOR 28 YEARS.", 3] : f < q(5.5) ? ["HE WASN'T|STUPID.", 1] : ["HE WAS|SCARED.", 2]; tx = textStatic(h[0], h[1], { size: 110, y: 430 }); cap = false; }
   else if (f < S.anthem) { const l = f - S.ger; sc = shGermany(l); tx = text("WEST GERMANY ·|1974", 2, l - 2, { size: 110, y: 1180, style: "wipe" }); cap = false; }
-  else if (f < S.score) sc = shAnthem(f - S.anthem);
+  else if (f < S.score) { const l = f - S.anthem; sc = shAnthem(l); if (l < 60) tx = text("WORLD CUP ·|1974", 2, l - 2, { size: 110, y: 1180, style: "wipe" }); }
   else if (f < S.hotel) sc = shScore(f - S.score);
   else if (f < S.scared) sc = shHotel(f - S.hotel);
   else if (f < S.fk) sc = shScared(f - S.scared);
@@ -166,3 +166,47 @@ export function frame(f) {
   if (process.env.FM_LAYER === "txt") return svgFrame(tx);
   return svgFrame(sc + tx);
 }
+
+// ====== brief 05/12: remontagem = capa (CF quadros) + trechos do tempo antigo (KEEP, em segundos de segs.json) + pergunta (QF quadros) ======
+// v4: abre na bola parada diante da barreira (capa) → Zaire na Copa → ameaça → a falta → o chute → "A protest." → pergunta
+const KEEP = [[10.6, 32.1], [34.4, 43.8], [45.75, 52.2]], CF = 72, QF = 88, VIRADA = 34.5;
+function pent(cx, cy, r, rot) { return `<path d="${Array.from({ length: 5 }, (_, i) => { const a = (rot + i * 72 - 90) * Math.PI / 180; return `${i ? "L" : "M"}${f2(cx + r * Math.cos(a))},${f2(cy + r * Math.sin(a))}`; }).join("")}Z" fill="#151515"/>`; }
+function bigBall(cx, cy, R, rot) {
+  let s = `<clipPath id="ballC"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath><circle cx="${cx}" cy="${cy}" r="${R}" fill="#f4f4f0"/><g clip-path="url(#ballC)">` + pent(cx, cy, R * 0.26, rot);
+  for (let i = 0; i < 5; i++) { const a = (rot + i * 72 + 90) * Math.PI / 180; s += pent(cx + R * 0.78 * Math.cos(a), cy + R * 0.78 * Math.sin(a), R * 0.24, rot + 36); }
+  for (let i = 0; i < 5; i++) { const a = (rot + i * 72 + 90) * Math.PI / 180, b = a + Math.PI / 5; s += `<path d="M${f2(cx + R * 0.26 * Math.cos(a))},${f2(cy + R * 0.26 * Math.sin(a))} L${f2(cx + R * 0.6 * Math.cos(a))},${f2(cy + R * 0.6 * Math.sin(a))}" stroke="#555" stroke-width="5"/>`; }
+  s += `<circle cx="${f2(cx + R * 0.35)}" cy="${f2(cy + R * 0.35)}" r="${R}" fill="#000" fill-opacity="0.18"/></g><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#1a1a1a" stroke-width="10"/>` +
+    `<ellipse cx="${f2(cx - R * 0.35)}" cy="${f2(cy - R * 0.4)}" rx="${f2(R * 0.22)}" ry="${f2(R * 0.12)}" fill="#fff" fill-opacity="0.7" transform="rotate(-30 ${f2(cx - R * 0.35)} ${f2(cy - R * 0.4)})"/>`;
+  return s;
+}
+function ballScene(l, o = {}) {
+  const c = camBlock(l, o.len ?? 72, [{ s0: o.s0 ?? 1.0, s1: o.s1 ?? 1.07, y0: 0, y1: -20 }], 540, 1300);
+  let s = stadium(l, { ...DAY, y0: 200, h: 640, jump: 0.15 }) + `<rect y="840" width="1080" height="1080" fill="#3f8f3a"/>`;
+  ["z5", "z8", "mwepu", "z10", "z6"].forEach((m, i) => { s += who("front", { bob: 0, armL: [14, -35], armR: [14, -35], headRot: 2 * Math.sin(l * 0.1 + i), face: { mouth: "press", brow: m === "mwepu" ? -0.6 : 0.1, look: [0, 3] } }, C[m], 170 + i * 185, 1640, 0.62, { shadow: false }); });
+  s = `<filter id="dof"><feGaussianBlur stdDeviation="3"/></filter><g filter="url(#dof)">${s}</g>` + darken(0.45);
+  s += `<radialGradient id="spotB" cx="0.5" cy="0.72" r="0.45"><stop offset="0" stop-color="#fff6d0" stop-opacity="0.35"/><stop offset="1" stop-color="#fff6d0" stop-opacity="0"/></radialGradient><rect width="1080" height="1920" fill="url(#spotB)"/>`;
+  s += `<ellipse cx="540" cy="1730" rx="300" ry="40" fill="#000" fill-opacity="0.5"/>` + bigBall(540, 1440, 290, 8 + 0.6 * Math.sin(l * 0.05));
+  return c.open + s + c.close;
+}
+const coverScene = (f) => [ballScene(f) + SHADE(820, 0.75), textStatic("EVERYONE LAUGHED|AT THIS KICK.", 3, { size: 136, y: 420, maxW: 900 })];
+const questionScene = (l) => [ballScene(l + 72, { len: QF + 72, s0: 1.07, s1: 1.11 }) + darken(0.25 * BZ.out(clamp(l / 10))) + SHADE(900, 0.75),
+  text("A JOKE… OR THE|BRAVEST MAN|ON THE PITCH?", 2, l, { size: 116, y: 400, maxW: 900, style: "blur", stagger: 1 })];
+
+const KQ = KEEP.map(([a, b]) => [q(a), q(b)]), BODY = KQ.reduce((s, [a, b]) => s + b - a, 0), NN = CF + BODY + QF;
+const toNew = (sf) => { let o = CF; for (const [a, b] of KQ) { if (sf >= a && sf < b) return o + sf - a; o += b - a; } return null; };
+const srcOf = (f) => { let k = f - CF; for (const [a, b] of KQ) { if (k < b - a) return a + k; k -= b - a; } return KQ[KQ.length - 1][1] - 1; };
+const HM = HOLDS0.flatMap(([a, b]) => KQ.flatMap(([x, y]) => { const lo = Math.max(a, x), hi = Math.min(b, y); return hi > lo ? [[toNew(lo), toNew(lo) + hi - lo]] : []; }));
+export { NN as N };
+export const HOLDS = [...HM, [NN - QF + 30, NN]];
+export const TL = { N: NN, starts: [0, ...SEG.map(([a]) => toNew(q(a))).filter((x) => x !== null), NN - QF], qOn: NN - QF, loopAt: NN, virada: toNew(q(VIRADA)) ?? CF, silence: [NN - QF - 12, NN - QF], gaps: [], KEEP };
+export function frame(f) {
+  if (f >= CF && f < NN - QF) return frameSrc(srcOf(f));
+  resetSat(); ddN = 0; DOODLE = 0;
+  const [sc0, tx] = f < CF ? coverScene(f) : questionScene(f - (NN - QF)), sc = sc0 + dust(f) + vig();
+  if (process.env.FM_LAYER === "bg") return svgFrame(sc);
+  if (process.env.FM_LAYER === "txt") return svgFrame(tx);
+  return svgFrame(sc + tx);
+}
+// poeira de luz subindo (capa e pergunta nunca ficam paradas)
+function dust(l) { let s = ""; for (let i = 0; i < 46; i++) { const R = rng(4200 + i), sp = 3 + R() * 5, x = (R() * 1080 + 40 * Math.sin(l * 0.05 + i)) % 1080, y = 1920 - ((R() * 1920 + l * sp) % 2100), r = 3 + R() * 9;
+  s += `<circle cx="${f2(x)}" cy="${f2(y)}" r="${f2(r)}" fill="#fff6d8" fill-opacity="${f2(0.12 + 0.25 * Math.abs(Math.sin(l * 0.09 + i)))}"/>`; } return s; }

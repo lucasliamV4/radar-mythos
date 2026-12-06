@@ -1,6 +1,6 @@
 // Football Mythos · formato "história afetiva" — Roger Milla, 1990 (o ritual da bandeirinha)
 import { readFileSync } from "fs";
-import { camBlock, text, textStatic, SHADE, sat, resetSat, svgFrame, vig, flashRect, f2, who, stadium, BZ, clamp, rng, spring } from "./fm2.mjs";
+import { camBlock, text, textStatic, SHADE, sat, resetSat, svgFrame, vig, flashRect, f2, who, stadium, BZ, clamp, rng, spring, darken } from "./fm2.mjs";
 import { REST, PZ, runPose, X0, sitSide, shirtless } from "./fmkit.mjs";
 import { castL1Plain } from "./casts_lote1.mjs";
 import { player } from "./chars.mjs";
@@ -12,10 +12,10 @@ const NAR = "/work/animador/lote3/narr";
 const SEG = JSON.parse(readFileSync(`${NAR}/segs.json`, "utf8")).milla, TXT = JSON.parse(readFileSync(`${NAR}/textos.json`, "utf8")).milla;
 export const D0 = 2;
 const q = (sec) => Math.round(sec * 24) + D0;
-export const N = q(50.8) + 50;
-export const TL = { N, starts: SEG.map(([a]) => q(a)), ends: SEG.map(([, b]) => q(b)), qOn: N - 50, loopAt: N, virada: q(21.5), silence: [q(47.6), q(48.3)] };
+const N = q(50.8) + 50;
+const TL0 = { N, starts: SEG.map(([a]) => q(a)), ends: SEG.map(([, b]) => q(b)), qOn: N - 50, loopAt: N, virada: q(21.5), silence: [q(47.6), q(48.3)] };
 export const FREEZE = [];
-export const HOLDS = [[q(46.9), N]];
+const HOLDS0 = [[q(46.9), N]];
 const B = castL1Plain("p4_milla"), AD = { head: 0.8, arm: 1.2, sx: 1.16, sy: 1.22, adult: 1 }, adult = (M, o = {}) => ({ ...M, ...o, build: AD });
 const C = Object.fromEntries(Object.entries(B).map(([k, M]) => [k, adult(M)]));
 C.local = adult(player(TEE_CREAM, { skin: "negra", hair: "preto", style: "raspado", beard: "bigode" }));
@@ -149,7 +149,7 @@ function shOld(l) { const c = camBlock(l, 80, [{ s0: 1.0, s1: 1.05 }], 540, 950)
   return c.open + stadium(l, { ...DAY, y0: 200, h: 1300, jump: 0.8 }) + face(C.millaold, { mouth: "smile", brow: 0.4, eyes: l > 20 ? "happy" : undefined }, 540, 980, 2.4) + c.close + SHADE(700, 0.5); }
 
 const S = { hook: 0, island: q(7.0), over: q(10.5), list: q(12.3), call: q(15.5), card: q(20.6), bench: q(21.4) + 4, g1: q(24.7), d1: q(25.8), g2: q(29.8), d2: q(31.0), four: q(34.2), quarter: q(38.5), card2: q(41.0), g94: q(42.6), f94: q(44.6), old: q(46.8) };
-export function frame(f) {
+function frameSrc(f) {
   resetSat(); ddN = 0; DOODLE = 0; let sc = "", tx = "", cap = true;
   if (f < S.island) { sc = shHook(f) + SHADE(900, 0.6); const h = f < q(4.7) ? ["HE WAS 38,|RETIRED, AND PLAYING|ON AN ISLAND.", 5] : ["THEN THE|PHONE RANG.", 2]; tx = textStatic(h[0], h[1], { size: 100, y: 362 }); cap = false; }
   else if (f < S.over) { const l = f - S.island; sc = shIsland(l); tx = text("RÉUNION ISLAND ·|1990", 2, l - 2, { size: 104, y: 1000, style: "wipe" }); }
@@ -177,3 +177,42 @@ export function frame(f) {
   if (process.env.FM_LAYER === "txt") return svgFrame(tx);
   return svgFrame(sc + tx);
 }
+
+// ====== brief 05/12: remontagem = capa (CF quadros) + trechos do tempo antigo (KEEP, em segundos de segs.json) + pergunta (QF quadros) ======
+// v5: abre na bandeirinha de escanteio (capa) → Réunion → o telefonema → Itália 1990 → a dança → 1994 aos 42 → pergunta
+const KEEP = [[7.0, 29.8], [34.2, 46.8]], CF = 72, QF = 92, VIRADA = 24.7;
+function bigFlag(x, y, l) { const top = 640, w = 22 * Math.sin(l * 0.25), w2 = 14 * Math.sin(l * 0.25 + 1.3);
+  return `<rect x="${x - 16}" y="${top}" width="32" height="${y - top}" rx="8" fill="#f4f4f0" stroke="#2a2a2a" stroke-width="6"/><rect x="${x - 8}" y="${top}" width="8" height="${y - top}" fill="#fff" fill-opacity="0.6"/>` +
+    `<path d="M${x + 14},${top + 10} C${f2(x + 160)},${f2(top - 20 + w)} ${f2(x + 300)},${f2(top + 40 - w)} ${f2(x + 470 + w2)},${f2(top + 20 + w)} L${f2(x + 450 + w2)},${f2(top + 300 + w)} C${f2(x + 300)},${f2(top + 320 - w)} ${f2(x + 160)},${f2(top + 280 + w)} ${x + 14},${top + 310} Z" fill="#f6d21a" stroke="#6b5600" stroke-width="7"/>` +
+    `<path d="M${x + 14},${top + 160} C${f2(x + 160)},${f2(top + 130 + w)} ${f2(x + 300)},${f2(top + 190 - w)} ${f2(x + 460 + w2)},${f2(top + 160 + w)}" stroke="#c8202a" stroke-width="0" fill="none"/>` +
+    `<circle cx="${x}" cy="${top - 6}" r="20" fill="#f4f4f0" stroke="#2a2a2a" stroke-width="6"/>`; }
+function flagScene(l, o = {}) {
+  const c = camBlock(l, o.len ?? CF, [{ s0: o.s0 ?? 1.0, s1: o.s1 ?? 1.06, y0: 0, y1: -20 }], 540, 1100);
+  let s = stadium(l, { ...DAY, y0: 220, h: 900, jump: 0.7, sky: ["#0b1020", "#1c2a4a"], night: true }) + fans(l, "cheer", { ...FAN90, rows: ROWS_FAR, seed: 505 }) + darken(0.62);
+  s += `<rect y="1250" width="1080" height="670" fill="#2f7a2c"/><path d="M-20,1900 Q260,1520 760,1540" stroke="#f4f4f0" stroke-width="16" fill="none"/><path d="M-20,1560 L1100,1500" stroke="#f4f4f0" stroke-width="14"/>`;
+  s += `<radialGradient id="flSpot" cx="0.45" cy="0.55" r="0.5"><stop offset="0" stop-color="#fff6d0" stop-opacity="0.25"/><stop offset="1" stop-color="#fff6d0" stop-opacity="0"/></radialGradient><rect width="1080" height="1920" fill="url(#flSpot)"/>`;
+  s += `<ellipse cx="420" cy="1560" rx="80" ry="16" fill="#000" fill-opacity="0.4"/>` + bigFlag(360, 1640, l);
+  return c.open + s + c.close;
+}
+const coverScene = (f) => [flagScene(f) + SHADE(760, 0.75), textStatic("ROGER MILLA:|TOO OLD?", 2, { size: 150, y: 420, maxW: 900 })];
+const questionScene = (l) => [flagScene(l + CF, { len: QF + CF, s0: 1.06, s1: 1.1 }) + darken(0.25 * BZ.out(clamp(l / 10))) + SHADE(900, 0.75),
+  text("GREATEST COMEBACK:|MILLA 1990… OR|RONALDO 2002?", 2, l, { size: 110, y: 400, maxW: 900, style: "blur", stagger: 1 })];
+
+const KQ = KEEP.map(([a, b]) => [q(a), q(b)]), BODY = KQ.reduce((s, [a, b]) => s + b - a, 0), NN = CF + BODY + QF;
+const toNew = (sf) => { let o = CF; for (const [a, b] of KQ) { if (sf >= a && sf < b) return o + sf - a; o += b - a; } return null; };
+const srcOf = (f) => { let k = f - CF; for (const [a, b] of KQ) { if (k < b - a) return a + k; k -= b - a; } return KQ[KQ.length - 1][1] - 1; };
+const HM = HOLDS0.flatMap(([a, b]) => KQ.flatMap(([x, y]) => { const lo = Math.max(a, x), hi = Math.min(b, y); return hi > lo ? [[toNew(lo), toNew(lo) + hi - lo]] : []; }));
+export { NN as N };
+export const HOLDS = [...HM, [NN - QF + 30, NN]];
+export const TL = { N: NN, starts: [0, ...SEG.map(([a]) => toNew(q(a))).filter((x) => x !== null), NN - QF], qOn: NN - QF, loopAt: NN, virada: toNew(q(VIRADA)) ?? CF, silence: [NN - QF - 12, NN - QF], gaps: [], KEEP };
+export function frame(f) {
+  if (f >= CF && f < NN - QF) return frameSrc(srcOf(f));
+  resetSat(); ddN = 0; DOODLE = 0;
+  const [sc0, tx] = f < CF ? coverScene(f) : questionScene(f - (NN - QF)), sc = sc0 + dust(f) + vig();
+  if (process.env.FM_LAYER === "bg") return svgFrame(sc);
+  if (process.env.FM_LAYER === "txt") return svgFrame(tx);
+  return svgFrame(sc + tx);
+}
+// poeira de luz subindo (capa e pergunta nunca ficam paradas)
+function dust(l) { let s = ""; for (let i = 0; i < 46; i++) { const R = rng(4200 + i), sp = 3 + R() * 5, x = (R() * 1080 + 40 * Math.sin(l * 0.05 + i)) % 1080, y = 1920 - ((R() * 1920 + l * sp) % 2100), r = 3 + R() * 9;
+  s += `<circle cx="${f2(x)}" cy="${f2(y)}" r="${f2(r)}" fill="#fff6d8" fill-opacity="${f2(0.12 + 0.25 * Math.abs(Math.sin(l * 0.09 + i)))}"/>`; } return s; }

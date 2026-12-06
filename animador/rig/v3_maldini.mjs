@@ -1,6 +1,6 @@
 // Football Mythos · formato "história afetiva" — Cesare e Paolo Maldini (Wembley 1963 → Old Trafford 2003)
 import { readFileSync } from "fs";
-import { camBlock, text, textStatic, SHADE, sat, resetSat, svgFrame, vig, flashRect, f2, who, stadium, BZ, clamp, rng, confetti, spring } from "./fm2.mjs";
+import { camBlock, text, textStatic, SHADE, sat, resetSat, svgFrame, vig, flashRect, f2, who, stadium, BZ, clamp, rng, confetti, spring, darken } from "./fm2.mjs";
 import { REST, PZ, runPose, X0, sitSide } from "./fmkit.mjs";
 import { castL1Plain } from "./casts_lote1.mjs";
 import { fans, ROWS_FAR } from "./torcida.mjs";
@@ -9,10 +9,10 @@ const NAR = "/work/animador/lote3/narr";
 const SEG = JSON.parse(readFileSync(`${NAR}/segs.json`, "utf8")).maldini, TXT = JSON.parse(readFileSync(`${NAR}/textos.json`, "utf8")).maldini;
 export const D0 = 2;
 const q = (sec) => Math.round(sec * 24) + D0;
-export const N = q(52.74) + 50;
-export const TL = { N, starts: SEG.map(([a]) => q(a)), ends: SEG.map(([, b]) => q(b)), qOn: N - 50, loopAt: N, virada: q(35.3), silence: [q(50.6), q(51.4)] };
+const N = q(52.74) + 50;
+const TL0 = { N, starts: SEG.map(([a]) => q(a)), ends: SEG.map(([, b]) => q(b)), qOn: N - 50, loopAt: N, virada: q(35.3), silence: [q(50.6), q(51.4)] };
 export const FREEZE = [];
-export const HOLDS = [[q(16.2), q(19.4)], [q(42.0), q(45.0)], [q(49.4), q(51.4)], [N - 50, N]];
+const HOLDS0 = [[q(16.2), q(19.4)], [q(42.0), q(45.0)], [q(49.4), q(51.4)], [N - 50, N]];
 const B0 = castL1Plain("p7_maldini"), adult = (M, o = {}) => ({ ...M, ...o, build: { head: 0.82, arm: 1.15, sx: 1.06, sy: 1.22, adult: 1 } });
 const TROUSERS = { sock: { base: "#4a4a52", sh: "#3a3a42", line: "#22222a", band: "#4a4a52" }, boot: { base: "#5a3a22", line: "#2a1a10", rim: "#8a5a3a", rimo: 0.3, shc: "#000", sho: 0.3, sole: "#2a1a10" } };
 const C = { ...B0, cesare: adult(B0.cesare), pai: adult(B0.pai, TROUSERS), adult: adult(B0.adult), paolo: adult(B0.paolo), teen: { ...B0.teen, build: { head: 0.9 } } };
@@ -195,7 +195,7 @@ function shClose(l) { const c = camBlock(l, 90, [{ s0: 1.0, s1: 1.04 }], 540, 95
   return doodle(l, c.open + home(l, 1) + face(C.kid, { mouth: "smile", brow: 0.8, eyes: l > 30 ? "happy" : undefined, look: [-4, -3] }, 540, 1230, 2.5, { rot: -3 }) + c.close, 0.7); }
 
 const HOOK = [["SAME CLUB.|SAME ARMBAND.", 3], ["FORTY YEARS|APART.", 2]];
-export function frame(f) {
+function frameSrc(f) {
   resetSat(); ddN = 0; DOODLE = 0; let sc = "", tx = "";
   if (f < S.wem) { sc = shHook(f) + SHADE(700, 0.55); const h = f < q(3.5) ? HOOK[0] : HOOK[1]; tx = textStatic(h[0], h[1], { size: 120, y: 430 }); }
   else if (f < S.lift) { const l = f - S.wem; sc = shWem(l) + SHADE(700, 0.5); tx = text("WEMBLEY ·|MAY 22, 1963", 1, l - 4, { size: 104, y: 1090, style: "wipe" }); }
@@ -228,3 +228,46 @@ export function frame(f) {
   if (process.env.FM_LAYER === "txt") return svgFrame(tx);
   return svgFrame(sc + tx);
 }
+
+// ====== brief 05/12: remontagem = capa (CF quadros) + trechos do tempo antigo (KEEP, em segundos de segs.json) + pergunta (QF quadros) ======
+// v5: abre na taça com as duas braçadeiras (capa) → Wembley 1963 … Manchester 2003 → "Father. Son. Same trophy." → pergunta
+const KEEP = [[6.0, 12.8], [15.6, 28.5], [31.6, 44.6], [45.2, 49.4]], CF = 100, QF = 92, VIRADA = 35.3; // 06/12: capa e pergunta no tamanho das falas gravadas
+// fala regravada (Gazzetta 1998): no lugar de "He grows up hearing one story. / The night at Wembley."
+TXT[8] = "He grows up with one picture."; TXT[9] = "His father, holding the cup.";
+function band(x, y, rot, col, s) { return `<g transform="translate(${x} ${y}) rotate(${rot})"><rect x="-22" y="-36" width="44" height="72" rx="7" fill="${col}" stroke="#2a1e00" stroke-width="${f2(6 / s)}"/>` +
+  `<rect x="-22" y="-36" width="44" height="10" rx="4" fill="#fff" fill-opacity="0.25"/><text x="0" y="16" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="46" fill="#2a1e00">C</text></g>`; }
+function cupScene(l, o = {}) {
+  const c = camBlock(l, o.len ?? CF, [{ s0: o.s0 ?? 1.0, s1: o.s1 ?? 1.14, y0: 0, y1: -30 }], 540, 1150), s = 3.3, cx = 540, cy = 1420;
+  let bg = `<radialGradient id="cupBg" cx="0.5" cy="0.55" r="0.7"><stop offset="0" stop-color="#5a0b16"/><stop offset="1" stop-color="#0c0204"/></radialGradient><rect width="1080" height="1920" fill="url(#cupBg)"/>`;
+  bg += Array.from({ length: 9 }, (_, i) => `<rect x="${i * 130 - 40}" y="0" width="60" height="1920" fill="#000" fill-opacity="0.22"/>`).join("");
+  const glint = 0.5 + 0.5 * Math.sin(l * 0.15);
+  const cup = cupBig(cx, cy, s) + `<g transform="translate(${cx} ${cy}) scale(${s})">` + band(-98, -100, -12 + 6 * Math.sin(l * 0.13), "#c9a24a", s) + band(98, -100, 12 - 6 * Math.sin(l * 0.13 + 1), "#f2c200", s) + `</g>` +
+    `<circle cx="${f2(cx - 70)}" cy="${f2(cy - 480)}" r="${f2(14 + 10 * glint)}" fill="#fff" fill-opacity="${f2(0.5 * glint)}"/>` + `<g clip-path="url(#cupSweep)"><path d="M${f2(-500 + ((l * 24) % 2000))},600 l160,0 l-300,1200 l-160,0 Z" fill="#fff" fill-opacity="0.28"/></g><clipPath id="cupSweep"><rect x="300" y="820" width="480" height="800"/></clipPath>`;
+  const sx = -500 + ((l * 22) % 2200);
+  const sweep = `<clipPath id="cupClip"><rect x="200" y="760" width="680" height="900"/></clipPath><g clip-path="url(#cupClip)"><path d="M${sx},700 l140,0 l-260,1000 l-140,0 Z" fill="#fff" fill-opacity="0.22"/></g>`;
+  return c.open + bg + sweep.slice(0, 0) + `<ellipse cx="540" cy="1640" rx="420" ry="60" fill="#000" fill-opacity="0.45"/>` + cup + c.close;
+}
+const coverScene = (f) => [cupScene(f) + SHADE(820, 0.7), textStatic("ONE CUP.|TWO MALDINIS.", 2, { size: 150, y: 420, maxW: 900 })];
+const questionScene = (l) => [cupScene(l + CF, { len: QF + CF, s0: 1.06, s1: 1.1 }) + darken(0.25 * BZ.out(clamp(l / 10))) + SHADE(900, 0.75),
+  text("GREATER CAPTAIN:|CESARE… OR PAOLO?", 2, l, { size: 118, y: 400, maxW: 900, style: "blur", stagger: 1 })];
+
+const KQ = KEEP.map(([a, b]) => [q(a), q(b)]), BODY = KQ.reduce((s, [a, b]) => s + b - a, 0), NN = CF + BODY + QF;
+const toNew = (sf) => { let o = CF; for (const [a, b] of KQ) { if (sf >= a && sf < b) return o + sf - a; o += b - a; } return null; };
+const srcOf = (f) => { let k = f - CF; for (const [a, b] of KQ) { if (k < b - a) return a + k; k -= b - a; } return KQ[KQ.length - 1][1] - 1; };
+const HM = HOLDS0.flatMap(([a, b]) => KQ.flatMap(([x, y]) => { const lo = Math.max(a, x), hi = Math.min(b, y); return hi > lo ? [[toNew(lo), toNew(lo) + hi - lo]] : []; }));
+export { NN as N };
+export const HOLDS = [...HM, [NN - QF + 30, NN]];
+export const TL = { N: NN, starts: [0, ...SEG.map(([a]) => toNew(q(a))).filter((x) => x !== null), NN - QF], qOn: NN - QF, loopAt: NN, virada: toNew(q(VIRADA)) ?? CF, silence: [NN - QF - 12, NN - QF], gaps: [], KEEP };
+export function frame(f) {
+  if (f >= CF && f < NN - QF) return frameSrc(srcOf(f));
+  resetSat(); ddN = 0; DOODLE = 0;
+  const [sc0, tx] = f < CF ? coverScene(f) : questionScene(f - (NN - QF)), sc = sc0 + dust(f) + vig();
+  if (process.env.FM_LAYER === "bg") return svgFrame(sc);
+  if (process.env.FM_LAYER === "txt") return svgFrame(tx);
+  return svgFrame(sc + tx);
+}
+// poeira de luz subindo (capa e pergunta nunca ficam paradas)
+function dust(l) { let s = ""; for (let i = 0; i < 46; i++) { const R = rng(4200 + i), sp = 3 + R() * 5, x = (R() * 1080 + 40 * Math.sin(l * 0.05 + i)) % 1080, y = 1920 - ((R() * 1920 + l * sp) % 2100), r = 3 + R() * 9;
+  s += `<circle cx="${f2(x)}" cy="${f2(y)}" r="${f2(r)}" fill="#fff6d8" fill-opacity="${f2(0.12 + 0.25 * Math.abs(Math.sin(l * 0.09 + i)))}"/>`; } return s; }
+// remontagem do som (lote3/tools/som_remonta.py): linha do tempo antiga + capa/pergunta
+export const REMIX = { TL0, CF, QF, KEEP };

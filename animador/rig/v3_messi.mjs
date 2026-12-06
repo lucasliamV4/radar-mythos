@@ -4,20 +4,30 @@ import { camBlock, text, textStatic, SHADE, resetSat, svgFrame, vig, f2, who, st
 import { REST, PZ, runPose, X0, walkTense } from "./fmkit.mjs";
 import { castL1Plain } from "./casts_lote1.mjs";
 import { fans, ROWS_FAR } from "./torcida.mjs";
+import { kit, rect } from "./kits2.mjs";
+import { player } from "./chars.mjs";
 
 const NAR = "/work/animador/lote3/narr";
 const SEG = JSON.parse(readFileSync(`${NAR}/segs.json`, "utf8")).messi, TXT = JSON.parse(readFileSync(`${NAR}/textos.json`, "utf8")).messi;
 export const D0 = 2;
 // a narração de 42 s ganha respiros entre os blocos (cartela, olhar, silêncio) → ~50 s
-export const GAPS = [[4.0, 0.7], [6.1, 0.4], [16.3, 1.0], [25.6, 0.8], [30.8, 1.4], [36.2, 1.5], [40.4, 0.6]];
+// v7 (brief 05/12): 40–45 s → só fica o respiro da cartela 1998 ↓ 2004; abre na capa (costas, "MESSI 10", apontando para o céu) e fecha com a pergunta
+export const GAPS = [[36.2, 0.6]];
+// falas novas: abertura no lugar de 0–4.66 e a pergunta no lugar de "Send this to your grandma." — os demais tempos são os de segs.json
+// gravadas em 06/12 e emendadas em narr_messi.wav (segs.json/textos.json já trazem os tempos novos)
+const QA = SEG[SEG.length - 1][0], QLEN = SEG[SEG.length - 1][1] - QA;
 const V = (t) => t + GAPS.reduce((a, [t0, g]) => a + (t >= t0 - 0.05 ? g : 0), 0);
 const q = (sec) => Math.round(V(sec) * 24) + D0;
-export const N = q(41.6) + 50;
-export const TL = { N, starts: SEG.map(([a]) => q(a)), ends: SEG.map(([, b]) => q(b)), qOn: N - 50, loopAt: N, virada: q(36.2), silence: [q(40.4) - 16, q(40.4) - 2], gaps: GAPS };
+export const N = q(QA) + Math.round((QLEN + 0.47) * 24);
+export const TL = { N, starts: SEG.map(([a]) => q(a)), ends: SEG.map(([, b]) => q(b)), qOn: q(QA) - 6, loopAt: N, virada: q(36.2), silence: [q(39.32), q(QA)], gaps: GAPS };
 export const FREEZE = [];
-export const HOLDS = [[q(2.6) + 30, q(6.1) - 24], [q(24.5), q(25.6) - 4], [q(35.1), q(36.2) - 36], [q(39.3), N]];
+export const HOLDS = [[q(24.5), q(25.6) - 4], [q(35.1), q(36.2) - 36], [q(QA) + 30, N]];
 const B0 = castL1Plain("p8_messi"), adult = (M) => ({ ...M, build: { head: 0.82, arm: 1.15, sx: 1.06, sy: 1.22, adult: 1 } });
-const C = { ...B0, celia: adult(B0.celia), coach: adult(B0.coach), messi: adult(B0.messi), leo10: { ...B0.leo10, build: { head: 0.95 } } };
+const BARN = kit({ base: "#a3123a", line: "#3d0712", shc: "#1a0207", sho: 0.26, hem: "#8e1033", collar: { type: "crew", color: "#1a3f8f", w: 8 }, cuff: "#1a3f8f",
+  front: [-1.3, -0.72, -0.14, 0.44, 1.02].map((x) => ({ pts: rect(x, x + 0.29, -0.3, 1.3), fill: "#1a3f8f" })), back: [-1.3, -0.72, -0.14, 0.44, 1.02].map((x) => ({ pts: rect(x, x + 0.29, -0.3, 1.3), fill: "#1a3f8f" })), side: [],
+  name: "MESSI", number: "10", nameStyle: { fill: "#f2c200", ls: 0.04, font: "Barlow Condensed", weight: 800 }, numStyle: { fill: "#f2c200", font: "Barlow Condensed", weight: 800 }, numScale: 1.1,
+  shorts: { base: "#1a3f8f", sh: "#1a3f8f", line: "#0b1d45", rim: "#ffffff", rimo: 0.35, shc: "#000", sho: 0.3, trim: "#a3123a" }, sock: { base: "#1a3f8f", sh: "#1a3f8f", line: "#0b1d45", band: "#a3123a" } });
+const C = { m10: adult(player(BARN, { skin: "clara", hair: "castanho", style: "medio", name: "MESSI", number: "10" })), ...B0, celia: adult(B0.celia), coach: adult(B0.coach), messi: adult(B0.messi), leo10: { ...B0.leo10, build: { head: 0.95 } } };
 
 // ---------- traço "memória": doodle quente (tremor de linha a cada 3 quadros + sépia + papel) ----------
 let ddN = 0;
@@ -71,15 +81,19 @@ const pointUp = (M, x, y, s, k, o = {}) => who("front", { bob: o.bob ?? 0, armL:
 const OTB = { cols: ["#a3123a", "#1a3f8f", "#f2c200", "#f4f4f0"], sky: ["#070a14", "#1a2440"], night: true };
 
 // ---------- planos ----------
-const S = { hook: 0, sky: q(2.6), ros: q(6.1) - 24, tiny: q(8.6), walk: q(12.8), short: q(16.3) - 24, tells: q(18.9), scores: q(22.0), never: q(23.4),
-  there: q(25.6) - 19, looks: q(27.7), died: q(30.8) - 19, never2: q(33.2), card: q(36.2) - 34, still: q(36.2), point: q(38.6), close: q(39.4), end: N - 50 };
-// 0 · gancho: ele marca e aponta para o céu (traço épico) → a câmera sobe para as estrelas
+const S = { hook: 0, sky: q(3.0), ros: q(6.1) - 22, tiny: q(8.6), walk: q(12.8), short: q(16.3) - 24, tells: q(18.9), scores: q(22.0), never: q(23.4),
+  there: q(25.6) - 19, looks: q(27.7), died: q(30.8) - 19, never2: q(33.2), card: q(36.2) - 34, still: q(36.2), point: q(38.6), close: q(39.4), end: q(QA) - 6 };
+// 0 · CAPA (quadro 0 = thumb): de costas, "MESSI 10", os dois dedos para o céu estrelado — a mesma imagem volta no fim (loop)
+function shCover(l, len, o = {}) { const c = camBlock(l, len, [{ s0: o.s0 ?? 1.0, s1: o.s1 ?? 1.06, y0: 0, y1: -20 }], 540, 900), sw = 1.2 * Math.sin(l * 0.12) + 0.5 * Math.sin(l * 0.31);
+  return c.open + sky(l, 1) + `<g transform="rotate(${f2(sw)} 540 1900)">` + who("back", { bob: 0, armL: [168, 4], armR: [168, 4], handL: "point", handR: "point", headRot: 0 }, C.m10, 540, 3000, 2.25, { shadow: false }) + `</g>` + c.close; }
+const COVER = () => textStatic("WHO IS", 99, { size: 120, y: 400, maxW: 900 }) + textStatic("MESSI", 0, { size: 240, y: 610, maxW: 900 }) + textStatic("POINTING AT?", 99, { size: 120, y: 740, maxW: 900 });
+// 0b · gancho: ele marca e aponta para o céu (traço épico) → a câmera sobe para as estrelas
 function shHook(l) { const c = camBlock(l, S.sky, [{ s0: 1.0, s1: 1.06, y0: 30, y1: 0 }], 540, 1100), up = spring(clamp(l / 18), 2.2, 0.6);
   return c.open + stadium(l, { ...OTB, y0: 300, h: 900, jump: 0.9 }) + `<g transform="translate(0 ${f2(200 * (1 - up))})">` + pointUp(C.messi, 540, 2350, 1.6, l, { bob: -6 * Math.abs(Math.sin(l * 0.25)) }) + `</g>` + c.close; }
-function shSky(l) { const len = S.ros - S.sky, u = BZ.io(clamp(l / 30)), c = camBlock(l, len, [{ s0: 1.0, s1: 1.12 }], 540, 760);
+function shSky(l) { const len = S.ros - S.sky, u = BZ.io(clamp(l / 30)), c = camBlock(l, len, [{ s0: 1.0, s1: 1.2, y0: 0, y1: 40 }], 540, 760);
   // a câmera sobe: o estádio desce e some, o céu desce do alto; depois uma estrela cadente cruza o quadro
-  const k = l - 44, star = k > 0 && k < 22 ? `<path d="M${f2(900 - k * 34)},${f2(220 + k * 16)} l60,-28" stroke="#fff8e0" stroke-width="5" stroke-linecap="round" opacity="${f2(Math.sin((k / 22) * Math.PI))}"/>` : "";
-  return c.open + `<g transform="translate(0 ${f2(-1500 * (1 - u))})">${sky(l, u)}${star}</g><g transform="translate(0 ${f2(1700 * u)})">` + stadium(l, { ...OTB, y0: 300, h: 900, jump: 0.6 }) + pointUp(C.messi, 540, 2350, 1.6, l) + `</g>` + c.close; }
+  const st = (k, x0, y0) => (k > 0 && k < 22 ? `<path d="M${f2(x0 - k * 34)},${f2(y0 + k * 16)} l60,-28" stroke="#fff8e0" stroke-width="6" stroke-linecap="round" opacity="${f2(Math.sin((k / 22) * Math.PI))}"/>` : ""), star = st(l - 22, 900, 220) + st(l - 38, 1000, 520);
+  return c.open + `<g transform="translate(0 ${f2(-1500 * (1 - u))})">${sky(l, u)}${star}${dust(l)}</g><g transform="translate(0 ${f2(1700 * u)})">` + stadium(l, { ...OTB, y0: 300, h: 900, jump: 0.6 }) + pointUp(C.messi, 540, 2350, 1.6, l) + `</g>` + c.close; }
 // 1 · Rosario: a avó e o menino de mãos dadas a caminho do treino (RITUAL 1)
 const sw = (p) => PZ({ ...REST, footN: [X0 + 60 * Math.sin(p), 1536 - Math.max(0, 22 * Math.cos(p))], footF: [X0 - 60 * Math.sin(p), 1536 - Math.max(0, -22 * Math.cos(p))], upN: -20 * Math.sin(p), foreN: -15, upF: 20 * Math.sin(p), foreF: -15 });
 function pair(l, x, y, s) { const w = sw((2 * Math.PI * l) / 22), wk = sw((2 * Math.PI * l) / 16 + 1);
@@ -136,13 +150,14 @@ function shStill(l) { const c = camBlock(l, S.point - S.still, [{ s0: 1.0, s1: 1
 function shPoint(l) { const c = camBlock(l, S.close - S.point, [{ s0: 1.0, s1: 1.05, y0: 20, y1: 0 }], 540, 1200), up = spring(clamp(l / 14), 2.2, 0.65);
   return c.open + stadium(l, { ...OTB, y0: 300, h: 900, jump: 0.9 }) + `<g transform="translate(0 ${f2(160 * (1 - up))})">` + pointUp(C.messi, 540, 2350, 1.6, l) + `</g>` + c.close + SHADE(700, 0.5); }
 // 6 · fecho: o rosto olhando para cima, as estrelas (emoção segurada), 0,5 s de silêncio antes da última frase
-function shClose(l) { const c = camBlock(l, N - S.close, [{ s0: 1.0, s1: 1.1, y0: 0, y1: -30 }], 540, 950);
-  return c.open + sky(l, 1) + face(C.messi, { mouth: "smile", brow: 0.6, look: [0, -10], eyes: l > q(40.4) - S.close ? "closed" : undefined }, 540, 1000, 2.4) + c.close; }
+function shClose(l) { const c = camBlock(l, S.end - S.close, [{ s0: 1.0, s1: 1.1, y0: 0, y1: -30 }], 540, 950);
+  return c.open + sky(l, 1) + face(C.messi, { mouth: "smile", brow: 0.6, look: [0, -10], eyes: l > 8 ? "closed" : undefined }, 540, 1000, 2.4) + c.close; }
 
 const HOOK = [["EVERY TIME HE SCORES,|HE POINTS UP.", 4], ["HERE'S|WHY.", 1]];
 export function frame(f) {
   resetSat(); ddN = 0; DOODLE = 0; let sc = "", tx = "";
-  if (f < S.ros) { sc = (f < S.sky ? shHook(f) : shSky(f - S.sky)) + SHADE(950, 0.8) + `<rect y="300" width="1080" height="340" fill="#000" fill-opacity="0.3"/>`; const h = f < q(4.0) - 6 ? HOOK[0] : HOOK[1]; tx = textStatic(h[0], h[1], { size: h === HOOK[0] ? 100 : 120, y: 430 }); }
+  if (f < S.sky) { sc = shCover(f, S.sky) + SHADE(900, 0.75); tx = COVER(); }
+  else if (f < S.ros) { sc = shSky(f - S.sky) + SHADE(700, 0.6); }
   else if (f < S.tiny) { const l = f - S.ros; sc = shRos(l) + SHADE(700, 0.5); tx = text("ROSARIO,|ARGENTINA", 1, l - 2, { size: 110, y: 700, style: "wipe" }); }
   else if (f < S.walk) sc = shTiny(f - S.tiny);
   else if (f < S.short) sc = shWalk(f - S.walk);
@@ -157,13 +172,16 @@ export function frame(f) {
   else if (f < S.still) sc = card(f - S.card, "1998", "2004");
   else if (f < S.point) sc = shStill(f - S.still);
   else if (f < S.close) sc = shPoint(f - S.point);
-  else sc = shClose(f - S.close);
+  else if (f < S.end) sc = shClose(f - S.close);
+  else { const l = f - S.end; sc = shCover(l + 40, N - S.end + 40, { s0: 1.06, s1: 1.1 }) + `<rect width="1080" height="1920" fill="#000" fill-opacity="${f2(0.3 * BZ.out(clamp(l / 10)))}"/>` + SHADE(900, 0.75);
+    tx = text("GREATEST CELEBRATION|EVER… OR|RONALDO'S SIUUU?", 4, l, { size: 104, y: 400, maxW: 900, style: "blur", stagger: 1 }); }
   const low = false, isCard = f >= S.card && f < S.still;
-  if (f < N - 50 && f >= S.tiny && !isCard) { if (!process.env.FM_NOTEXT) sc += TOPB; tx += caption(f, low); }
-  if (f >= N - 50) { const l = f - (N - 50), u = BZ.out(clamp(l / 10));
-    sc += `<rect width="1080" height="1920" fill="#000" fill-opacity="${f2(0.45 * u)}"/>`; tx += text("SEND THIS TO|YOUR GRANDMA.", 4, l, { size: 110, y: 640, style: "blur", stagger: 1 }); }
+  if (f < S.end && (f >= S.sky && f < S.ros || f >= S.tiny) && !isCard) { if (!process.env.FM_NOTEXT) sc += TOPB; tx += caption(f, low); }
   sc += vig();
   if (process.env.FM_LAYER === "bg") return svgFrame(sc);
   if (process.env.FM_LAYER === "txt") return svgFrame(tx);
   return svgFrame(sc + tx);
 }
+// poeira de luz subindo (o céu nunca fica parado)
+function dust(l) { let s = ""; for (let i = 0; i < 46; i++) { const R = rng(4200 + i), sp = 7 + R() * 8, x = (R() * 1080 + 40 * Math.sin(l * 0.05 + i)) % 1080, y = 1920 - ((R() * 1920 + l * sp) % 2100), r = 3 + R() * 9;
+  s += `<circle cx="${f2(x)}" cy="${f2(y)}" r="${f2(r)}" fill="#fff6d8" fill-opacity="${f2(0.12 + 0.25 * Math.abs(Math.sin(l * 0.09 + i)))}"/>`; } return s; }
