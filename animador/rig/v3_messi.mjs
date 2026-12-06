@@ -32,7 +32,9 @@ const C = { m10: adult(player(BARN, { skin: "clara", hair: "castanho", style: "m
 // ---------- traço "memória": doodle quente (tremor de linha a cada 3 quadros + sépia + papel) ----------
 let ddN = 0;
 export let DOODLE = 0;
+// v8 (06/12, direção de arte): o traço tremido saiu — fora do estilo publicado. Se um dia o dono pedir, volte com FM_DOODLE_MEMORIA=1.
 function doodle(f, content, warm = 1) {
+  if (process.env.FM_DOODLE_MEMORIA !== "1") return content;
   if (process.env.FM_POST) { DOODLE = warm; return content; }
   const id = `dd${ddN++}`, seed = Math.floor(f / 3) % 6;
   return `<filter id="${id}" x="0" y="0" width="1080" height="1920" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="tex/disp${seed}.png" x="0" y="0" width="1080" height="1920" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/>` +
@@ -42,12 +44,14 @@ function doodle(f, content, warm = 1) {
 const paper = (f) => `<image href="tex/paper${Math.floor(f / 3) % 4}.png" x="0" y="0" width="1080" height="1920" opacity="0.7"/>`;
 
 // ---------- legenda queimada (todas as falas) ----------
+// índice da 1ª palavra em limão por fala (estilo publicado: branco + final em limão)
+const HL = [5, 3, 1, 3, 5, 5, 4, 1, 1, 2, 3, 2, 4, 2, 1, 4];
 function caption(f, low = false) {
   if (process.env.FM_NOTEXT) return "";
   for (let i = 0; i < SEG.length; i++) {
     const a = q(SEG[i][0]) - 2, b = i + 1 < SEG.length ? Math.min(q(SEG[i][1]) + 10, q(SEG[i + 1][0]) - 3) : q(SEG[i][1]) + 10;
     if (f >= a && f < b) { const t = TXT[i].replace(/\s+/g, " ").replace(/…(?=\S)/g, "… ").replace(/"/g, "“").replace(/“$/, "”");
-      return text(t.toUpperCase(), 99, f - a, { size: 84, x: 130, y: 362, maxW: 820, style: "blur", stagger: 1, out: b - a - 6 }); }
+      return text(t, HL[i] ?? 99, f - a, { size: 84, x: 130, y: 362, maxW: 820, style: "blur", stagger: 1, out: b - a - 6 }); }
   }
   return "";
 }
@@ -59,19 +63,20 @@ const BAND = `<linearGradient id="bandB" x1="0" y1="0" x2="0" y2="1"><stop offse
 // ---------- cenários ----------
 const face = (M, fc, x, hy, s, o = {}) => who("front", { face: fc, armL: o.arms ?? [8, 6], armR: o.arms ?? [8, 6], handL: o.hand, handR: o.hand, headRot: o.rot ?? 0, bob: 0 }, M, x, hy + 700 * s, s, { close: true });
 // rua de Rosario (doodle quente)
+const NITE = `<linearGradient id="nite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#1c2a4a"/></linearGradient><rect width="1080" height="1920" fill="url(#nite)"/>`;
 function street(l) {
-  let s = `<rect width="1080" height="1920" fill="#f1cf96"/>`;
-  for (let i = 0; i < 6; i++) s += `<rect x="${-60 + i * 200}" y="${960 + (i % 2) * 50}" width="180" height="${300 - (i % 2) * 50}" fill="${["#e9c79a", "#d8a878", "#f0d8b0"][i % 3]}" stroke="#7a5233" stroke-width="6"/><rect x="${-20 + i * 200}" y="${1040 + (i % 2) * 50}" width="50" height="70" fill="#7a5233" fill-opacity="0.5"/>`;
-  s += `<rect y="1250" width="1080" height="670" fill="#b9a07a"/><rect y="1250" width="1080" height="14" fill="#8a7050"/>` + Array.from({ length: 10 }, (_, i) => { const R = rng(30 + i); return `<ellipse cx="${f2(R() * 1080)}" cy="${f2(1300 + R() * 600)}" rx="${f2(20 + R() * 40)}" ry="5" fill="#9a8460" fill-opacity="0.6"/>`; }).join("");
+  let s = NITE;
+  for (let i = 0; i < 6; i++) s += `<rect x="${-60 + i * 200}" y="${960 + (i % 2) * 50}" width="180" height="${300 - (i % 2) * 50}" fill="${["#e9c79a", "#d8a878", "#f0d8b0"][i % 3]}" stroke="#1b1424" stroke-width="5"/><rect x="${-20 + i * 200}" y="${1040 + (i % 2) * 50}" width="50" height="70" fill="#1b1424" fill-opacity="0.7"/>`;
+  s += `<rect y="1250" width="1080" height="670" fill="#2b2f3a"/><rect y="1250" width="1080" height="14" fill="#c9c2b0"/>` + Array.from({ length: 6 }, (_, i) => `<rect x="${f2(i * 200 + 40)}" y="1560" width="110" height="10" fill="#c9c2b0" fill-opacity="0.8"/>`).join("");
   return s;
 }
 // o campinho do clube visto do alambrado: a avó fica à esquerda, do lado de fora (ESPELHO: a mesma câmera em todos os jogos)
 function pitch(l, o = {}) {
-  let s = `<rect width="1080" height="1920" fill="${o.dusk ? "#d9a070" : "#f3d9a0"}"/><rect y="1150" width="1080" height="770" fill="#8fae5a"/><rect y="1150" width="1080" height="10" fill="#f4f4f0" fill-opacity="0.6"/>`;
+  let s = NITE + (o.dusk ? `<rect width="1080" height="1150" fill="#000" fill-opacity="0.25"/>` : "") + `<rect y="1150" width="1080" height="770" fill="#2f7a33"/>` + Array.from({ length: 6 }, (_, i) => `<rect y="${1150 + i * 130}" width="1080" height="65" fill="#3a8a3c" fill-opacity="0.5"/>`).join("") + `<rect y="1150" width="1080" height="8" fill="#f4f4f0" fill-opacity="0.9"/>`;
   s += `<g transform="translate(940 1250)"><rect x="-4" y="-150" width="8" height="150" fill="#f4f4f0"/><rect x="-4" y="-150" width="120" height="8" fill="#f4f4f0"/><path d="M4,-142 L110,-120 L110,0" stroke="#f4f4f0" stroke-width="2" fill="none" stroke-dasharray="8 6"/></g>`;
   return s;
 }
-const fence = (x0 = 0, x1 = 360) => { let s = `<g stroke="#5e5a52" stroke-width="3" opacity="0.75">`; for (let x = x0; x <= x1; x += 34) s += `<path d="M${x},1000 L${x + 200},1800 M${x + 200},1000 L${x},1800"/>`; return s + `</g><rect x="${x1}" y="980" width="16" height="840" fill="#5e5a52"/><rect x="${x0}" y="990" width="${x1 - x0}" height="12" fill="#5e5a52"/>`; };
+const fence = (x0 = 0, x1 = 360) => { let s = `<g stroke="#8a93a6" stroke-width="3" opacity="0.75">`; for (let x = x0; x <= x1; x += 34) s += `<path d="M${x},1000 L${x + 200},1800 M${x + 200},1000 L${x},1800"/>`; return s + `</g><rect x="${x1}" y="980" width="16" height="840" fill="#8a93a6"/><rect x="${x0}" y="990" width="${x1 - x0}" height="12" fill="#8a93a6"/>`; };
 // estrelas (o céu para onde ele aponta)
 function sky(l, glow = 0) { let s = `<linearGradient id="skyM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1030"/><stop offset="1" stop-color="#3a3060"/></linearGradient><rect width="1080" height="1920" fill="url(#skyM)"/>`;
   for (let i = 0; i < 70; i++) { const R = rng(800 + i); s += `<circle cx="${f2(R() * 1080)}" cy="${f2(R() * 1900)}" r="${f2(1.5 + R() * 3)}" fill="#fff" fill-opacity="${f2(0.3 + 0.6 * Math.abs(Math.sin(l * 0.06 + i)))}"/>`; }
@@ -137,11 +142,11 @@ function shNever2(l) { const c = camBlock(l, S.card - S.never2, [{ s0: 1.0, s1: 
   return doodle(l, c.open + pitch(l, { dusk: 1 }) + face(C.leo10, { mouth: "sad", brow: -0.7, tears: 0.5, look: [-5, 3] }, 540, 960, 2.5, { rot: -4 }) + c.close, 1.2); }
 // cartela 1998 ↓ 2004
 function card(l, a, b) { const u = BZ.out(clamp(l / 12)), v = BZ.out(clamp((l - 8) / 12)), z = 1 + 0.0015 * l;
-  return `<rect width="1080" height="1920" fill="#14110d"/>` + `<g transform="translate(540 1060) scale(${f2(z)}) translate(-540 -1060)" font-family="Barlow Condensed" font-style="italic" font-weight="800" text-anchor="middle"><text x="540" y="${f2(900 - 20 * (1 - u))}" font-size="200" fill="#f4ecd8" opacity="${f2(u)}">${a}</text>` +
-    `<text x="540" y="1040" font-size="120" fill="#f4ecd8" opacity="${f2(v)}">↓</text><text x="540" y="${f2(1240 + 20 * (1 - v))}" font-size="200" fill="#b8f135" opacity="${f2(v)}">${b}</text></g>`; }
+  return `<rect width="1080" height="1920" fill="#0b1020"/>` + `<g transform="translate(540 1060) scale(${f2(z)}) translate(-540 -1060)" font-family="Barlow Condensed" font-style="italic" font-weight="800" text-anchor="middle"><text x="540" y="${f2(900 - 20 * (1 - u))}" font-size="200" fill="#f4f4f0" opacity="${f2(u)}">${a}</text>` +
+    `<text x="540" y="1040" font-size="120" fill="#f4f4f0" opacity="${f2(v)}">↓</text><text x="540" y="${f2(1240 + 20 * (1 - v))}" font-size="200" fill="#b8f135" opacity="${f2(v)}">${b}</text></g>`; }
 // 5 · INVERSÃO (traço épico): o gol, e ele procura no mesmo lugar — depois para cima
 function shStill(l) { const c = camBlock(l, S.point - S.still, [{ s0: 1.0, s1: 1.04, x0: 10, x1: -10 }], 540, 1380), k = l;
-  let s = stadium(l, { ...OTB, y0: 400, h: 700, jump: k > 22 ? 0.9 : 0.3 }) + fans(l, k > 22 ? "cheer" : "idle", { shirts: ["#a3123a", "#1a3f8f", "#f4f4f0"], scarves: ["#a3123a", "#1a3f8f"], hats: 0.2, rows: ROWS_FAR, seed: 10 });
+  let s = stadium(l, { ...OTB, y0: 400, h: 700, jump: k > 22 ? 0.9 : 0.3 });
   s += `<g transform="translate(760 1640)"><rect x="-10" y="-330" width="14" height="330" fill="#f4f4f0"/><rect x="-10" y="-330" width="250" height="14" fill="#f4f4f0"/>` + Array.from({ length: 9 }, (_, i) => `<path d="M${4 + i * 26},-318 L${4 + i * 26 + (k >= 14 && k < 30 ? 10 * Math.sin(i) : 0)},0" stroke="#f4f4f0" stroke-width="1.5" stroke-opacity="0.6"/>`).join("") + Array.from({ length: 10 }, (_, i) => `<path d="M0,${-300 + i * 32} L240,${-290 + i * 30}" stroke="#f4f4f0" stroke-width="1.5" stroke-opacity="0.6"/>`).join("") + `</g>`;
   if (k < 20) { const x = 140 + k * 12, kick = k > 6 && k < 14, bx = k < 8 ? x + 110 : Math.min(x + 110 + (k - 8) * 46, 880), by = k < 8 ? 1690 : 1690 - 90 * Math.sin(clamp((bx - x - 110) / 500) * Math.PI);
     s += who("side", kick ? PZ({ ...REST, hip: [X0, 1560 - 24 - 335 + 10], lean: -6, footN: [X0 + 150, 1450], footF: [X0 - 30, 1536], upN: 30, foreN: -20, upF: -30, foreF: -40 }) : runPose((2 * Math.PI * k) / 9, X0, { lean: 14 }), C.messi, x, 1720, 0.95) + ballAt(bx, by, 20); }

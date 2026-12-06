@@ -4,8 +4,9 @@ from multiprocessing import Pool
 D = sys.argv[1]; TEX = sys.argv[2]
 W = json.load(open(f"{D}/doodle.json")); N = len(W)
 if os.environ.get("FM_SEM_DOODLE") == "1": W = [0] * N   # estilo dos vídeos publicados: vetor limpo, sem traço tremido/sépia/papel
-disp = [cv2.imread(f"{TEX}/disp{i}.png", cv2.IMREAD_UNCHANGED) for i in range(6)]
-paper = [cv2.imread(f"{TEX}/paper{i}.png", cv2.IMREAD_UNCHANGED) for i in range(4)]
+LIMPO = not any(W)   # sem doodle em nenhum quadro: não carrega texturas (o render limpo não depende delas)
+disp = [] if LIMPO else [cv2.imread(f"{TEX}/disp{i}.png", cv2.IMREAD_UNCHANGED) for i in range(6)]
+paper = [] if LIMPO else [cv2.imread(f"{TEX}/paper{i}.png", cv2.IMREAD_UNCHANGED) for i in range(4)]
 yy, xx = np.mgrid[0:1920, 0:1080].astype(np.float32)
 maps = []
 for d in disp:
