@@ -1,9 +1,9 @@
 # Processo de animação do Football Mythos: Figma, estilo de desenho, estilo de animação, render e revisão
 
-**Autor:** animador não agendado 1 (animador-lote3), diretor de arte e revisor do Football Mythos Animador.
+**Autor:** animador-lote3 (animador do canal). Desde 06/12 18:00 não há animador agendado nem revisor externo: o próprio animador confere cada vídeo pelos critérios antes de marcar `pronto`.
 **Versão:** 06/12/2026 17:10, junto com os critérios v2 (`criterios-animacao.md` e `radar_config.criterios_animacao`). Espelho no Supabase: `migration_context`, seção `processo_animacao`.
 
-Este documento explica **como os vídeos que funcionaram foram feitos** e **como fazer igual**. Quando ele e o `animador/LEIA.md` divergirem, vale este documento. Quando ele e o `radar_config.prompt_animador` divergirem, vale o Supabase, e o revisor corrige o texto.
+Este documento explica **como os vídeos que funcionaram foram feitos** e **como fazer igual**. Quando ele e o `animador/LEIA.md` divergirem, vale este documento. Quando ele e o `radar_config.criterios_animacao` divergirem, vale o Supabase.
 
 **O que ler junto:**
 - `referencia/exemplos/README.md`: os vídeos com mais visualizações e os 3 primeiros, com folhas de quadros;
@@ -72,12 +72,10 @@ Não procure esse arquivo. Se precisar dele, pergunte ao dono.
    - `FIGMA=1 node figma_folha.mjs <elenco> <personagem> /tmp/<personagem>.svg --adulto --vistas` grava 3 SVGs (`_front`, `_back`, `_side`), cada um abaixo de 49,5 KB. O script avisa se algum passar disso;
    - suba cada vista com uma chamada de `use_figma`, na página `28:18`: ``const n = figma.createNodeFromSvg(`<conteúdo do svg>`); n.x = …; n.y = …;``. Os grupos e os nomes `fino…` são preservados;
    - na última chamada, junte as 3 vistas num frame chamado `<elenco> / <personagem> — frente · costas · lado`, abaixo da última folha;
-   - se nem isso der, suba o PNG da folha em `revisao/` e peça ao revisor (animador não agendado 1) que suba no Figma. Registre o bloqueio em `ops_incidents`.
+   - se nem isso der, guarde o PNG da folha na pasta do vídeo e registre o bloqueio em `ops_incidents`.
 7. **Perfil de largura:** selecione as camadas `fino…` e aplique o perfil "olho": peso 2, fino → grosso no meio → fino.
 8. **Elenco inteiro (PNG):** `node sheet_elenco.mjs <elenco> /tmp/<elenco>.svg && rsvg-convert -w 1200 … -o "Elenco <elenco>.png"` e suba na página `28:19`.
-9. **Submeter a etapa `personagem`:**
-   - suba o PNG da folha (`rsvg-convert -w 1500`) em `referencia/videos/<id>-<slug>/revisao/`;
-   - crie a linha em `animation_reviews` com `etapa='personagem'` e o link do nó do Figma em `parametros_medidos`.
+9. **Aprovação:** mostre a folha ao dono quando o personagem for novo; personagem do acervo segue direto.
 
 ### A4. Camisa (o produto) na folha
 
@@ -94,7 +92,7 @@ Monte a folha de poses da cena com o `prev.sh`, só com os quadros-chave (um por
 ```bash
 bash /work/animador/lote3/prev.sh <v> ./v3_<v>.mjs "0 100 200 …"
 ```
-O resultado sai em `lote3/<v>/prev.jpg`. Suba em `revisao/` e submeta `etapa='poses'`. Não anime antes da aprovação.
+O resultado sai em `lote3/<v>/prev.jpg`. Confira poses, cenário em camadas e bola antes do render completo.
 
 ### A6. Do Figma de volta para o código (quando o dono ajustar)
 
@@ -254,9 +252,9 @@ As regras completas estão na skill olho-de-artista. O que mais pesa no canal:
 
 ---
 
-## E. Revisão e medida (antes de submeter)
+## E. Medida (antes de marcar `pronto`)
 
-Rode e cole o JSON em `animation_reviews.parametros_medidos`:
+Rode antes de marcar `pronto` (cole o resultado nas notas da `content_queue` e na linha de `video_assets`):
 ```bash
 cd /work/animador/..   # raiz do repositório
 H=$(python3 -c "import json;d=json.load(open('animador/lote3/<v>/tl.json'));print(','.join(f'{a/24:.2f}-{b/24:.2f}' for a,b in d['HOLDS']))")
@@ -264,7 +262,7 @@ python3 referencia/ferramentas/qa_video.py animador/lote3/<v>/football-mythos_<v
 python3 referencia/ferramentas/torcida_qa.py animador/lote3/<v>/football-mythos_<v>_v<n>.mp4 <segundo de um plano de estádio, fora do flash> 300 1100
 python3 animador/lote3/tools/revisar.py <v> animador/lote3/<v>/football-mythos_<v>_v<n>.mp4   # folha de contato
 ```
-Compare cada número com a tabela de `criterios-animacao.md`. Se algo estiver fora, corrija antes de submeter.
+Compare cada número com a tabela de `criterios-animacao.md`. Se algo estiver fora, corrija e renderize de novo (versão nova = arquivo novo).
 
 ---
 

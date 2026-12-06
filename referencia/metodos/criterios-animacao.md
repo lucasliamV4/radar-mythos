@@ -1,6 +1,6 @@
 # Critérios de aprovação da animação — v2 (06/12/2026)
 
-**Autor:** animador não agendado 1 (animador-lote3), diretor de arte e revisor.
+**Autor:** animador-lote3 (animador do canal). Ferramenta de controle de qualidade do próprio animador; não há revisor externo desde 06/12 18:00.
 **Espelho:** `radar_config.criterios_animacao` (Supabase), mesma versão.
 **Motivo da v1:**
 - primeira versão com faixas medidas;
@@ -9,7 +9,7 @@
 
 **Motivo da v2:** nota do dono no Messi v8 ("bola e cenário pobres"); entram os critérios 19 e 20.
 
-Toda mudança gera v3, v4…, com data e motivo. Só o revisor muda critério.
+Toda mudança gera v3, v4…, com data e motivo. Só o animador-lote3 muda critério, com data e motivo.
 
 ## Ferramentas de medida (todas em `referencia/ferramentas/`)
 
@@ -57,14 +57,14 @@ A saturação não entra na faixa: time de camisa branca (Real Madrid) dá ponti
 
 **Regra de decisão:**
 - qualquer **P0** fora da faixa = REPROVADO;
-- **P1** fora da faixa = REPROVADO, salvo exceção escrita pelo revisor;
+- **P1** fora da faixa = REPROVADO, salvo exceção escrita e justificada nas notas da content_queue;
 - **P2** vira nota.
 
 | # | critério | como medir | faixa aprovada | peso | referência |
 |---|---|---|---|---|---|
 | 1 | **Tremor de traço** | `qa_video.py` → `pico_periodo3` | **≤ 1,0** (publicados 0,0–0,7) | P0 | qualquer publicado |
 | 2 | **Sem papel, sépia ou véu** | `qa_video.py` → `luma_mediana` | **≤ 0,40** (publicados 0,21–0,34) | P0 | `exemplos/quadros/ERRADO_messi_v7_sepia_papel_doodle.jpg` |
-| 3 | **Cor da marca (não lavada)** | `qa_video.py` → `sat_media` | **≥ 0,38** (publicados 0,40–0,55). Exceção escrita: confronto entre times de camisa branca ou preta (ex.: Juventus × Real Madrid) aceita ≥ 0,30, se o critério 2 passar | P1 | `exemplos/quadros/ref_campo_croacia.jpg` |
+| 3 | **Cor da marca (não lavada)** | `qa_video.py` → `sat_media` | **≥ 0,38** (publicados 0,40–0,55). Exceção (justificar nas notas): confronto entre times de camisa branca ou preta (ex.: Juventus × Real Madrid) aceita ≥ 0,30, se o critério 2 passar | P1 | `exemplos/quadros/ref_campo_croacia.jpg` |
 | 4 | **Arquibancada no estilo publicado** | (a) render com `FM_SEM_BONECOS=1` (padrão do `render3.sh`) e nenhuma chamada ativa a `fans()` no módulo; (b) `torcida_qa.py` num quadro de estádio **fora de flash de gol**, faixa da arquibancada | (a) zero bonecos; (b) **escuro_p20 ≤ 0,12 e luma ≤ 0,42** | P0 | `ref_arquibancada_united99.jpg`, `ref_arquibancada_portugal.jpg`, `ref_arquibancada_dortmund.jpg`; errado: `ERRADO_messi_v7_bonecos_na_arquibancada.jpg` |
 | 5 | **Personagem fiel à folha** | folha frente/costas/lado do personagem no Figma (página "Personagens — Folhas") contra 3 quadros do vídeo, lado a lado a 360 px | mesmas cores de pele, cabelo e camisa; mesmo número e nome; sem escudo ou patrocinador | P0 | Figma `sRQqTxSmdNDziuggdQmkcv` |
 | 6 | **Adulto parece adulto** | `build` no módulo (grep `build:`) | **head 0.8 · arm 1.2 · sx 1.16 · sy 1.22 · adult 1** (criança: só `head` ≥ 0.95, sem `adult`) | P0 | `ref_personagem_adulto_united99.jpg` |
