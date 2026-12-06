@@ -1,0 +1,20 @@
+{
+ "football-mythos_maldini_v6.mp4": {
+  "formato": "1080x1920@24",
+  "duracao_s": 44.92,
+  "lufs": -14.5,
+  "pico_db": -1.8,
+  "tremor_mediana_calma": 1.65,
+  "tremor_p90_calma": 4.3,
+  "pico_periodo3": 0.1,
+  "cortes": 18,
+  "plano_medio_s": 2.36,
+  "plano_max_s": 5.08,
+  "mortos_fora_hold": [],
+  "movimento_1s": 4.13,
+  "sat_p10": 0.402,
+  "sat_media": 0.515,
+  "luma_mediana": 0.297,
+  "mb": 13.9
+ }
+}

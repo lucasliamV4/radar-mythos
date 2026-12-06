@@ -6,7 +6,6 @@ import { castL1Plain } from "./casts_lote1.mjs";
 import { player } from "./chars.mjs";
 import { kit } from "./kits2.mjs";
 import { CAR99 } from "./kits5.mjs";
-import { fans, ROWS_FAR, ROWS_NEAR } from "./torcida.mjs";
 
 const NAR = "/work/animador/lote3/narr";
 const SEG = JSON.parse(readFileSync(`${NAR}/segs.json`, "utf8")).glass, TXT = JSON.parse(readFileSync(`${NAR}/textos.json`, "utf8")).glass;
@@ -24,14 +23,25 @@ const JACKET = kit({ base: "#2a3448", line: "#0c1018", shc: "#05070c", sho: 0.28
 C.dad = adult(player(JACKET, { skin: "clara", hair: "castanho", style: "curto", beard: "rala" }));
 C.kid = player(CAR99, { skin: "clara", hair: "loiro", style: "curto" });
 const LEAVERS = [["escuro", "clara", "curto"], ["grisalho", "clara", "calvo"], ["preto", "media", "curto"], ["castanho", "clara", "medio"]].map(([h, sk, st]) => adult(player(JACKET, { skin: sk, hair: h, style: st })));
-const EVE = { cols: ["#1d4fa3", "#f4f4f0", "#1d4fa3", "#2a5fb8", "#8a8f9a", "#2a2a2a"], sky: ["#e9a96b", "#fbe8cc"], standCol: "#5a5650", night: false };
+const EVE = { cols: ["#1d4fa3", "#f4f4f0", "#1d4fa3", "#2a5fb8", "#8a8f9a", "#2a2a2a"], sky: ["#0b1020", "#1c2a4a"], standCol: "#141822", night: true };
 const FANC = { shirts: ["#1d4fa3", "#f4f4f0", "#1d4fa3", "#2a5fb8"], scarves: ["#1d4fa3", "#f4f4f0"], hats: 0.2 };
-const ground = (y = 1180) => `<rect y="${y}" width="1080" height="${1920 - y}" fill="#3f8f3a"/>` + Array.from({ length: 6 }, (_, i) => `<rect y="${y + i * 130}" width="1080" height="65" fill="#47993f" fill-opacity="0.6"/>`).join("");
-const face = (M, fc, x, hy, s, o = {}) => who("front", { face: fc, armL: [8, 6], armR: [8, 6], headRot: o.rot ?? 0, bob: 0 }, M, x, hy + 700 * s, s, { close: true });
+const ground = (y = 1180) => grama(y);
+const NITE = (l, n = 72) => `<linearGradient id="nite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#1c2a4a"/></linearGradient><rect width="1080" height="1920" fill="url(#nite)"/>` + (n ? dust(l, 1150, n) : "");
+// pose viva (modelo v3_messi.mjs): respiração 1,2% em 62 q + piscada de 3 q a cada 72 q
+let FR = 0;
+function whoV(v, pose, M, x, y, s, o) { const ph = x * 0.013, k = Math.sin((2 * Math.PI * FR) / 62 + ph), amp = Math.min(0.012, 6 / (700 * s));
+  const blink = (FR + Math.round(ph * 23)) % 72 < 3 && !(pose.face && pose.face.eyes);
+  const pz = blink ? { ...pose, face: { ...(pose.face ?? {}), eyes: "closed" } } : pose;
+  return `<g transform="translate(${f2(x)} ${f2(y)}) scale(${f2(1 - amp * 0.3 * k)} ${f2(1 + amp * k)}) translate(${f2(-x)} ${f2(-y)})">` + who(v, pz, M, x, y, s, o) + `</g>`; }
+const face = (M, fc, x, hy, s, o = {}) => whoV("front", { face: fc, armL: [8, 6], armR: [8, 6], headRot: o.rot ?? 0, bob: 0 }, M, x, hy + 700 * s, s, { close: true });
+// v5: índice da 1ª palavra em limão por fala (critério 12)
+const HL = [1, 3, 7, 2, 2, 1, 2, 1, 6, 0, 2, 2, 0, 1, 14, 0, 0, 2, 3, 1, 1, 99];
 // ---------- traço "memória": doodle quente (tremor de linha a cada 3 quadros + sépia + papel) ----------
 let ddN = 0;
 export let DOODLE = 0;
+// v5 (06/12): traço tremido e sépia desligados (critérios 1 e 2); só volta com FM_DOODLE_MEMORIA=1 e pedido do dono
 function doodle(f, content, warm = 1) {
+  if (process.env.FM_DOODLE_MEMORIA !== "1") return content;
   if (process.env.FM_POST) { DOODLE = warm; return content; }
   const id = `dd${ddN++}`, seed = Math.floor(f / 3) % 6;
   return `<filter id="${id}" x="0" y="0" width="1080" height="1920" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="tex/disp${seed}.png" x="0" y="0" width="1080" height="1920" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/>` +
@@ -46,7 +56,7 @@ function caption(f, low = false) {
   for (let i = 0; i < SEG.length; i++) {
     const a = q(SEG[i][0]) - 2, b = i + 1 < SEG.length ? Math.min(q(SEG[i][1]) + 10, q(SEG[i + 1][0]) - 3) : q(SEG[i][1]) + 10;
     if (f >= a && f < b) { const t = TXT[i].replace(/\s+/g, " ").replace(/…(?=\S)/g, "… ").replace(/"/g, "“").replace(/“$/, "”");
-      return text(t.toUpperCase(), 99, f - a, { size: 84, x: 130, y: 362, maxW: 820, style: "blur", stagger: 1, out: b - a - 6 }); }
+      return text(t, HL[i] ?? 99, f - a, { size: 84, x: 130, y: 362, maxW: 820, style: "blur", stagger: 1, out: b - a - 6 }); }
   }
   return "";
 }
@@ -74,18 +84,17 @@ function mboard(l, h = 1, a = 1) { return `<rect x="190" y="780" width="700" hei
 // ---------- ESPELHO: os dois lugares na arquibancada (a mesma câmera: rotina no começo, abraço no fim) ----------
 const scarf = (x, y, s, col = "#1d4fa3") => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-70,0 Q0,30 70,0 L70,30 Q0,60 -70,30 Z" fill="${col}"/><path d="M-40,14 L-40,44 M0,22 L0,52 M40,14 L40,44" stroke="#f4f4f0" stroke-width="10"/><rect x="34" y="20" width="30" height="170" fill="${col}"/><rect x="34" y="60" width="30" height="20" fill="#f4f4f0"/><rect x="34" y="120" width="30" height="20" fill="#f4f4f0"/></g>`;
 function seats(l, o = {}) { const c = camBlock(l, o.len ?? 80, o.moves ?? [{ s0: 1.0, s1: 1.05 }], 540, 1250);
-  let s = `<linearGradient id="skG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${o.rain ? "#7a828e" : "#e9a96b"}"/><stop offset="1" stop-color="${o.rain ? "#a9b0ba" : "#fbe8cc"}"/></linearGradient><rect width="1080" height="1920" fill="url(#skG)"/>`;
-  s += `<rect y="380" width="1080" height="1540" fill="#5a5650"/>`;
-  for (let r = 0; r < 4; r++) s += `<rect y="${520 + r * 260}" width="1080" height="26" fill="#3e3a36"/>` + Array.from({ length: 9 }, (_, i) => `<rect x="${i * 125 + (r % 2) * 60 - 20}" y="${470 + r * 260}" width="100" height="70" rx="12" fill="#1d4fa3" fill-opacity="0.85"/>`).join("");
-  if (o.crowd !== false) s += fans(l, o.mode ?? "still", { ...FANC, rows: ROWS_FAR, seed: 130 });
+  let s = `<linearGradient id="skG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${o.rain ? "#0a0e18" : "#0b1020"}"/><stop offset="1" stop-color="${o.rain ? "#1a2236" : "#1c2a4a"}"/></linearGradient><rect width="1080" height="1920" fill="url(#skG)"/>`;
+  s += `<rect y="380" width="1080" height="1540" fill="#0e1119"/>` + [[90, 1], [990, -1]].map(([x, d]) => `<path d="M${x},120 L${x + d * 160},380 L${x + d * 520},380 Z" fill="#fff6d8" fill-opacity="0.08"/><rect x="${x - 40}" y="90" width="80" height="34" rx="5" fill="#0d1322"/>` + [-20, 0, 20].map((dx) => `<circle cx="${x + dx}" cy="107" r="7" fill="#fff6d8"/>`).join("")).join("");
+  for (let r = 0; r < 4; r++) s += `<rect y="${520 + r * 260}" width="1080" height="26" fill="#0f121a"/>` + Array.from({ length: 9 }, (_, i) => `<rect x="${i * 125 + (r % 2) * 60 - 20}" y="${470 + r * 260}" width="100" height="70" rx="12" fill="#1d4fa3" fill-opacity="0.85"/>`).join("");
   const up = o.up ?? 0, ph = l * 0.3;
-  if (o.leaving) for (let i = 0; i < 4; i++) { const x = [120, 260, 800, 960][i] - (l * (3 + i)) % 400 * (i < 2 ? 1 : -1); s += who("back", { bob: 3 * Math.abs(Math.sin(l * 0.3 + i)), armL: [8, 6], armR: [8, 6] }, LEAVERS[i], x, 1900, 0.8, { shadow: false, opacity: 0.9 }); }
-  s += who("front", { bob: -10 * up * Math.abs(Math.sin(ph)), armL: [12 + 150 * up, 10], armR: [12 + (o.hug ? 60 : 150 * up), o.hug ? 40 : 10], handL: up ? "fist" : "relax", handR: o.pie ? "relax" : up ? "fist" : "relax", headRot: o.dadHead ?? 0, face: o.dadFace ?? { mouth: "smile", brow: 0.3 } }, C.dad, 380, 2180, 1.05, { shadow: false });
-  s += who("front", { bob: -12 * up * Math.abs(Math.sin(ph + 1)), armL: [12 + (o.hug ? 70 : 160 * up), o.hug ? 40 : 10], armR: [12 + 160 * up, 10], handL: up ? "fist" : "relax", handR: up ? "fist" : "relax", headRot: o.kidHead ?? 0, face: o.kidFace ?? { mouth: "smile", brow: 0.4, look: [-3, -2] } }, C.kid, 680, 2120, 0.82, { shadow: false });
+  if (o.leaving) for (let i = 0; i < 4; i++) { const x = [120, 260, 800, 960][i] - (l * (3 + i)) % 400 * (i < 2 ? 1 : -1); s += `<g filter="url(#silDark)">` + who("back", { bob: 3 * Math.abs(Math.sin(l * 0.3 + i)), armL: [8, 6], armR: [8, 6] }, LEAVERS[i], x, 1900, 0.8, { shadow: false }) + `</g>`; }
+  s += whoV("front", { bob: -10 * up * Math.abs(Math.sin(ph)), armL: [12 + 150 * up, 10], armR: [12 + (o.hug ? 60 : 150 * up), o.hug ? 40 : 10], handL: up ? "fist" : "relax", handR: o.pie ? "relax" : up ? "fist" : "relax", headRot: o.dadHead ?? 0, face: o.dadFace ?? { mouth: "smile", brow: 0.3 } }, C.dad, 380, 2180, 1.05, { shadow: false });
+  s += whoV("front", { bob: -12 * up * Math.abs(Math.sin(ph + 1)), armL: [12 + (o.hug ? 70 : 160 * up), o.hug ? 40 : 10], armR: [12 + 160 * up, 10], handL: up ? "fist" : "relax", handR: up ? "fist" : "relax", headRot: o.kidHead ?? 0, face: o.kidFace ?? { mouth: "smile", brow: 0.4, look: [-3, -2] } }, C.kid, 680, 2120, 0.82, { shadow: false });
   s += scarf(380, 1580, 0.9) + scarf(680, 1640, 0.75);
   if (o.pie) s += `<g transform="translate(560 1720)"><ellipse rx="56" ry="26" fill="#c8893a" stroke="#6a4210" stroke-width="6"/><path d="M-50,-6 Q0,-30 50,-6" stroke="#e0a858" stroke-width="8" fill="none"/></g>`;
-  s += `<rect y="1760" width="1080" height="160" fill="#4a4640"/><rect y="1750" width="1080" height="14" fill="#2e2b28"/>`;
-  if (o.rain) for (let i = 0; i < 70; i++) { const R = rng(900 + i), y = (R() * 1920 + l * 40) % 1920, x = R() * 1080; s += `<path d="M${f2(x)},${f2(y)} l-8,30" stroke="#dfe6ee" stroke-width="3" stroke-opacity="0.6"/>`; }
+  s += `<rect y="1760" width="1080" height="160" fill="#141822"/><rect y="1750" width="1080" height="14" fill="#0b1020"/>`;
+  if (o.rain) for (let i = 0; i < 70; i++) { const R = rng(900 + i), y = (R() * 1920 + l * 40) % 1920, x = R() * 1080; s += `<path d="M${f2(x)},${f2(y)} l-8,30" stroke="#b8c8e0" stroke-width="3" stroke-opacity="0.45"/>`; }
   return c.open + s + c.close; }
 function shHook(l) { return doodle(l, seats(l, { len: q(5.5), moves: [{ s0: 1.0, s1: 1.04 }, { s0: 1.12, s1: 1.18, y0: -40, y1: -60 }], dadFace: { mouth: l > q(1.6) ? "o" : "smile", brow: 0.4, look: [4, 0] }, dadHead: 6 }), 1.0); }
 // RITUAL ×3 — sábado sim, sábado não: sol · chuva com a torta · a volta para casa
@@ -93,36 +102,36 @@ function shRitual(l) { const a = q(9.4) - q(5.3), b = q(11.1) - q(5.3);
   if (l < a) return doodle(l, seats(l, { len: a, mode: "cheer" }), 1.0);
   if (l < b) return doodle(l, seats(l - a, { len: b - a, rain: 1, pie: 1, moves: [{ s0: 1.05, s1: 1.1 }] }), 1.0);
   const k = l - b, c = camBlock(k, q(13.4) - q(11.1), [{ s0: 1.0, s1: 1.05 }], 540, 1300);
-  let s = `<rect width="1080" height="1920" fill="#e8955a"/><rect y="1240" width="1080" height="680" fill="#8a8478"/>`;
-  for (let i = 0; i < 6; i++) s += `<rect x="${-40 + i * 200}" y="${700 + (i % 2) * 60}" width="190" height="${560 - (i % 2) * 60}" fill="${["#9a5a3a", "#8a4e34", "#a6643e"][i % 3]}" stroke="#4a2a1a" stroke-width="6"/>` + Array.from({ length: 4 }, (_, j) => `<rect x="${-10 + i * 200 + (j % 2) * 80}" y="${780 + (i % 2) * 60 + Math.floor(j / 2) * 160}" width="50" height="70" fill="#f3d9a0" fill-opacity="0.7"/>`).join("");
+  let s = NITE(k) + `<rect y="1240" width="1080" height="680" fill="#2b2f3a"/><rect y="1240" width="1080" height="10" fill="#3d4560"/>` + Array.from({ length: 8 }, (_, i) => `<rect x="${i * 150 - 40}" y="1560" width="90" height="12" fill="#f4f4f0" fill-opacity="0.35"/>`).join("");
+  for (let i = 0; i < 6; i++) s += `<rect x="${-40 + i * 200}" y="${700 + (i % 2) * 60}" width="190" height="${560 - (i % 2) * 60}" fill="${["#5a2e22", "#4e2a20", "#62342a"][i % 3]}" stroke="#1b1424" stroke-width="6"/>` + Array.from({ length: 4 }, (_, j) => `<rect x="${-10 + i * 200 + (j % 2) * 80}" y="${780 + (i % 2) * 60 + Math.floor(j / 2) * 160}" width="50" height="70" fill="#ffcf7a" fill-opacity="0.8"/>`).join("");
   s += who("back", { bob: 3 * Math.abs(Math.sin(k * 0.3)), armL: [8, 6], armR: [30, 20] }, C.dad, 470 - k * 0.6, 2000 - k * 2, 0.95 - k * 0.002, { shadow: false }) + who("back", { bob: 3 * Math.abs(Math.sin(k * 0.3 + 1)), armL: [30, 20], armR: [8, 6] }, C.kid, 620 - k * 0.6, 2000 - k * 2, 0.75 - k * 0.0016, { shadow: false });
   return doodle(l, c.open + s + c.close, 0.9); }
 // "Carlisle lose a lot." — os mesmos lugares, os dois desanimados (placar manual 0–2)
 function shLose(l) { return doodle(l, seats(l, { len: 40, mode: "still", dadFace: { mouth: "sad", brow: -0.4 }, kidFace: { mouth: "sad", brow: -0.5, look: [0, 3] } }) + `<g transform="translate(540 600) scale(0.55) translate(-540 -990)">${mboard(l, 0, 2)}</g>`, 1.0); }
 // cartela de tempo
 function card(l, a, b) { const u = BZ.out(clamp(l / 12)), v = BZ.out(clamp((l - 8) / 12)), z = 1 + 0.0015 * l;
-  return `<rect width="1080" height="1920" fill="#14110d"/>` + `<g transform="translate(540 1060) scale(${f2(z)}) translate(-540 -1060)" font-family="Barlow Condensed" font-style="italic" font-weight="800" text-anchor="middle"><text x="540" y="${f2(900 - 20 * (1 - u))}" font-size="170" fill="#f4ecd8" opacity="${f2(u)}">${a}</text>` +
-    `<text x="540" y="1040" font-size="120" fill="#f4ecd8" opacity="${f2(v)}">↓</text><text x="540" y="${f2(1240 + 20 * (1 - v))}" font-size="170" fill="#b8f135" opacity="${f2(v)}">${b}</text></g>`; }
+  return `<rect width="1080" height="1920" fill="#0b1020"/>` + dust(l, 1920, 40) + `<g transform="translate(540 1060) scale(${f2(z)}) translate(-540 -1060)" font-family="Barlow Condensed" font-style="italic" font-weight="800" text-anchor="middle"><text x="540" y="${f2(900 - 20 * (1 - u))}" font-size="170" fill="#f4f4f0" opacity="${f2(u)}">${a}</text>` +
+    `<text x="540" y="1040" font-size="120" fill="#f4f4f0" opacity="${f2(v)}">↓</text><text x="540" y="${f2(1240 + 20 * (1 - v))}" font-size="170" fill="#b8f135" opacity="${f2(v)}">${b}</text></g>`; }
 // 8 de maio de 1999 (traço épico): o estádio cheio, o placar manual 1–1, o relógio, gente indo embora
 function shStadium(l) { const c = camBlock(l % 96, 96, [{ s0: 1.0, s1: 1.06, x0: 20, x1: -10 }], 540, 1000);
-  return c.open + stadium(l, { ...EVE, y0: 420, h: 620, jump: 0.3 }) + fans(l, "still", { ...FANC, rows: ROWS_FAR, seed: 110 }) + ground(1180) + c.close + SHADE(800, 0.55); }
+  return c.open + stadium(l, { ...EVE, y0: 420, h: 620, jump: 0.3 }) + ground(1180) + c.close + SHADE(800, 0.5); }
 function shBoard(l, h, a) { const c = camBlock(l, 32, [{ s0: 1.0, s1: 1.16, y0: 30, y1: -10 }], 540, 990); return c.open + `<rect width="1080" height="1920" fill="#2a2e36"/>` + mboard(l, h, a) + c.close + SHADE(700, 0.4); }
 function shClock(l) { const c = camBlock(l, 40, [{ s0: 1.0, s1: 1.07 }], 540, 1000), sec = Math.min(59, Math.floor(l * 0.9));
   return c.open + `<rect width="1080" height="1920" fill="#2a2e36"/><rect x="160" y="800" width="760" height="360" rx="20" fill="#0c0e12" stroke="#3a3f4a" stroke-width="10"/><text x="540" y="1060" text-anchor="middle" font-family="Anton" font-size="230" fill="#f2b233">90:${String(sec).padStart(2, "0")}</text>` + c.close + SHADE(700, 0.4); }
 function shLeaving(l) { return seats(l, { len: q(29.0) - q(26.8), mode: "still", leaving: 1, dadFace: { mouth: "press", brow: 0.2 }, kidFace: { mouth: "o", brow: 0.6, look: [-5, 0] }, kidHead: -10 }) + SHADE(700, 0.4); }
 // escanteio; o goleiro de vermelho atravessa o campo
 function shCorner(l) { const c = camBlock(l, 60, [{ s0: 1.0, s1: 1.06 }], 540, 1300);
-  let s = stadium(l, { ...EVE, y0: 300, h: 640, jump: 0.5 }) + fans(l, "ooh", { ...FANC, rows: ROWS_FAR, seed: 111 }) + ground(1000);
-  s += `<path d="M880,1700 L880,1380" stroke="#f4f4f0" stroke-width="8"/><path d="M880,1380 L960,1410 L880,1440 Z" fill="#e8c21a"/><circle cx="840" cy="1690" r="20" fill="#f4f4f0" stroke="#222" stroke-width="4"/><path d="M1080,1720 Q900,1700 780,1760" stroke="#f4f4f0" stroke-width="6" fill="none"/>`;
-  return c.open + s + c.close + SHADE(800, 0.55); }
+  let s = stadium(l, { ...EVE, y0: 300, h: 640, jump: 0.4 }) + ground(1000);
+  s += `<path d="M880,1700 L880,1380" stroke="#f4f4f0" stroke-width="8"/><path d="M880,1380 L960,1410 L880,1440 Z" fill="#e8c21a"/>` + bola(840, 1666, 30, { ground: 1696 }) + `<path d="M1080,1720 Q900,1700 780,1760" stroke="#f4f4f0" stroke-width="6" fill="none"/>`;
+  return c.open + s + c.close + SHADE(800, 0.5); }
 function shKeeperRun(l) { const c = camBlock(l, q(39.4) - q(32.8), [{ s0: 1.0, s1: 1.05, x0: 20, x1: -20 }], 540, 1350);
-  let s = stadium(l, { ...EVE, y0: 300, h: 640, jump: 0.7 }) + fans(l, "ooh", { ...FANC, rows: ROWS_FAR, seed: 112 }) + ground(1000);
+  let s = stadium(l, { ...EVE, y0: 300, h: 640, jump: 0.4 }) + ground(1000);
   ["car4", "car6"].forEach((m, i) => { s += who("side", PZ({ ...REST, headRot: -10 }), C[m], 760 + i * 170, 1640, 0.8); });
   s += who("side", runPose((2 * Math.PI * l) / 9, X0, { lean: 16 }), C.glass, -60 + l * 6, 1760, 0.95);
-  return c.open + s + c.close + SHADE(800, 0.55); }
+  return c.open + s + c.close + SHADE(800, 0.5); }
 // o lance: cabeceio · defesa · a bola cai · o goleiro marca (traço épico)
 function shGoal(l) { const t1 = q(40.6) - q(39.4), t2 = q(42.2) - q(39.4), t3 = q(43.9) - q(39.4), c = camBlock(l, q(46.0) - q(39.4), [{ s0: 1.0, s1: 1.06, x0: 10, x1: -10 }], 540, 1350);
-  let s = stadium(l, { ...EVE, y0: 300, h: 640, jump: l > t3 + 12 ? 1.0 : 0.5 }) + fans(l, l > t3 + 12 ? "cheer" : "ooh", { ...FANC, rows: ROWS_FAR, seed: 113 }) + ground(1000);
+  let s = stadium(l, { ...EVE, y0: 300, h: 640, jump: l > t3 + 12 ? 1.0 : 0.4 }) + ground(1000);
   s += `<g transform="translate(760 1640)"><rect x="-10" y="-330" width="14" height="330" fill="#f4f4f0"/><rect x="-10" y="-330" width="260" height="14" fill="#f4f4f0"/>` + Array.from({ length: 10 }, (_, i) => `<path d="M${4 + i * 24},-318 L${4 + i * 24 + (l > t3 + 8 ? 10 * Math.sin(i) : 0)},0" stroke="#f4f4f0" stroke-width="1.5" stroke-opacity="0.6"/>`).join("") + Array.from({ length: 10 }, (_, i) => `<path d="M0,${-300 + i * 32} L250,${-290 + i * 30}" stroke="#f4f4f0" stroke-width="1.5" stroke-opacity="0.6"/>`).join("") + `</g>`;
   // goleiro do Plymouth na frente do gol: defende o cabeceio
   const dive = clamp((l - t1 + 6) / 8);
@@ -138,20 +147,20 @@ function shGoal(l) { const t1 = q(40.6) - q(39.4), t2 = q(42.2) - q(39.4), t3 = 
   else if (l < t2) { const u = clamp((l - t1) / (t2 - t1)); bx = u < 0.4 ? 460 + 520 * u : 668 - 328 * (u - 0.4) / 0.6; by = u < 0.4 ? 1060 : 1060 - 120 * Math.sin(((u - 0.4) / 0.6) * Math.PI) + 380 * (u - 0.4); }
   else if (l < t3) { const u = clamp((l - t2) / (t3 - t2)); bx = 340; by = 1288 + 412 * u * u; }
   else { const u = clamp((l - t3) / 10); bx = 340 + 560 * u; by = 1700 - 140 * Math.sin(u * Math.PI * 0.8); }
-  s += `<circle cx="${f2(bx)}" cy="${f2(by)}" r="20" fill="#f4f4f0" stroke="#222" stroke-width="4"/>`;
-  return c.open + s + c.close + flashRect(l >= t3 + 8 && l < t3 + 18 ? 0.3 * (1 - (l - t3 - 8) / 10) : 0) + SHADE(800, 0.55); }
+  const hit = (l >= t1 - 1 && l < t1 + 2) || (l >= t3 - 1 && l < t3 + 2); s += bola(bx, by, 48, { ground: 1740, sq: hit ? 0.84 : 1 });
+  return c.open + s + c.close + flashRect(l >= t3 + 8 && l < t3 + 18 ? 0.3 * (1 - (l - t3 - 8) / 10) : 0) + SHADE(800, 0.5); }
 // "Carlisle stay up." — a invasão de campo
 function shInvasion(l) { const c = camBlock(l, 40, [{ s0: 1.0, s1: 1.06 }], 540, 1200);
-  let s = stadium(l, { ...EVE, y0: 300, h: 640, jump: 1.0 }) + fans(l, "cheer", { ...FANC, rows: ROWS_FAR, seed: 114 }) + ground(1000);
+  let s = stadium(l, { ...EVE, y0: 300, h: 640, jump: 1.0 }) + ground(1000);
   for (let i = 0; i < 7; i++) { const R = rng(70 + i); s += who("side", runPose((2 * Math.PI * l) / (8 + i % 3) + i, X0, { lean: 14 }), i % 2 ? C.dad : C.kid, (R() * 1200 + l * (10 + 4 * R())) % 1300 - 100, 1300 + R() * 500, 0.5 + R() * 0.35, { shadow: false }); }
   s += who("front", { bob: -10 * Math.abs(Math.sin(l * 0.3)), armL: [165, 10], armR: [165, 10], handL: "fist", handR: "fist", face: { mouth: "grin", eyes: "happy" } }, C.glass, 540, 2100, 1.0, { shadow: false });
-  return c.open + s + c.close + SHADE(800, 0.55); }
+  return c.open + s + c.close + SHADE(800, 0.5); }
 // ESPELHO B: os mesmos lugares — de pé, abraçados
 function shMirB(l) { return doodle(l, seats(l, { len: 120, mode: "cheer", up: 0.6, hug: 1, moves: [{ s0: 1.0, s1: 1.06 }], dadFace: { mouth: "grin", eyes: "happy", tears: 0.4 }, kidFace: { mouth: "grin", eyes: "happy" }, dadHead: 8, kidHead: -8 }), 1.0); }
 
 const S = { hook: 0, rit: q(5.3), lose: q(13.4), card: q(15.0), stad: q(15.0) + 30, board: q(23.6), clock: q(24.9), leave: q(26.8), corner: q(29.0), run: q(32.8), goal: q(39.4), inv: q(46.0), mirB: q(48.0) };
 function frameSrc(f) {
-  resetSat(); ddN = 0; DOODLE = 0; let sc = "", tx = "", cap = true;
+  resetSat(); ddN = 0; DOODLE = 0; BALLN = 0; let sc = "", tx = "", cap = true;
   if (f < S.rit) { sc = shHook(f) + SHADE(900, 0.6); const h = f < q(1.4) ? ["YOU'RE|TWELVE.", 1] : ["YOUR DAD SAYS:|“WE NEVER|LEAVE EARLY.”", 3]; tx = textStatic(h[0], h[1], { size: 110, y: 430 }); cap = false; }
   else if (f < S.lose) sc = shRitual(f - S.rit);
   else if (f < S.card) sc = shLose(f - S.lose);
@@ -202,15 +211,40 @@ export { NN as N };
 export const HOLDS = [...HM, [NN - QF + 30, NN]];
 export const TL = { N: NN, starts: [0, ...SEG.map(([a]) => toNew(q(a))).filter((x) => x !== null), NN - QF], qOn: NN - QF, loopAt: NN, virada: toNew(q(VIRADA)) ?? CF, silence: [NN - QF - 12, NN - QF], gaps: [], KEEP };
 export function frame(f) {
-  if (f >= CF && f < NN - QF) return frameSrc(srcOf(f));
-  resetSat(); ddN = 0; DOODLE = 0;
+  if (f >= CF && f < NN - QF) { FR = f; return frameSrc(srcOf(f)); }
+  resetSat(); ddN = 0; DOODLE = 0; BALLN = 0; FR = f;
   const [sc0, tx] = f < CF ? coverScene(f) : questionScene(f - (NN - QF)), sc = sc0 + dust(f) + vig();
   if (process.env.FM_LAYER === "bg") return svgFrame(sc);
   if (process.env.FM_LAYER === "txt") return svgFrame(tx);
   return svgFrame(sc + tx);
 }
 // poeira de luz subindo (capa e pergunta nunca ficam paradas)
-function dust(l) { let s = ""; for (let i = 0; i < 46; i++) { const R = rng(4200 + i), sp = 3 + R() * 5, x = (R() * 1080 + 40 * Math.sin(l * 0.05 + i)) % 1080, y = 1920 - ((R() * 1920 + l * sp) % 2100), r = 3 + R() * 9;
-  s += `<circle cx="${f2(x)}" cy="${f2(y)}" r="${f2(r)}" fill="#fff6d8" fill-opacity="${f2(0.12 + 0.25 * Math.abs(Math.sin(l * 0.09 + i)))}"/>`; } return s; }
+function dust(l, yMax = 1920, n = 46) { let s = ""; for (let i = 0; i < n; i++) { const R = rng(4200 + i), sp = 3 + R() * 5, x = (R() * 1080 + 40 * Math.sin(l * 0.05 + i)) % 1080, y = 1920 - ((R() * 1920 + l * sp) % 2100), r = 3 + R() * 9;
+  if (y < yMax) s += `<circle cx="${f2(x)}" cy="${f2(y)}" r="${f2(r)}" fill="#fff6d8" fill-opacity="${f2(0.12 + 0.25 * Math.abs(Math.sin(l * 0.09 + i)))}"/>`; } return s; }
 // remontagem do som (lote3/tools/som_remonta.py): linha do tempo antiga + capa/pergunta
 export const REMIX = { TL0, CF, QF, KEEP };
+
+// ---------- v5 (06/12): bola com gomos e gramado em camadas (critérios 19 e 20; desenho de v3_messi.mjs) ----------
+let BALLN = 0;
+function bola(x, y, r, o = {}) {
+  const id = `bl${BALLN++}`, spin = o.spin ?? (x / r) * 57.3, gy = o.ground ?? null, sq = o.sq ?? 1, ang = o.ang ?? 0;
+  const pent = (cx, cy, rr, a0) => "M" + [0, 1, 2, 3, 4].map((i) => { const a = ((a0 + i * 72 - 90) * Math.PI) / 180; return `${f2(cx + Math.cos(a) * rr)},${f2(cy + Math.sin(a) * rr)}`; }).join(" L") + " Z";
+  let pan = pent(0, 0, r * 0.3, 0); for (let i = 0; i < 5; i++) { const a = ((i * 72 - 90) * Math.PI) / 180; pan += " " + pent(Math.cos(a) * r * 0.82, Math.sin(a) * r * 0.82, r * 0.27, 36); }
+  let seams = ""; for (let i = 0; i < 5; i++) { const a = ((i * 72 - 90) * Math.PI) / 180; seams += `M${f2(Math.cos(a) * r * 0.3)},${f2(Math.sin(a) * r * 0.3)} L${f2(Math.cos(a) * r * 0.56)},${f2(Math.sin(a) * r * 0.56)} `; }
+  let out = "";
+  if (gy != null) { const h = Math.max(0, gy - y - r), k = Math.max(0.35, 1 - h / 400); out += `<ellipse cx="${f2(x + h * 0.08)}" cy="${f2(gy)}" rx="${f2(r * 1.05 * k)}" ry="${f2(r * 0.26 * k)}" fill="#000" fill-opacity="${f2(0.32 * k)}"/>`; }
+  if (o.trail) for (let j = 1; j <= 3; j++) out += `<circle cx="${f2(x - o.trail[0] * j * 0.35)}" cy="${f2(y - o.trail[1] * j * 0.35)}" r="${f2(r * (1 - j * 0.12))}" fill="#f6f5f0" fill-opacity="${f2(0.22 - j * 0.06)}"/>`;
+  return out + `<g transform="translate(${f2(x)} ${f2(y)}) rotate(${f2(ang)}) scale(${f2(1 / sq)} ${f2(sq)}) rotate(${f2(-ang)})"><clipPath id="${id}"><circle r="${f2(r)}"/></clipPath>` +
+    `<circle r="${f2(r)}" fill="#f6f5f0"/><g clip-path="url(#${id})"><g transform="rotate(${f2(spin)})"><path d="${pan}" fill="#1f2430"/><path d="${seams}" stroke="#9aa1ad" stroke-width="${f2(Math.max(1.2, r * 0.05))}" fill="none"/></g>` +
+    `<circle cx="${f2(-r * 0.32)}" cy="${f2(r * 0.32)}" r="${f2(r * 1.05)}" fill="#2b3d55" fill-opacity="0.22"/><ellipse cx="${f2(-r * 0.38)}" cy="${f2(-r * 0.42)}" rx="${f2(r * 0.32)}" ry="${f2(r * 0.2)}" fill="#fff" fill-opacity="0.55"/></g>` +
+    `<circle r="${f2(r)}" fill="none" stroke="#1b1424" stroke-width="${f2(Math.max(2.4, r * 0.08))}"/></g>`;
+}
+// placas de publicidade lisas (sem marca) + grama com faixas em perspectiva + linhas de cal + tufos
+function grama(y0) {
+  let s = `<rect y="${y0}" width="1080" height="40" fill="#141a2c"/><rect y="${y0}" width="1080" height="5" fill="#3d4560"/>` + Array.from({ length: 8 }, (_, i) => `<rect x="${i * 140 + 10}" y="${y0 + 10}" width="120" height="22" fill="${["#24305e", "#f4f4f0"][i % 2]}" fill-opacity="0.35"/>`).join("");
+  const g0 = y0 + 40; s += `<rect y="${g0}" width="1080" height="${1920 - g0}" fill="#2f7a33"/>`;
+  for (let i = -4; i < 12; i++) { const x0 = i * 180; s += `<path d="M${x0},${g0} L${x0 + 90},${g0} L${x0 + 260},1920 L${x0 + 60},1920 Z" fill="#3a8a3c" fill-opacity="0.5"/>`; }
+  s += `<path d="M0,${g0 + 10} L1080,${g0 + 10}" stroke="#f4f4f0" stroke-width="6" stroke-opacity="0.7"/>`;
+  const R = rng(55 + y0); for (let i = 0; i < 30; i++) { const x = R() * 1080, y = g0 + 40 + R() * (1880 - g0), h = 8 + R() * 10; s += `<path d="M${f2(x)},${f2(y)} l-3,-${f2(h)} M${f2(x + 4)},${f2(y)} l1,-${f2(h * 1.2)} M${f2(x + 8)},${f2(y)} l4,-${f2(h)}" stroke="#4a9c44" stroke-width="2.5"/>`; }
+  return s;
+}

@@ -1,0 +1,20 @@
+{
+ "football-mythos_glass_v5.mp4": {
+  "formato": "1080x1920@24",
+  "duracao_s": 44.92,
+  "lufs": -14.7,
+  "pico_db": -1.8,
+  "tremor_mediana_calma": 1.06,
+  "tremor_p90_calma": 4.29,
+  "pico_periodo3": 0.1,
+  "cortes": 14,
+  "plano_medio_s": 2.99,
+  "plano_max_s": 6.58,
+  "mortos_fora_hold": [],
+  "movimento_1s": 5.97,
+  "sat_p10": 0.483,
+  "sat_media": 0.501,
+  "luma_mediana": 0.219,
+  "mb": 12.1
+ }
+}
