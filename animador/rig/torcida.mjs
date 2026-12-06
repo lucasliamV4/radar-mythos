@@ -53,6 +53,7 @@ export const ROWS_FAR = [{ y: 900, s: 0.5, n: 9 }, { y: 1030, s: 0.62, n: 7 }, {
 export const ROWS_NEAR = [{ y: 1150, s: 0.7, n: 7 }, { y: 1450, s: 1.0, n: 5 }, { y: 1820, s: 1.35, n: 4 }];
 // o.rows, o.rise(l) → 0..1 por pessoa, o.mode(i, ri) → modo por pessoa (opcional)
 export function fans(l, mode, o = {}) {
+  if (process.env.FM_SEM_BONECOS === "1") return "";   // estilo dos vídeos publicados: arquibancada só de pontinhos
   const rows = o.rows ?? ROWS_FAR; let s = "";
   rows.forEach((rw, ri) => {
     for (let i = 0; i < rw.n; i++) { const x = (i + 0.5 + (ri % 2) * 0.35) * (1080 / rw.n) - 30, k = o.rise ? clamp(o.rise(l) - i * 0.03 - ri * 0.08) : 1, md = o.mode ? o.mode(i, ri) ?? mode : mode;

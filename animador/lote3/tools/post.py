@@ -1,8 +1,9 @@
 # pós-processo do traço "doodle": deslocamento + calor + papel na camada de cena, texto por cima
-import sys, json, cv2, numpy as np
+import sys, os, json, cv2, numpy as np
 from multiprocessing import Pool
 D = sys.argv[1]; TEX = sys.argv[2]
 W = json.load(open(f"{D}/doodle.json")); N = len(W)
+if os.environ.get("FM_SEM_DOODLE") == "1": W = [0] * N   # estilo dos vídeos publicados: vetor limpo, sem traço tremido/sépia/papel
 disp = [cv2.imread(f"{TEX}/disp{i}.png", cv2.IMREAD_UNCHANGED) for i in range(6)]
 paper = [cv2.imread(f"{TEX}/paper{i}.png", cv2.IMREAD_UNCHANGED) for i in range(4)]
 yy, xx = np.mgrid[0:1920, 0:1080].astype(np.float32)
