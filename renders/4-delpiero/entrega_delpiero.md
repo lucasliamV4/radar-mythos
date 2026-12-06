@@ -1,8 +1,9 @@
-# Entrega · #4 Del Piero aplaudido no Bernabéu · football-mythos_delpiero_v8 (PRÉVIA MUDA)
+# Entrega · #4 Del Piero aplaudido no Bernabéu · football-mythos_delpiero_v8
 
-**Status:** prévia sem áudio. Falta narração: os .wav antigos não foram migrados e não há chave de TTS nesta execução. Não publicar esta versão.
+**Status:** pronto, com narração final (06/12). Aguarda a aprovação do dono; sem horário na grade.
 
-- Arquivo: `football-mythos_delpiero_v8_previa-muda.mp4` · 43.0 s · 1080×1920 · 24 fps · sem áudio
+- Arquivo: `football-mythos_delpiero_v8.mp4` · 44,9 s · 1080×1920 · 24 fps · AAC 48 kHz
+- Prévia muda anterior (referência): `football-mythos_delpiero_v8_previa-muda.mp4`
 - Capa (quadro 0): `football-mythos_delpiero_capa.png`
 - Módulo: `v3_delpiero.mjs` (copiar para `animador/rig/` no branch animador)
 
@@ -33,26 +34,20 @@ Greatest away ovation ever… or Ronaldinho 2005?
 ## Patrocínio
 Sponsored by Football Jersey · thefootballjerseystore.com (YouTube: "inclui promoção paga"; TikTok: "Conteúdo de marca").
 
-## Falas novas a gravar (voz Neno, mesmo estilo)
-1. "Eighty thousand rival fans. They stood up for him." — 0,0–3,0 s, sobre a capa
-2. "Greatest away ovation ever… or Ronaldinho 2005?" — últimos 3,8 s, com 0,5 s de silêncio antes
-
-## Montagem da narração
-A prévia é capa + trechos do tempo antigo + pergunta. Recortar a narração antiga (tempos de `narr/segs.json`) assim:
-1. 0,0–3.00 s: fala nova de abertura (sobre a capa).
-2. trecho antigo 5.00–38.00 s.
-3. trecho antigo 41.00–43.20 s.
-   (no trecho 5,0–38,0 s entra 1,0 s de silêncio extra em 23,5 s, antes de "Why him?", como na versão anterior)
-4. últimos 3.83 s: a pergunta (fala nova), com ~0,5 s de silêncio antes.
-
-Falas antigas que ficam fora: "Eighty thousand rival fans stood up."; "For him."; "Nineteen years at Juventus."; "Send this to a rival fan who's still your friend."
-
-Depois de gravar: emendar a −3 dB, atualizar `segs.json`/`textos.json`, ajustar `som.py` (N=1033, HOLDS) e rodar `render3.sh delpiero ./v3_delpiero.mjs delpiero 8` completo (com som).
+## Narração (06/12)
+- Gemini 3.8 Flash TTS, voz Neno, estilo da seção narracao; pausas internas ≤ 0,3 s.
+  1. "Eighty thousand rival fans. They stood up for him." — 0,08–4,1 s, sobre a capa (atempo 1,08)
+  2. "Greatest away ovation ever… or Ronaldinho 2005?" — 39,3–44,7 s, depois de 0,51 s de silêncio (atempo 1,2)
+- Corpo: narração antiga nos trechos 5,1–37,6 e 41,0–43,0 s; o respiro antes de "Why him?" caiu de 1,0 para 0,4 s para caber em 45 s. A −3 dB como a antiga. Narração final em animador/lote3/narr/narr_delpiero.wav.
+- Conferido por transcrição automática do mp4: todas as falas na ordem, sem sobreposição e sem sobra das antigas.
+- Som: `lote3/tools/som_remonta.py` (o som antigo recortado nos mesmos trechos do vídeo; capa e pergunta com o leito antigo sem a voz antiga). Torcida sintética: as gravações Mixkit não estão no repositório e o site estava bloqueado.
+- Capa CF=100 quadros e pergunta QF=140 quadros, no tamanho das falas.
+- Ponto para revisão (não é P0): de 5 a 7,5 s a legenda "MADRID, NOVEMBER 2008." aparece junto com a cartela "BERNABÉU, NOVEMBER 5, 2008" (informação repetida).
 
 ## Revisão automática
 ```
-quadros 1033 (N=1033) · diferença último×primeiro: 37.62
-1033 quadros a 24 fps · trechos mortos fora de hold: 0
+quadros 1078 (N=1078) · diferença último×primeiro: 37.72
+1078 quadros a 24 fps · trechos mortos fora de hold: 0
 ```
 
 ## Checklist do brief 05/12
@@ -60,8 +55,8 @@ quadros 1033 (N=1033) · diferença último×primeiro: 37.62
 2. Dá para saber quem é a estrela sem ler o título? — **sim (nome e número nas costas)**
 3. Há alguém que tinha certeza, ou que perdeu o momento (ironia)? — **sim (o estádio que vaiava acaba aplaudindo)**
 4. O título fica sem número no início e, se houver megastar, ela está nos 3 primeiros termos? — **sim ("Why Del Piero…")**
-5. Os 2 primeiros segundos têm a contradição falada? — **sim no texto; a fala depende da gravação (pendente)**
-6. O vídeo termina com uma pergunta de 2 opções, na tela e na fala? — **sim no texto; a fala depende da gravação (pendente)**
+5. Os 2 primeiros segundos têm a contradição falada? — **sim (falada e escrita)**
+6. O vídeo termina com uma pergunta de 2 opções, na tela e na fala? — **sim (falada e escrita)**
 7. A capa é diferente das últimas 5? — **sim (diferente da de Messi: estádio cheio, camisa listrada)**
 
-Resultado: visual ok; falta a narração.
+Resultado: todos os itens sim (ou não se aplica), sem P0; narração final conferida.

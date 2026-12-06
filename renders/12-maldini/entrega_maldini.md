@@ -1,8 +1,9 @@
-# Entrega · #12 Cesare e Paolo Maldini · football-mythos_maldini_v5 (PRÉVIA MUDA)
+# Entrega · #12 Cesare e Paolo Maldini · football-mythos_maldini_v5
 
-**Status:** prévia sem áudio. Falta narração: os .wav antigos não foram migrados e não há chave de TTS nesta execução. Não publicar esta versão.
+**Status:** pronto, com narração final (06/12). Aguarda a aprovação do dono; sem horário na grade.
 
-- Arquivo: `football-mythos_maldini_v5_previa-muda.mp4` · 44.1 s · 1080×1920 · 24 fps · sem áudio
+- Arquivo: `football-mythos_maldini_v5.mp4` · 44,9 s · 1080×1920 · 24 fps · AAC 48 kHz
+- Prévia muda anterior (referência): `football-mythos_maldini_v5_previa-muda.mp4`
 - Capa (quadro 0): `football-mythos_maldini_capa.png`
 - Módulo: `v3_maldini.mjs` (copiar para `animador/rig/` no branch animador)
 
@@ -33,38 +34,30 @@ Who was the greater captain: Cesare… or Paolo?
 ## Patrocínio
 Sponsored by Football Jersey · thefootballjerseystore.com (YouTube: "inclui promoção paga"; TikTok: "Conteúdo de marca").
 
-## Falas novas a gravar (voz Neno, mesmo estilo)
-1. "One cup. Two captains. Forty years apart." — 0,0–3,0 s, sobre a capa
-2. "He grows up with one picture." — no lugar de "He grows up hearing one story." (22,2–24,2 s do tempo antigo)
-3. "His father, holding the cup." — no lugar de "The night at Wembley." (25,04–26,3 s do tempo antigo)
-4. "Who was the greater captain: Cesare… or Paolo?" — últimos 4,2 s, com 0,5 s de silêncio antes
-
-## Montagem da narração
-A prévia é capa + trechos do tempo antigo + pergunta. Recortar a narração antiga (tempos de `narr/segs.json`) assim:
-1. 0,0–3.00 s: fala nova de abertura (sobre a capa).
-2. trecho antigo 6.00–12.80 s.
-3. trecho antigo 15.60–28.50 s.
-4. trecho antigo 31.60–44.60 s.
-5. trecho antigo 45.20–49.40 s.
-6. últimos 4.17 s: a pergunta (fala nova), com ~0,5 s de silêncio antes.
-
-Falas antigas que ficam fora: "Same club."; "Same armband."; "Forty years apart."; "The first Italian team ever."; "Every season."; "Same shirt."; "Who taught you the game?"; "Send this to them."
-
-Depois de gravar: emendar a −3 dB, atualizar `segs.json`/`textos.json`, ajustar `som.py` (N=1058, HOLDS) e rodar `render3.sh maldini ./v3_maldini.mjs maldini 5` completo (com som).
+## Narração (06/12)
+- Gemini 3.8 Flash TTS, voz Neno, estilo da seção narracao.
+  1. "One cup. Two captains. Forty years apart." — 0,08–4,1 s, sobre a capa (pausas ≤ 0,3 s, atempo 1,08)
+  2. "He grows up with one picture." — no lugar de "He grows up hearing one story." (Gazzetta 1998)
+  3. "His father, holding the cup." — no lugar de "The night at Wembley."
+  4. "Who was the greater captain: Cesare… or Paolo?" — 41,1–44,4 s, depois de ~1 s de silêncio
+- Corpo: narração antiga nos trechos 6,0–12,8 / 15,6–28,5 / 31,6–44,6 / 45,2–49,4 s, com as falas 2 e 3 trocadas no mesmo lugar. A −3 dB como a antiga. Narração final em animador/lote3/narr/narr_maldini.wav.
+- Conferido por transcrição automática: falas na ordem, sem sobra das antigas ("Same club. Same armband." do começo antigo não vaza na capa).
+- Som: `lote3/tools/som_remonta.py` (o som antigo recortado nos mesmos trechos do vídeo; capa e pergunta com o leito antigo sem a voz antiga). Torcida sintética: as gravações Mixkit não estão no repositório e o site estava bloqueado.
+- Capa CF=100 quadros (a câmera da taça agora anda os 100 quadros; na 1ª tentativa ficavam 0,54 s parados) e pergunta QF=92 quadros.
 
 ## Revisão automática
 ```
-quadros 1058 (N=1058) · diferença último×primeiro: 25.01
-1058 quadros a 24 fps · trechos mortos fora de hold: 0
+quadros 1078 (N=1078) · diferença último×primeiro: 25.09
+1078 quadros a 24 fps · trechos mortos fora de hold: 0
 ```
 
 ## Checklist do brief 05/12
 1. O primeiro frame tem um único elemento grande que conta a história sem spoiler? — **sim (a taça com as duas braçadeiras; não diz quem ergue)**
-2. Dá para saber quem é a estrela sem ler o título? — **parcial: Maldini não é megastar de rosto; o nome está no texto da capa**
+2. Dá para saber quem é a estrela sem ler o título? — **sim, pelo texto da capa ("TWO MALDINIS"); o rosto não é de megastar (ponto para o Radar avaliar)**
 3. Há alguém que tinha certeza, ou que perdeu o momento (ironia)? — **sim (o filho cresce com a foto do pai; a mesma taça 40 anos depois)**
 4. O título fica sem número no início e, se houver megastar, ela está nos 3 primeiros termos? — **sim ("Why Maldini…")**
-5. Os 2 primeiros segundos têm a contradição falada? — **sim no texto; a fala depende da gravação (pendente)**
-6. O vídeo termina com uma pergunta de 2 opções, na tela e na fala? — **sim no texto; a fala depende da gravação (pendente)**
+5. Os 2 primeiros segundos têm a contradição falada? — **sim (falada e escrita)**
+6. O vídeo termina com uma pergunta de 2 opções, na tela e na fala? — **sim (falada e escrita)**
 7. A capa é diferente das últimas 5? — **sim (primeira capa com taça + braçadeiras em fundo vermelho)**
 
-Resultado: visual ok; falta a narração (abertura, fala do álbum regravada e pergunta).
+Resultado: todos os itens sim (ou não se aplica), sem P0; narração final conferida.

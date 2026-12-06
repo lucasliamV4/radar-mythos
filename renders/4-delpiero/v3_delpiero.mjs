@@ -8,7 +8,7 @@ import { fans, ROWS_FAR, ROWS_NEAR } from "./torcida.mjs";
 const NAR = "/work/animador/lote3/narr";
 const SEG = JSON.parse(readFileSync(`${NAR}/segs.json`, "utf8")).delpiero, TXT = JSON.parse(readFileSync(`${NAR}/textos.json`, "utf8")).delpiero;
 export const D0 = 2;
-export const GAPS = [[23.5, 1.0]]; // o aplauso respira 1 s a mais antes de "Why him?"
+export const GAPS = [[23.5, 0.4]]; // o aplauso respira 0,4 s a mais antes de "Why him?" (06/12: era 1 s; corte para caber em 45 s)
 const V = (t) => t + GAPS.reduce((a, [t0, g]) => a + (t >= t0 - 0.05 ? g : 0), 0);
 const q = (sec) => Math.round(V(sec) * 24) + D0;
 const N = q(47.0) + 50;
@@ -169,7 +169,7 @@ const JUVN = mkKit({ base: "#f6f6f2", line: "#2a2a2a", shc: "#000", sho: 0.2, he
   shorts: { base: "#f6f6f2", sh: "#f6f6f2", line: "#7a7f86", rim: "#ffffff", rimo: 0.35, shc: "#000", sho: 0.3, trim: "#111111" }, sock: { base: "#f6f6f2", sh: "#f6f6f2", line: "#7a7f86", band: "#111111" } });
 import { player } from "./chars.mjs";
 const DPN = adult(player(JUVN, { skin: "clara", hair: "escuro", style: "curto", beard: "rala", name: "DEL PIERO", number: "10" }));
-const KEEP = [[5.0, 38.0], [41.0, 43.2]], CF = 72, QF = 92, VIRADA = 21.6;
+const KEEP = [[5.1, 37.6], [41.0, 43.0]], CF = 100, QF = 140, VIRADA = 21.6; // 06/12: capa e pergunta no tamanho das falas gravadas
 function bernabeu(l, o = {}) {
   const c = camBlock(l, o.len ?? CF, [{ s0: o.s0 ?? 1.0, s1: o.s1 ?? 1.06, y0: 0, y1: -20 }], 540, 1000);
   let s = stadium(l, { ...RMA, y0: 200, h: 1100, jump: 0.8 }) + fans(l, "clap", { ...FANR, rows: ROWS_NEAR, seed: 301 }) + darken(0.5);
@@ -199,3 +199,5 @@ export function frame(f) {
 // poeira de luz subindo (capa e pergunta nunca ficam paradas)
 function dust(l) { let s = ""; for (let i = 0; i < 46; i++) { const R = rng(4200 + i), sp = 3 + R() * 5, x = (R() * 1080 + 40 * Math.sin(l * 0.05 + i)) % 1080, y = 1920 - ((R() * 1920 + l * sp) % 2100), r = 3 + R() * 9;
   s += `<circle cx="${f2(x)}" cy="${f2(y)}" r="${f2(r)}" fill="#fff6d8" fill-opacity="${f2(0.12 + 0.25 * Math.abs(Math.sin(l * 0.09 + i)))}"/>`; } return s; }
+// remontagem do som (lote3/tools/som_remonta.py): linha do tempo antiga + capa/pergunta
+export const REMIX = { TL0, CF, QF, KEEP };

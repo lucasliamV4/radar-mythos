@@ -231,13 +231,13 @@ function frameSrc(f) {
 
 // ====== brief 05/12: remontagem = capa (CF quadros) + trechos do tempo antigo (KEEP, em segundos de segs.json) + pergunta (QF quadros) ======
 // v5: abre na taça com as duas braçadeiras (capa) → Wembley 1963 … Manchester 2003 → "Father. Son. Same trophy." → pergunta
-const KEEP = [[6.0, 12.8], [15.6, 28.5], [31.6, 44.6], [45.2, 49.4]], CF = 72, QF = 100, VIRADA = 35.3;
+const KEEP = [[6.0, 12.8], [15.6, 28.5], [31.6, 44.6], [45.2, 49.4]], CF = 100, QF = 92, VIRADA = 35.3; // 06/12: capa e pergunta no tamanho das falas gravadas
 // fala regravada (Gazzetta 1998): no lugar de "He grows up hearing one story. / The night at Wembley."
 TXT[8] = "He grows up with one picture."; TXT[9] = "His father, holding the cup.";
 function band(x, y, rot, col, s) { return `<g transform="translate(${x} ${y}) rotate(${rot})"><rect x="-22" y="-36" width="44" height="72" rx="7" fill="${col}" stroke="#2a1e00" stroke-width="${f2(6 / s)}"/>` +
   `<rect x="-22" y="-36" width="44" height="10" rx="4" fill="#fff" fill-opacity="0.25"/><text x="0" y="16" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="46" fill="#2a1e00">C</text></g>`; }
 function cupScene(l, o = {}) {
-  const c = camBlock(l, o.len ?? 72, [{ s0: o.s0 ?? 1.0, s1: o.s1 ?? 1.14, y0: 0, y1: -30 }], 540, 1150), s = 3.3, cx = 540, cy = 1420;
+  const c = camBlock(l, o.len ?? CF, [{ s0: o.s0 ?? 1.0, s1: o.s1 ?? 1.14, y0: 0, y1: -30 }], 540, 1150), s = 3.3, cx = 540, cy = 1420;
   let bg = `<radialGradient id="cupBg" cx="0.5" cy="0.55" r="0.7"><stop offset="0" stop-color="#5a0b16"/><stop offset="1" stop-color="#0c0204"/></radialGradient><rect width="1080" height="1920" fill="url(#cupBg)"/>`;
   bg += Array.from({ length: 9 }, (_, i) => `<rect x="${i * 130 - 40}" y="0" width="60" height="1920" fill="#000" fill-opacity="0.22"/>`).join("");
   const glint = 0.5 + 0.5 * Math.sin(l * 0.15);
@@ -248,7 +248,7 @@ function cupScene(l, o = {}) {
   return c.open + bg + sweep.slice(0, 0) + `<ellipse cx="540" cy="1640" rx="420" ry="60" fill="#000" fill-opacity="0.45"/>` + cup + c.close;
 }
 const coverScene = (f) => [cupScene(f) + SHADE(820, 0.7), textStatic("ONE CUP.|TWO MALDINIS.", 2, { size: 150, y: 420, maxW: 900 })];
-const questionScene = (l) => [cupScene(l + 72, { len: QF + 72, s0: 1.06, s1: 1.1 }) + darken(0.25 * BZ.out(clamp(l / 10))) + SHADE(900, 0.75),
+const questionScene = (l) => [cupScene(l + CF, { len: QF + CF, s0: 1.06, s1: 1.1 }) + darken(0.25 * BZ.out(clamp(l / 10))) + SHADE(900, 0.75),
   text("GREATER CAPTAIN:|CESARE… OR PAOLO?", 2, l, { size: 118, y: 400, maxW: 900, style: "blur", stagger: 1 })];
 
 const KQ = KEEP.map(([a, b]) => [q(a), q(b)]), BODY = KQ.reduce((s, [a, b]) => s + b - a, 0), NN = CF + BODY + QF;
@@ -269,3 +269,5 @@ export function frame(f) {
 // poeira de luz subindo (capa e pergunta nunca ficam paradas)
 function dust(l) { let s = ""; for (let i = 0; i < 46; i++) { const R = rng(4200 + i), sp = 3 + R() * 5, x = (R() * 1080 + 40 * Math.sin(l * 0.05 + i)) % 1080, y = 1920 - ((R() * 1920 + l * sp) % 2100), r = 3 + R() * 9;
   s += `<circle cx="${f2(x)}" cy="${f2(y)}" r="${f2(r)}" fill="#fff6d8" fill-opacity="${f2(0.12 + 0.25 * Math.abs(Math.sin(l * 0.09 + i)))}"/>`; } return s; }
+// remontagem do som (lote3/tools/som_remonta.py): linha do tempo antiga + capa/pergunta
+export const REMIX = { TL0, CF, QF, KEEP };

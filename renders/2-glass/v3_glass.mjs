@@ -177,7 +177,7 @@ function frameSrc(f) {
 
 // ====== brief 05/12: remontagem = capa (CF quadros) + trechos do tempo antigo (KEEP, em segundos de segs.json) + pergunta (QF quadros) ======
 // v4: abre no relógio do estádio no 90' (capa) → o ritual pai e filho → o último jogo → o goleiro marca → "We never leave early." → pergunta
-const KEEP = [[5.3, 9.3], [15.4, 31.9], [32.8, 50.4]], CF = 66, QF = 84, VIRADA = 29.1;
+const KEEP = [[5.4, 9.2], [15.8, 31.8], [32.85, 50.2]], CF = 84, QF = 102, VIRADA = 29.1; // 06/12: capa e pergunta no tamanho das falas gravadas
 function clockScene(l, o = {}) {
   const c = camBlock(l, o.len ?? CF, [{ s0: o.s0 ?? 1.0, s1: o.s1 ?? 1.12, y0: 0, y1: -30 }], 540, 1150);
   const sec = o.tick ? Math.min(59, Math.floor(l / 24)) : 0, blink = o.tick && Math.floor(l / 12) % 2 ? 0.35 : 1;
@@ -212,3 +212,5 @@ export function frame(f) {
 // poeira de luz subindo (capa e pergunta nunca ficam paradas)
 function dust(l) { let s = ""; for (let i = 0; i < 46; i++) { const R = rng(4200 + i), sp = 3 + R() * 5, x = (R() * 1080 + 40 * Math.sin(l * 0.05 + i)) % 1080, y = 1920 - ((R() * 1920 + l * sp) % 2100), r = 3 + R() * 9;
   s += `<circle cx="${f2(x)}" cy="${f2(y)}" r="${f2(r)}" fill="#fff6d8" fill-opacity="${f2(0.12 + 0.25 * Math.abs(Math.sin(l * 0.09 + i)))}"/>`; } return s; }
+// remontagem do som (lote3/tools/som_remonta.py): linha do tempo antiga + capa/pergunta
+export const REMIX = { TL0, CF, QF, KEEP };
