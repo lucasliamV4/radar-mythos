@@ -68,6 +68,11 @@ Não procure esse arquivo. Se precisar dele, pergunte ao dono.
      - renomeie o nó para `<elenco> / <personagem> — frente · costas · lado`;
      - posicione abaixo da última folha, com 260 px de espaço;
      - ponha um título em Inter Bold 48 acima.
+6b. **Se a rede do ambiente recusar o servidor de upload do Figma** (`mcp.figma.com` com erro 403 no proxy), use a rota sem upload, testada em 06/12:
+   - `FIGMA=1 node figma_folha.mjs <elenco> <personagem> /tmp/<personagem>.svg --adulto --vistas` grava 3 SVGs (`_front`, `_back`, `_side`), cada um abaixo de 49,5 KB. O script avisa se algum passar disso;
+   - suba cada vista com uma chamada de `use_figma`, na página `28:18`: ``const n = figma.createNodeFromSvg(`<conteúdo do svg>`); n.x = …; n.y = …;``. Os grupos e os nomes `fino…` são preservados;
+   - na última chamada, junte as 3 vistas num frame chamado `<elenco> / <personagem> — frente · costas · lado`, abaixo da última folha;
+   - se nem isso der, suba o PNG da folha em `revisao/` e peça ao revisor (animador não agendado 1) que suba no Figma. Registre o bloqueio em `ops_incidents`.
 7. **Perfil de largura:** selecione as camadas `fino…` e aplique o perfil "olho": peso 2, fino → grosso no meio → fino.
 8. **Elenco inteiro (PNG):** `node sheet_elenco.mjs <elenco> /tmp/<elenco>.svg && rsvg-convert -w 1200 … -o "Elenco <elenco>.png"` e suba na página `28:19`.
 9. **Submeter a etapa `personagem`:**

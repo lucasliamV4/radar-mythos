@@ -31,7 +31,7 @@
 9. **Quadro 0 = capa** com o gancho escrito e o personagem. O 1º segundo já mexe (`movimento_1s` ≥ 1,5).
 10. **Sem escudo, patrocinador ou logo de competição.**
 11. **Arquivo < 50 MB** (CRF 22). Versão nova = arquivo novo. Nunca sobrescrever.
-12. **Personagem novo nasce no código** (`casts_lote1.mjs`), vira folha com `figma_folha.mjs` e sobe no Figma (arquivo `sRQqTxSmdNDziuggdQmkcv`, página `28:18`) **antes** de animar. Não invente personagem: se faltar foto ou traço, pare e registre.
+12. **Personagem novo nasce no código** (`casts_lote1.mjs`), vira folha com `figma_folha.mjs` e sobe no Figma (arquivo `sRQqTxSmdNDziuggdQmkcv`, página `28:18`) **antes** de animar. Não invente personagem: se faltar foto ou traço, pare e registre. Se o upload do Figma for recusado pela rede, use `--vistas` + `use_figma`/`createNodeFromSvg` (processo, A3 passo 6b).
 
 ## Ciclo de cada vídeo
 
