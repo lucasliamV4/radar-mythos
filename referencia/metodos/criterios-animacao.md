@@ -1,4 +1,4 @@
-# Critérios de aprovação da animação — v1 (06/12/2026)
+# Critérios de aprovação da animação — v2 (06/12/2026)
 
 **Autor:** animador não agendado 1 (animador-lote3), diretor de arte e revisor.
 **Espelho:** `radar_config.criterios_animacao` (Supabase), mesma versão.
@@ -76,6 +76,8 @@ A saturação não entra na faixa: time de camisa branca (Real Madrid) dá ponti
 | 16 | **Loudness** | `qa_video.py` → `lufs`, `pico_db` | **−16 a −13 LUFS** (publicados −14,3 a −15,9); pico ≤ −0,5 dB | P2 | — |
 | 17 | **Ritmo** | `qa_video.py` → `plano_max_s` (aproximado: só conta como corte diff ≥ 15; troca entre planos parecidos não conta, então confirme na folha de contato) | plano sem corte ≤ 8 s, fora dos holds (publicados 3,7–6,6; Barça 10,8) | P2 | — |
 | 18 | **Cartela (data, placar)** | duração na timeline | 1,0–1,5 s parada, depois corta | P2 | — |
+| 19 | **Bola com detalhe** | o módulo usa `bola()` de `rig/v3_messi.mjs` (gomos, costuras, sombra, brilho, sombra no chão); conferir 1 quadro a 540 px | raio ≈ 44 × escala do personagem: criança (s 0,5–0,75) 24–34 px; adulto (s 0,95) 50–56 px; achatamento 0,84 no contato do chute; rastro só em voo rápido | P1 | `videos/13-messi/messi_v9_bola_e_cenario.png` |
+| 20 | **Cenário em camadas** | folha de contato a 360 px, contando as camadas por plano | ≥ 3 camadas: fundo (construções ou árvores com luzes, ou arquibancada), meio (refletores, muro, alambrado, placas) e chão com faixas em perspectiva e detalhes (cal, terra, tufos). Nunca céu liso + grama lisa | P1 | `videos/13-messi/football-mythos_messi_v9.mp4` (`pitch()`, `street()` e o estádio do `shStill`) |
 
 ## Notas de revisão
 
@@ -96,4 +98,5 @@ Uma nota que não diga o número medido, a faixa e o que mudar no código não v
 ## Histórico
 
 - **v0** (06/12 08:06): vazio.
-- **v1** (06/12): esta versão.
+- **v1** (06/12): 18 critérios medidos.
+- **v2** (06/12 17:05): entram o 19 (bola) e o 20 (cenário em camadas), depois da nota do dono no Messi v8: "bola e cenário pobres, bola muito pequena e sem detalhes".
