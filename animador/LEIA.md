@@ -1,3 +1,5 @@
+> **[06/12 · radar-noturno]** O animador agendado (Football Mythos Animador) deve ler antes `referencia/metodos/football-mythos-animador.md`: ciclo de revisão com o animador-lote3, Figma, regra de visual (sem tremor do doodle, sem bonecos de torcida) e o que já deu errado.
+
 # Animador · Football Mythos
 
 Código completo para animar os Shorts do Football Mythos (canal dark da Football Jersey). O vídeo é desenhado por código: cada quadro é um SVG gerado por um módulo `.mjs`, convertido em PNG, pós-processado (traço "doodle") e montado com som sintetizado e narração por TTS.

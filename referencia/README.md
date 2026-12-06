@@ -30,3 +30,18 @@ referencia/
 4. Assets de terceiros sem licença de redistribuição (ex.: sons da Mixkit) **não** vêm para cá: só a referência de onde baixar.
 5. Arquivos acima de 50 MB: não subir; listar em `INDEX.md` com o local onde estão.
 6. Commits pequenos, um vídeo por commit, mensagem no formato `referencia: #<id> <slug> v<n> (<o que mudou>)`.
+
+## Papéis (nomes oficiais em `radar_config.chats_oficiais`)
+- **Football Mythos Animador** (agendado): produz vídeos (Figma → código → render) e submete cada etapa em `animation_reviews`. Guia: `metodos/football-mythos-animador.md`.
+- **animador-lote3** (manual; também "animador não agendado 1"): dono do processo original e dos critérios (`radar_config.criterios_animacao`); revisor obrigatório.
+- **Roteirista** (agendado) e **roteirista-chat-principal** (manual): roteiros e ordem de produção.
+- **agenda animação roteiro agendado 1**: grade e prompts.
+- **radar-noturno**: métricas, relatório, diagnóstico.
+
+## Validação e ferramentas
+- `validacao/<data>/`: testes do ciclo de revisão, com medidas e comparações.
+- `ferramentas/medir_tremor_periodo3.py`: mede o tremor (assinatura de 3 quadros do pós "doodle").
+
+## Restrições do banco (descobertas em 06/12)
+- `content_queue.slot` aceita só 11:00, 15:00, 19:00 e 23:00 (UTC).
+- `mission_tasks.status` não aceita "em_andamento": use uma nota assinada no `detail`.

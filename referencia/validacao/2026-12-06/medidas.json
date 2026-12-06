@@ -1,0 +1,30 @@
+{
+ "football-mythos_manutd99-elevador_v10.mp4": {
+  "quadros": 900,
+  "media": 4.23,
+  "mediana_calma": 1.79,
+  "p90_calma": 7.1,
+  "pico_periodo3": 0.1
+ },
+ "football-mythos_barca-messi_v3.mp4": {
+  "quadros": 720,
+  "media": 4.21,
+  "mediana_calma": 1.29,
+  "p90_calma": 7.2,
+  "pico_periodo3": 0.5
+ },
+ "football-mythos_messi_v7.mp4": {
+  "quadros": 1080,
+  "media": 2.86,
+  "mediana_calma": 1.0,
+  "p90_calma": 4.59,
+  "pico_periodo3": 20.6
+ },
+ "football-mythos_delpiero_v8.mp4": {
+  "quadros": 1078,
+  "media": 4.35,
+  "mediana_calma": 2.67,
+  "p90_calma": 7.63,
+  "pico_periodo3": 1.4
+ }
+}
