@@ -13,13 +13,12 @@ export const D0 = 2;
 // a narração de 42 s ganha respiros entre os blocos (cartela, olhar, silêncio) → ~50 s
 // v7 (brief 05/12): 40–45 s → só fica o respiro da cartela 1998 ↓ 2004; abre na capa (costas, "MESSI 10", apontando para o céu) e fecha com a pergunta
 export const GAPS = [[36.2, 0.6]];
-// falas novas (a gravar): abertura no lugar de 0–4.66 e a pergunta no lugar de "Send this to your grandma." — os demais tempos são os de segs.json
-const QA = 39.9, QLEN = 2.9;
-SEG[0] = [0, 2.96]; SEG[1] = [3.5, 5.0]; SEG[SEG.length - 1] = [QA, QA + QLEN];
-TXT[0] = "Every time Messi scores, he points to the sky."; TXT[1] = "Here's who he's pointing at."; TXT[TXT.length - 1] = "Greatest celebration ever… or Ronaldo's Siuuu?";
+// falas novas: abertura no lugar de 0–4.66 e a pergunta no lugar de "Send this to your grandma." — os demais tempos são os de segs.json
+// gravadas em 06/12 e emendadas em narr_messi.wav (segs.json/textos.json já trazem os tempos novos)
+const QA = SEG[SEG.length - 1][0], QLEN = SEG[SEG.length - 1][1] - QA;
 const V = (t) => t + GAPS.reduce((a, [t0, g]) => a + (t >= t0 - 0.05 ? g : 0), 0);
 const q = (sec) => Math.round(V(sec) * 24) + D0;
-export const N = q(QA) + Math.round(4.0 * 24);
+export const N = q(QA) + Math.round((QLEN + 0.47) * 24);
 export const TL = { N, starts: SEG.map(([a]) => q(a)), ends: SEG.map(([, b]) => q(b)), qOn: q(QA) - 6, loopAt: N, virada: q(36.2), silence: [q(39.32), q(QA)], gaps: GAPS };
 export const FREEZE = [];
 export const HOLDS = [[q(24.5), q(25.6) - 4], [q(35.1), q(36.2) - 36], [q(QA) + 30, N]];

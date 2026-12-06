@@ -1,8 +1,9 @@
-# Entrega · #13 Messi e a avó Celia · football-mythos_messi_v7 (PRÉVIA MUDA)
+# Entrega · #13 Messi e a avó Celia · football-mythos_messi_v7
 
-**Status:** prévia sem áudio. Falta narração: os .wav antigos não foram migrados e não há chave de TTS nesta execução. Não publicar esta versão.
+**Status:** pronto, com narração final (06/12). Aguarda a aprovação do dono para publicar em 07/12 11:00 UTC.
 
-- Arquivo: `football-mythos_messi_v7_previa-muda.mp4` · 44.6 s · 1080×1920 · 24 fps · sem áudio
+- Arquivo: `football-mythos_messi_v7.mp4` · 45,0 s · 1080×1920 · 24 fps · AAC 48 kHz · −15 LUFS integrado
+- Prévia muda anterior (só para referência): `football-mythos_messi_v7_previa-muda.mp4`
 - Capa (quadro 0): `football-mythos_messi_capa.png`
 - Módulo: `v3_messi.mjs` (copiar para `animador/rig/` no branch animador)
 
@@ -33,22 +34,19 @@ Greatest celebration ever… or Ronaldo's Siuuu?
 ## Patrocínio
 Sponsored by Football Jersey · thefootballjerseystore.com (YouTube: "inclui promoção paga"; TikTok: "Conteúdo de marca").
 
-## Falas novas a gravar (voz Neno, mesmo estilo)
-1. "Every time Messi scores, he points to the sky." — 0,0–3,0 s, sobre a capa (no lugar de "Every time he scores, he points up.")
-2. "Here's who he's pointing at." — 3,5–5,0 s (no lugar de "Here's why.")
-3. "Greatest celebration ever… or Ronaldo's Siuuu?" — 40,6–43,5 s, com 0,5 s de silêncio antes; tela parada na pergunta até 44,6 s
-
-## Montagem da narração
-Sem remontagem por trechos: o vídeo segue a narração antiga quase 1:1 (D0 = 2 quadros). Tirados todos os respiros antigos menos um: +0,6 s de silêncio antes de "So he still looks for her." (36,2 s), na cartela 1998 ↓ 2004. Trecho antigo usado: 6,08–39,32 s (de "Rosario, Argentina" a "Every goal."); a partir de 36,2 s, tudo desloca +0,6 s.
-
-Falas antigas que ficam fora: "Every time he scores, he points up."; "Here's why."; "Send this to your grandma."
-
-Depois de gravar: emendar a −3 dB, atualizar `segs.json`/`textos.json`, ajustar `som.py` (N=1070, HOLDS) e rodar `render3.sh messi ./v3_messi.mjs messi 7` completo (com som).
+## Narração (06/12)
+- Falas novas gravadas no Gemini 3.8 Flash TTS, voz Neno, estilo da seção narracao; pausas internas ≤ 0,3–0,42 s; a pergunta com atempo 1,1 para caber em 45 s.
+  1. "Every time Messi scores, he points to the sky." — 0,0–3,8 s (sobre a capa)
+  2. "Here's who he's pointing at." — 4,25–5,54 s
+  3. "Greatest celebration ever… or Ronaldo's Siuuu?" — 39,82–43,84 s (tempo da narração; 40,4–44,4 s no vídeo), 0,5 s de silêncio antes
+- Emendadas a −3 dB na narração antiga (trecho 5,9–39,5 s de "Rosario, Argentina" a "Every goal.") → `animador/lote3/narr/narr_messi.wav`; a antiga fica em `narr/antigas/`. segs.json/textos.json atualizados.
+- Conferido por transcrição automática do mp4: todas as 16 falas na ordem certa, sem sobreposição e sem sobra das falas antigas.
+- Som: `som.py` = modelo do Messi com a narração emendada; N=1080. A torcida saiu sintética: as gravações da Mixkit não estão no repositório e o site estava bloqueado nesta máquina.
 
 ## Revisão automática
 ```
-quadros 1070 (N=1070) · diferença último×primeiro: 27.27
-1070 quadros a 24 fps · trechos mortos fora de hold: 0
+quadros 1080 (N=1080) · diferença último×primeiro: 27.31
+1080 quadros a 24 fps · trechos mortos fora de hold: 0
 ```
 
 ## Checklist do brief 05/12
@@ -56,8 +54,8 @@ quadros 1070 (N=1070) · diferença último×primeiro: 27.27
 2. Dá para saber quem é a estrela sem ler o título? — **sim ("MESSI" grande no texto e nas costas)**
 3. Há alguém que tinha certeza, ou que perdeu o momento (ironia)? — **sim (a avó nunca o viu virar profissional)**
 4. O título fica sem número no início e, se houver megastar, ela está nos 3 primeiros termos? — **sim ("Why Messi…")**
-5. Os 2 primeiros segundos têm a contradição falada? — **sim no texto da capa; a fala nova depende da gravação**
-6. O vídeo termina com uma pergunta de 2 opções, na tela e na fala? — **sim no texto; a fala depende da gravação (pendente)**
+5. Os 2 primeiros segundos têm a contradição falada? — **sim ("Every time Messi scores, he points to the sky." começa no quadro 2, sobre a capa "WHO IS MESSI POINTING AT?")**
+6. O vídeo termina com uma pergunta de 2 opções, na tela e na fala? — **sim (escrita a partir de 40,2 s e falada de 40,4 a 44,4 s)**
 7. A capa é diferente das últimas 5? — **sim (a primeira capa de costas sob céu estrelado; Neymar usa camisa amarela sem corpo)**
 
-Resultado: visual aprovado pelo checklist; falta a narração (itens 5 e 6 na fala). NÃO pronto para 07/12 11:00 UTC sem áudio.
+Resultado: 7/7 sim, sem P0. Pronto para 07/12 11:00 UTC, com a aprovação do dono.
