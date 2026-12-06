@@ -22,7 +22,7 @@ export const N = q(QA) + Math.round((QLEN + 0.47) * 24);
 export const TL = { N, starts: SEG.map(([a]) => q(a)), ends: SEG.map(([, b]) => q(b)), qOn: q(QA) - 6, loopAt: N, virada: q(36.2), silence: [q(39.32), q(QA)], gaps: GAPS };
 export const FREEZE = [];
 export const HOLDS = [[q(24.5), q(25.6) - 4], [q(35.1), q(36.2) - 36], [q(QA) + 30, N]];
-const B0 = castL1Plain("p8_messi"), adult = (M) => ({ ...M, build: { head: 0.82, arm: 1.15, sx: 1.06, sy: 1.22, adult: 1 } });
+const B0 = castL1Plain("p8_messi"), adult = (M) => ({ ...M, build: { head: 0.8, arm: 1.2, sx: 1.16, sy: 1.22, adult: 1 } });   // build adulto padrão (critério 4)
 const BARN = kit({ base: "#a3123a", line: "#3d0712", shc: "#1a0207", sho: 0.26, hem: "#8e1033", collar: { type: "crew", color: "#1a3f8f", w: 8 }, cuff: "#1a3f8f",
   front: [-1.3, -0.72, -0.14, 0.44, 1.02].map((x) => ({ pts: rect(x, x + 0.29, -0.3, 1.3), fill: "#1a3f8f" })), back: [-1.3, -0.72, -0.14, 0.44, 1.02].map((x) => ({ pts: rect(x, x + 0.29, -0.3, 1.3), fill: "#1a3f8f" })), side: [],
   name: "MESSI", number: "10", nameStyle: { fill: "#f2c200", ls: 0.04, font: "Barlow Condensed", weight: 800 }, numStyle: { fill: "#f2c200", font: "Barlow Condensed", weight: 800 }, numScale: 1.1,
