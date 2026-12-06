@@ -15,7 +15,7 @@ Idioma: narração, textos na tela, títulos e legendas em INGLÊS; notas, banco
 
 ## 3. O que produzir, em ordem de prioridade
 1. **Tarefas `refazer_video` abertas** (#45–#50: #13 Messi, #12 Maldini, #1 Mwepu, #2 Glass, #4 Del Piero, #5 Milla). A parte visual já está feita; falta a narração e o render com som. Em `renders/<id>-<v>/entrega_<v>.md` estão as falas novas, os trechos da narração antiga a usar e os novos N/HOLDS.
-2. **Vídeos com publish_date de amanhã (data de São Paulo + 1)** em 'roteiro' ou 'animacao': o dono precisa de 3 vídeos prontos por dia (11:00, 15:00 e 19:00 UTC).
+2. **Próximos da ordem de produção:** itens em 'roteiro' ou 'animacao' por `priority` (menor primeiro); pautas DATADAS com data em até 3 dias vêm antes. O dono precisa de 3 vídeos prontos por dia (11:00, 15:00 e 19:00 UTC).
 3. **Estoque:** manter 6 vídeos prontos com estoque=true.
 4. Depois, a fila em 'roteiro' por priority.
 
@@ -41,7 +41,8 @@ Se o tempo acabar, priorize o que tem a data mais próxima.
 - Faça commit dos mesmos arquivos no branch `renders`, em `renders/<id>-<v>/` (crie o branch a partir do `animador` se não existir), e das mudanças de código e narração no branch `animador`. Esses são os únicos branches em que esta rotina faz push.
 
 ## 7. Atualizar o Supabase
-- `content_queue`: o arquivo, a pasta e o resultado do checklist em `notes`; `capa`, `titulo_youtube` e `legenda_tiktok` se mudaram; `status='pronto'` só com áudio final e checklist todo "sim". Nunca mexa em `script_md`, `gancho` nem na grade (`publish_date`/`slot`).
+- `content_queue`: o arquivo, a pasta e o resultado do checklist em `notes`; `capa`, `titulo_youtube` e `legenda_tiktok` se mudaram; `status='pronto'` só com áudio final e checklist todo "sim". Nunca mexa em `script_md` nem `gancho`.
+- **Montar a grade (GRADE DINÂMICA, decidida pelo dono em 06/12):** no fim da execução, preencha os horários livres de amanhã (data de São Paulo + 1; slots 11:00, 15:00 e 19:00 UTC) e, se sobrar vídeo, os de depois de amanhã. Use só vídeos com status 'pronto', sem publish_date e sem posted_at: primeiro pautas DATADAS na data delas, depois por `priority`, com mix de 2 principais + 1 leve quando der. Se faltar vídeo, use um pronto do estoque (estoque=true) e avise o dono. Nunca tire da grade um vídeo pronto que já estava marcado. Se um vídeo 'pronto' tem publish_date anterior a hoje e não tem posted_at, não o reponha na grade: avise o dono para confirmar se foi publicado. Anote em `notes`: "[data] Grade: entrou em DD/MM HH:MM UTC".
 - `animation_md`: o plano de animação de cada vídeo novo.
 - `mission_tasks`: 'feita' com resumo no `detail` quando concluir; se bloquear, deixe 'aberta' com o motivo.
 - Não publique nada: a publicação é do dono, com aprovação dele.
