@@ -5,7 +5,7 @@ import { REST, PZ, runPose, X0, sitSide } from "./fmkit.mjs";
 import { castL1Plain } from "./casts_lote1.mjs";
 import { player } from "./chars.mjs";
 import { BRA14NEY } from "./kits5.mjs";
-import { fans, ROWS_FAR, ROWS_NEAR } from "./torcida.mjs";
+import { bola } from "./bola.mjs";   // v3 (06/12): sem bonecos de torcida, arquibancada só de pontinhos (critério 4)
 
 const NAR = "/work/animador/lote3/narr";
 const SEG = JSON.parse(readFileSync(`${NAR}/segs.json`, "utf8")).neymar, TXT = JSON.parse(readFileSync(`${NAR}/textos.json`, "utf8")).neymar;
@@ -26,12 +26,14 @@ const face = (M, fc, x, hy, s, o = {}) => who("front", { face: fc, armL: o.armL 
 const H0 = 1560 - 24 - 335;
 
 // ---------- legenda queimada (todas as falas) ----------
+// índice da 1ª palavra em limão por fala (critério 12)
+const HL = [4, 12, 3, 8, 7, 10, 3, 99];
 function caption(f) {
   if (process.env.FM_NOTEXT) return "";
   for (let i = 0; i < SEG.length; i++) {
     const a = q(SEG[i][0]) - 2, b = i + 1 < SEG.length ? Math.min(q(SEG[i][1]) + 10, q(SEG[i + 1][0]) - 3) : q(SEG[i][1]) + 10;
     if (f >= a && f < b) { const t = TXT[i].replace(/\s+/g, " ").replace(/…(?=\S)/g, "… ");
-      return text(t.toUpperCase(), 99, f - a, { size: 84, x: 130, y: 362, maxW: 820, style: "blur", stagger: 1, out: b - a - 6 }); }
+      return text(t.toUpperCase(), HL[i] ?? 99, f - a, { size: 84, x: 130, y: 362, maxW: 820, style: "blur", stagger: 1, out: b - a - 6 }); }
   }
   return "";
 }
@@ -58,11 +60,11 @@ function shShirt(l, len, o = {}) {
 function shHome(l) {
   const len = q(9.06) - q(3.26), cut1 = 48, cut2 = 96;
   if (l < cut1) { const c = camBlock(l, cut1, [{ s0: 1.0, s1: 1.08, y0: 0, y1: -30 }], 540, 1200);
-    return c.open + stadium(l, { ...YEL, y0: 300, h: 900, jump: 0.5 }) + fans(l, "cheer", { ...FANY, rows: ROWS_FAR, seed: 41 }) + who("back", { bob: 0, armL: [20, 8], armR: [20, 8] }, C.ney, 540, 1980, 1.05, { shadow: false }) + c.close + SHADE(800, 0.55); }
+    return c.open + stadium(l, { ...YEL, y0: 300, h: 900, jump: 0.5 }) + who("back", { bob: 0, armL: [20, 8], armR: [20, 8] }, C.ney, 540, 1980, 1.05, { shadow: false }) + c.close + SHADE(800, 0.55); }
   if (l < cut2) { const k = l - cut1, c = camBlock(k, cut2 - cut1, [{ s0: 1.04, s1: 1.12 }], 540, 900), up = BZ.out(clamp(k / 14));
     return c.open + stadium(l, { ...YEL, y0: 200, h: 1200, jump: 0.6 }) + darken(0.25) + face(C.ney, { mouth: "smile", brow: 0.4, look: [0, -4] }, 540, 760, 1.9, { armL: [30 + 120 * up, 20], armR: [30 + 120 * up, 20] }) + c.close + SHADE(700, 0.55); }
   const k = l - cut2, c = camBlock(k, len - cut2, [{ s0: 1.0, s1: 1.1, x0: 30, x1: -30 }], 540, 1000);
-  let s = stadium(l, { ...YEL, y0: 200, h: 1500, jump: 0.7, dot: 14, gap: 34 }) + fans(l, "cheer", { ...FANY, rows: ROWS_NEAR, seed: 77 });
+  let s = stadium(l, { ...YEL, y0: 200, h: 1500, jump: 0.7, dot: 14, gap: 34 });
   return c.open + s + c.close + SHADE(700, 0.55);
 }
 // ---------- quartas, 88': a joelhada pelas costas ----------
@@ -74,7 +76,7 @@ function shKnee(l) {
   const jump = clamp((l - hit + 10) / 10), cx = nx - 300 + 230 * BZ.io(jump);
   s += `<g filter="url(#silDark)">` + who("side", l < hit - 10 ? runPose((2 * Math.PI * l) / 10, X0, { lean: 14 }) : PZ({ ...REST, hip: [X0, H0 - 120 * Math.sin(Math.PI * clamp(jump))], lean: 20, footN: [X0 + 190, 1350], footF: [X0 - 40, 1500], upN: -60, foreN: -30, upF: 40, foreF: -40 }), C.col, cx, 1720, 0.92) + `</g>`;
   s += `<g transform="translate(${f2(-230 * BZ.in(clamp((l - hit - 4) / 12)))} 0) rotate(${f2(52 * BZ.in(clamp((l - hit - 4) / 12)))} ${f2(nx)} 1720)">` + who("side", neyPose, C.ney, nx, 1720, 0.92) + `</g>`;
-  if (l < hit) s += `<circle cx="${f2(nx + 150)}" cy="1690" r="20" fill="#f4f4f0" stroke="#222" stroke-width="4"/>`;
+  if (l < hit) s += bola(nx + 150, 1720 - 52, 52, { ground: 1720, ang: -10 });   // r ≈ 57 × 0.92 (critério 19)
   const fl = l >= hit && l < hit + 10 ? 0.45 * (1 - (l - hit) / 10) : 0;
   return c.open + s + c.close + flashRect(fl, "#ffffff") + SHADE(800, 0.55);
 }
@@ -105,7 +107,7 @@ function shCaptain(l) {
 // ---------- semifinal: o hino (o mesmo enquadramento da camisa do quadro 0, agora com o estádio) ----------
 function shLineup(l) {
   const c = camBlock(l, 64, [{ s0: 1.0, s1: 1.08, x0: 40, x1: -40 }], 540, 1300);
-  let s = stadium(l, { ...YEL, y0: 260, h: 1000, jump: 0.2 }) + fans(l, "still", { ...FANY, rows: ROWS_FAR, seed: 88 });
+  let s = stadium(l, { ...YEL, y0: 260, h: 1000, jump: 0.2 });
   const row = ["bra", "dluiz", "bra", "jcesar", "bra", "bra"];
   row.forEach((k, i) => { s += who("front", { bob: 0, armL: [12, 6], armR: [12, 6], face: { mouth: "press", brow: -0.3 } }, C[k], 140 + i * 160, 1880, 0.62, { shadow: false }); });
   return c.open + s + c.close + SHADE(800, 0.55);
@@ -125,7 +127,14 @@ function shGoals(l) {
 // ---------- em casa, a TV ----------
 function shTV(l) {
   const c = camBlock(l, q(38.38) - q(33.94), [{ s0: 1.0, s1: 1.1, x0: 0, x1: -20 }], 540, 1100), fl = 0.5 + 0.15 * Math.sin(l * 0.7) + 0.1 * Math.sin(l * 1.9);
-  let s = `<rect width="1080" height="1920" fill="#06080e"/>`;
+  // sala em 3 camadas (critério 20): parede com janela para a noite da cidade + quadro e luminária → rack com a TV → sofá e tapete
+  let s = `<rect width="1080" height="1920" fill="#0b1020"/><rect y="1180" width="1080" height="740" fill="#141a2c"/><rect y="1176" width="1080" height="8" fill="#1f2740"/>`;
+  s += `<g transform="translate(${f2(-l * 0.15)} 0)"><rect x="60" y="300" width="300" height="420" fill="#101833" stroke="#1f2740" stroke-width="14"/>` +
+    Array.from({ length: 14 }, (_, i) => { const R = rng(300 + i); const x = 80 + R() * 260, y = 520 + R() * 180; return `<rect x="${f2(x)}" y="${f2(y)}" width="10" height="12" fill="#ffcf7a" fill-opacity="${f2(0.5 + 0.4 * Math.abs(Math.sin(l * 0.03 + i)))}"/>`; }).join("") +
+    `<path d="M60,640 L120,560 L190,610 L260,520 L360,600 L360,720 L60,720 Z" fill="#0b1226"/><rect x="200" y="300" width="10" height="420" fill="#1f2740"/><rect x="60" y="500" width="300" height="8" fill="#1f2740"/>` +
+    `<rect x="560" y="330" width="150" height="190" fill="#1a2238" stroke="#3a3020" stroke-width="10"/><rect x="580" y="350" width="110" height="150" fill="#f7d117" fill-opacity="0.35"/><path d="M600,470 L645,400 L670,440 L690,420 L690,500 L600,500 Z" fill="#009b3a" fill-opacity="0.5"/></g>`;
+  s += `<g transform="translate(${f2(-l * 0.4)} 0)"><rect x="560" y="1040" width="520" height="40" fill="#2b2230"/><rect x="580" y="1080" width="480" height="100" fill="#211a26"/><rect x="960" y="520" width="8" height="520" fill="#1f2740"/><path d="M920,520 L1008,520 L990,470 L938,470 Z" fill="#e8c27a"/><circle cx="964" cy="540" r="130" fill="#ffcf7a" fill-opacity="0.06"/></g>`;
+  s += `<ellipse cx="420" cy="1780" rx="420" ry="70" fill="#2a2240" fill-opacity="0.8"/>`;
   const scr = `<rect width="1080" height="1920" fill="#0e3a8a"/><text x="540" y="1100" text-anchor="middle" font-family="Barlow Condensed" font-style="italic" font-weight="800" font-size="420" fill="#f4f4f0">1–7</text>`;
   s += tv(600, 760, 400, 260, `<g transform="translate(600 760) scale(0.37 0.135)">${scr}</g>`, 0.5);
   s += `<radialGradient id="tvL" cx="0.62" cy="0.3" r="0.8"><stop offset="0" stop-color="#3a7ae0" stop-opacity="${f2(0.45 * fl)}"/><stop offset="1" stop-color="#3a7ae0" stop-opacity="0"/></radialGradient><rect width="1080" height="1920" fill="url(#tvL)"/>`;
