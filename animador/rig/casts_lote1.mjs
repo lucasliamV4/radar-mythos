@@ -1,0 +1,223 @@
+// Elencos do lote 1 (roteiros 7–18): traços de fotos da época sobre o rosto estilizado do rig.
+import { BVB2223, MUN0304 } from "./kits2.mjs";
+import { M0523, SCP0203 } from "./kits3.mjs";
+import { PSG1314, AND1314, BRA50, URU50, BRA54, ZAI74, REF74, JUV0809, JUV0809C, RMA0809, CMR90, COL90, CAR99, PLY99, TEE_CREAM, SHIRT_DAD, BRA58, SWE58, MIL63W, MIL03W, MILHOME, MILHOME3, GRA92, BAR0405, CARDIGAN, TRACK, BRA14NEY, BRA14, BRA14C, GER14A, HOODIE } from "./kits5.mjs";
+import { BAR8283, RMA8283, MUN9899, BAY99, BAY2223, TEE_YEL, COACH, SUIT, REF, gk, POR04, POR16, GRE04, BRA21, ARG21 } from "./kits4.mjs";
+import { player } from "./chars.mjs";
+const team = (kit, list) => Object.fromEntries(Object.entries(list).map(([k, t]) => [k, { kit, ...t }]));
+export const CASTS_L1 = {
+  r5_dortmund: { title: "DORTMUND × MAINZ · 27/05/2023 · AS CAMISETAS JÁ IMPRESSAS", groups: [
+    ["Borussia Dortmund 2022-23", team(BVB2223, {
+      bellingham: { skin: "morena", hair: "preto", style: "curto", number: "22", name: "BELLINGHAM", note: "lesionado, no banco" },
+      haller: { skin: "retinta", hair: "preto", style: "raspado", beard: "barba", build: { arm: 1.15 }, number: "9", name: "HALLER", note: "pênalti defendido" },
+      sule: { skin: "clara", hair: "escuro", style: "curto", beard: "barba", build: { arm: 1.2 }, number: "25", name: "SÜLE", note: "empate aos 96'" },
+      reus: { skin: "clara", hair: "claro", style: "curto", beard: "rala", number: "11", name: "REUS" },
+      kobel: { kit: gk("#7a3fd0", "#1b1d22"), skin: "clara", hair: "loiro", style: "curto", number: "1", name: "KOBEL" },
+      guerreiro: { skin: "clara", hair: "escuro", style: "curto", beard: "rala", number: "13", name: "GUERREIRO" },
+      adeyemi: { skin: "negra", hair: "preto", style: "curto", number: "27", name: "ADEYEMI" } })],
+    ["Mainz 2022-23", team(M0523, {
+      hancheolsen: { label: "HANCHE-OLSEN", skin: "clara", hair: "loiro", style: "curto", number: "25", note: "cabeceio aos 15'" },
+      onisiwo: { label: "ONISIWO", skin: "negra", hair: "preto", style: "raspado", number: "9", note: "cabeceio aos 24'" },
+      m3: { label: "MAINZ 8", skin: "clara", hair: "castanho", style: "medio", number: "8" },
+      m4: { label: "MAINZ 7", skin: "media", hair: "escuro", style: "curto", beard: "rala", number: "7" },
+      zentner: { label: "ZENTNER", kit: gk("#1f9a5a", "#1b1d22"), skin: "clara", hair: "castanho", style: "curto", beard: "rala", number: "27", note: "defende o pênalti" } })],
+    ["fora de campo e tela dividida", {
+      terzic: { label: "TERZIĆ", kit: COACH, skin: "clara", hair: "escuro", style: "curto", beard: "rala", note: "técnico, chora na frente da torcida" },
+      fa: { label: "TORCEDOR 1", kit: TEE_YEL, skin: "clara", hair: "castanho", style: "medio", beard: "barba", note: "torcedor com a camiseta de campeão" },
+      fb: { label: "TORCEDOR 2", kit: TEE_YEL, skin: "negra", hair: "preto", style: "raspado", note: "torcedor" },
+      fc: { label: "TORCEDORA 3", kit: TEE_YEL, skin: "clara", hair: "loiro", style: "longo", note: "torcedora" },
+      musiala: { label: "MUSIALA", kit: BAY2223, skin: "morena", hair: "preto", style: "curto", number: "42", note: "Bayern, gol aos 89' (outro estádio)" } }] ] },
+
+  r4_maradona: { title: "REAL MADRID × BARCELONA · 26/06/1983 · ELE ESPEROU", groups: [
+    ["Barcelona 1982-83", team(BAR8283, {
+      maradona: { label: "MARADONA", skin: "media", hair: "preto", build: { arm: 1.1 }, number: "10", note: "cacheado, baixo e forte; canhoto" },
+      carrasco: { label: "CARRASCO", skin: "clara", hair: "castanho", style: "medio", number: "11", note: "Lobo Carrasco, o passe" },
+      schuster: { label: "SCHUSTER", skin: "clara", hair: "loiro", style: "medio", number: "8", note: "Schuster" } })],
+    ["Real Madrid 1982-83", team(RMA8283, {
+      juanjose: { label: "JUAN JOSÉ", skin: "clara", hair: "escuro", style: "curto", beard: "bigode", number: "2", note: "Juan José, bate na trave" },
+      agustin: { label: "AGUSTÍN", kit: gk("#f4f4f0", "#4b2a6e"), skin: "media", hair: "preto", style: "medio", beard: "bigode", number: "1", note: "Agustín, goleiro driblado" },
+      real6: { label: "ZAGUEIRO 6", skin: "clara", hair: "castanho", style: "medio", beard: "bigode", number: "6" },
+      real9: { label: "REAL 9", skin: "media", hair: "escuro", style: "curto", number: "9" } })] ] },
+
+  r2_united99: { title: "MAN UTD × BAYERN · 26/05/1999 · ELE ESTAVA NO ELEVADOR", groups: [
+    ["Manchester United 1998-99", team(MUN9899, {
+      sheringham: { skin: "clara", hair: "castanho", style: "curto", number: "10", name: "SHERINGHAM", note: "empate aos 91'" },
+      solskjaer: { skin: "clara", hair: "loiro", style: "curto", number: "20", name: "SOLSKJÆR", note: "virada aos 93'" },
+      beckham: { skin: "clara", hair: "loiro", style: "medio", number: "7", name: "BECKHAM", note: "bate os escanteios" },
+      yorke: { skin: "negra", hair: "preto", style: "raspado", number: "19", name: "YORKE" },
+      schmeichel: { kit: gk("#2f8a4a", "#141414"), skin: "clara", hair: "loiro", style: "curto", build: { arm: 1.15 }, number: "1", name: "SCHMEICHEL" } })],
+    ["Bayern 1998-99", team(BAY99, {
+      basler: { skin: "clara", hair: "castanho", style: "curto", beard: "rala", number: "20", name: "SALIHAMIDŽIĆ", note: "entrou aos 89' (no lugar de Basler)" },
+      matthaus: { skin: "clara", hair: "castanho", style: "medio", number: "16", name: "FINK", note: "entrou aos 80' (no lugar de Matthäus)" },
+      kuffour: { skin: "retinta", hair: "preto", style: "raspado", number: "4", name: "KUFFOUR", note: "chora no gramado" },
+      kahn: { kit: gk("#2f8f5a", "#141414"), skin: "clara", hair: "loiro", style: "espetado", number: "1", name: "KAHN" } })],
+    ["tribuna e arbitragem", {
+      johansson: { label: "JOHANSSON", kit: SUIT("#1f3f7a"), skin: "clara", hair: "grisalho", style: "calvo", build: { arm: 1.05 }, note: "presidente da UEFA, alto" },
+      charlton: { label: "CHARLTON", kit: SUIT("#c8102e", "#22252b"), skin: "clara", hair: "grisalho", style: "medio", note: "Bobby Charlton" },
+      collina: { label: "COLLINA", kit: REF, skin: "clara", hair: "grisalho", style: "careca", note: "árbitro" } }] ] },
+};
+CASTS_L1.r8_portugal = { title: "PORTUGAL × GRÉCIA · EURO 2004 · O MESMO TIME DUAS VEZES", groups: [
+  ["Portugal 2004", team(POR04, {
+    ronaldo: { label: "RONALDO 19", skin: "media", hair: "castanho", style: "espetado", number: "17", note: "19 anos, magro, mechas claras" },
+    figo: { label: "FIGO", skin: "clara", hair: "escuro", style: "medio", beard: "rala", number: "7" },
+    costinha: { label: "COSTINHA", skin: "media", hair: "escuro", style: "raspado", number: "6" },
+    carvalho: { label: "R. CARVALHO", skin: "clara", hair: "escuro", style: "curto", number: "16" },
+    ricardo: { kit: gk("#1b1d22", "#c8102e"), label: "RICARDO", skin: "clara", hair: "escuro", style: "raspado", number: "1" } })],
+  ["Grécia 2004", team(GRE04, {
+    charisteas: { label: "CHARISTEAS", skin: "clara", hair: "escuro", style: "curto", number: "9", build: { arm: 1.08 }, note: "cabeceio aos 57'" },
+    basinas: { label: "BASINAS", skin: "clara", hair: "escuro", style: "curto", beard: "barba", number: "6", note: "bate o escanteio" },
+    zagorakis: { label: "ZAGORAKIS", skin: "clara", hair: "escuro", style: "careca", number: "7" },
+    dellas: { label: "DELLAS", skin: "clara", hair: "loiro", style: "medio", number: "5" },
+    nikopolidis: { kit: gk("#2f8f5a", "#141414"), label: "NIKOPOLIDIS", skin: "clara", hair: "grisalho", style: "curto", number: "1" } })],
+  ["2016", { ronaldo16: { kit: POR16, label: "RONALDO 31", skin: "media", hair: "castanho", style: "espetado", number: "7", build: { arm: 1.12 } } }] ] };
+CASTS_L1.r6_brasil = { title: "BRASIL × ARGENTINA · 10/07/2021 · ELE ABRAÇOU O VENCEDOR", groups: [
+  ["Brasil 2021", team(BRA21, {
+    neymar: { label: "NEYMAR", skin: "media", hair: "castanho", style: "curto", number: "10", name: "NEYMAR JR", note: "chora de joelhos" },
+    casemiro: { label: "CASEMIRO", skin: "media", hair: "preto", style: "raspado", beard: "rala", number: "5" },
+    lodi: { label: "RENAN LODI", skin: "clara", hair: "escuro", style: "curto", number: "6" },
+    marquinhos: { label: "MARQUINHOS", skin: "media", hair: "preto", style: "curto", beard: "rala", number: "4" },
+    richarlison: { label: "RICHARLISON", skin: "negra", hair: "preto", style: "raspado", number: "7" },
+    ederson: { kit: gk("#2f8f5a", "#141414"), label: "EDERSON", skin: "clara", hair: "loiro", style: "raspado", beard: "barba", number: "23", note: "encoberto aos 22'" } })],
+  ["Argentina 2021", team(ARG21, {
+    messi: { label: "MESSI", skin: "clara", hair: "castanho", style: "curto", beard: "barba", number: "10", name: "MESSI", note: "primeiro título pela seleção" },
+    dimaria: { label: "DI MARÍA", skin: "clara", hair: "castanho", style: "medio", number: "11", name: "DI MARÍA", note: "encobre o goleiro aos 22'" },
+    depaul: { label: "DE PAUL", skin: "clara", hair: "castanho", style: "medio", beard: "barba", number: "7", name: "DE PAUL", note: "o lançamento" },
+    otamendi: { label: "OTAMENDI", skin: "clara", hair: "escuro", style: "curto", beard: "barba", number: "19" },
+    dibumartinez: { kit: gk("#6f7682", "#141414"), label: "E. MARTÍNEZ", skin: "clara", hair: "escuro", style: "raspado", beard: "rala", number: "23" } })] ] };
+CASTS_L1.r1_adriano = { title: "BRASIL × ARGENTINA · LIMA · 25/07/2004 · NOVE DIAS DEPOIS", groups: [
+  ["Brasil 2004", team(BRA21, {
+    adriano: { label: "ADRIANO", skin: "negra", hair: "preto", style: "raspado", number: "7", name: "ADRIANO", note: "empata aos 93', bate na disputa" },
+    alex: { label: "ALEX", skin: "clara", hair: "castanho", style: "curto", number: "10" },
+    luisfabiano: { label: "LUÍS FABIANO", skin: "media", hair: "preto", style: "raspado", beard: "rala", number: "9" },
+    juan: { label: "JUAN", skin: "negra", hair: "preto", style: "raspado", number: "3" },
+    juliocesar: { kit: gk("#2f8f5a", "#141414"), label: "JÚLIO CÉSAR", skin: "media", hair: "preto", style: "raspado", number: "1" } })],
+  ["Argentina 2004", team(ARG21, {
+    ayala: { label: "AYALA", skin: "clara", hair: "escuro", style: "medio", number: "2" },
+    heinze: { label: "HEINZE", skin: "clara", hair: "escuro", style: "raspado", number: "6" },
+    lucho: { label: "L. GONZÁLEZ", skin: "clara", hair: "escuro", style: "medio", number: "8" },
+    abbondanzieri: { kit: gk("#6f7682", "#141414"), label: "ABBONDANZIERI", skin: "clara", hair: "escuro", style: "curto", number: "1" } })] ] };
+CASTS_L1.r7_ronaldo = { title: "SPORTING × MAN UTD · LISBOA · 06/08/2003 · O 28 VIROU 7", groups: [
+  ["Sporting 2003", { ronaldo28: { kit: SCP0203, label: "RONALDO 18", skin: "media", hair: "castanho", style: "espetado", number: "28", note: "18 anos, magro" } }],
+  ["Man Utd 2003-04", team(MUN0304, {
+    ronaldo7: { label: "RONALDO 7", skin: "media", hair: "castanho", style: "espetado", number: "7", name: "RONALDO" },
+    oshea: { label: "O'SHEA", skin: "clara", hair: "castanho", style: "curto", number: "22" },
+    silvestre: { label: "SILVESTRE", skin: "negra", hair: "preto", style: "raspado", number: "27" },
+    ferdinand: { label: "FERDINAND", skin: "negra", hair: "preto", style: "raspado", number: "6" },
+    best: { label: "BEST", skin: "clara", hair: "escuro", style: "medio", number: " ", name: "BEST" },
+    cantona: { label: "CANTONA", skin: "clara", hair: "escuro", style: "curto", number: " ", name: "CANTONA" },
+    beckham: { label: "BECKHAM", skin: "clara", hair: "loiro", style: "curto", number: " ", name: "BECKHAM" } })] ] };
+CASTS_L1.r3_zlatan = { title: "ANDERLECHT × PSG · BRUXELAS · 23/10/2013 · APLAUDIDO PELO RIVAL", groups: [
+  ["PSG 2013-14", team(PSG1314, {
+    zlatan: { label: "IBRAHIMOVIĆ", skin: "clara", hair: "escuro", style: "coque", beard: "barba", build: { arm: 1.05 }, number: "10", name: "IBRAHIMOVIĆ", note: "alto, coque, quatro gols" },
+    cavani: { label: "CAVANI", skin: "media", hair: "preto", style: "longo", beard: "rala", number: "9" },
+    psg2: { label: "PSG 14", skin: "clara", hair: "castanho", style: "curto", number: "14" } })],
+  ["Anderlecht 2013-14", team(AND1314, {
+    and4: { label: "ZAGUEIRO 4", skin: "negra", hair: "preto", style: "raspado", number: "4" },
+    and5: { label: "ZAGUEIRO 5", skin: "clara", hair: "castanho", style: "curto", number: "5" },
+    and8: { label: "VOLANTE 8", skin: "media", hair: "escuro", style: "curto", beard: "rala", number: "8" },
+    proto: { label: "PROTO", kit: gk("#f08a24", "#1b1d22"), skin: "clara", hair: "escuro", style: "raspado", beard: "rala", number: "1", note: "goleiro" } })] ] };
+CASTS_L1.p1_maracanazo = { title: "BRASIL × URUGUAI · MARACANÃ · 16/07/1950 · O SILÊNCIO", groups: [
+  ["Brasil 1950", team(BRA50, {
+    friaca: { label: "FRIAÇA", skin: "clara", hair: "escuro", style: "curto", note: "gol aos 47'" },
+    zizinho: { label: "ZIZINHO", skin: "negra", hair: "preto", style: "raspado" },
+    ademir: { label: "ADEMIR", skin: "media", hair: "preto", style: "curto" },
+    bigode: { label: "BIGODE", skin: "negra", hair: "preto", style: "raspado", beard: "bigode", note: "lateral que marcava Ghiggia" },
+    juvenal: { label: "JUVENAL", skin: "media", hair: "preto", style: "curto" },
+    barbosa: { label: "BARBOSA", kit: gk("#3a3d44", "#1b1b1b"), skin: "negra", hair: "preto", style: "raspado", note: "goleiro" } })],
+  ["Uruguai 1950", team(URU50, {
+    ghiggia: { label: "GHIGGIA", skin: "clara", hair: "escuro", style: "curto", beard: "bigode", note: "ponta-direita, gol aos 79'" },
+    schiaffino: { label: "SCHIAFFINO", skin: "clara", hair: "escuro", style: "curto", note: "gol aos 66'" },
+    varela: { label: "OBDULIO VARELA", skin: "morena", hair: "preto", style: "curto", note: "capitão" },
+    maspoli: { label: "MÁSPOLI", kit: gk("#1b1b1b", "#7fb8e6"), skin: "clara", hair: "escuro", style: "curto", note: "goleiro" } })],
+  ["Brasil 1954", team(BRA54, {
+    y1: { label: "BRASIL 54 · 1", skin: "negra", hair: "preto", style: "raspado" },
+    y2: { label: "BRASIL 54 · 2", skin: "clara", hair: "escuro", style: "curto" },
+    y3: { label: "BRASIL 54 · 3", skin: "media", hair: "preto", style: "curto" } })] ] };
+CASTS_L1.p2_mwepu = { title: "BRASIL × ZAIRE · GELSENKIRCHEN · 22/06/1974 · A FALTA", groups: [
+  ["Zaire 1974", team(ZAI74, {
+    mwepu: { label: "MWEPU ILUNGA", skin: "negra", hair: "preto", style: "afro", number: "2", note: "zagueiro, sai da barreira" },
+    z5: { label: "ZAIRE 5", skin: "negra", hair: "preto", style: "afro", beard: "bigode", number: "5" },
+    z6: { label: "ZAIRE 6", skin: "negra", hair: "preto", style: "curto", number: "6" },
+    z8: { label: "ZAIRE 8", skin: "negra", hair: "preto", style: "afro", number: "8" },
+    z10: { label: "ZAIRE 10", skin: "negra", hair: "preto", style: "medio", beard: "bigode", number: "10" },
+    kazadi: { label: "KAZADI", kit: gk("#e86f2a", "#1b1b1b"), skin: "negra", hair: "preto", style: "curto", number: "1", note: "goleiro" } })],
+  ["Brasil 1974", team(BRA54, {
+    rivellino: { label: "RIVELLINO", skin: "media", hair: "escuro", style: "medio", beard: "bigode", number: " " },
+    jairzinho: { label: "JAIRZINHO", skin: "negra", hair: "preto", style: "afro", number: " " } })],
+  ["Arbitragem", team(REF74, { ref: { label: "ÁRBITRO", skin: "clara", hair: "escuro", style: "curto", number: " " } })] ] };
+CASTS_L1.p3_delpiero = { title: "REAL MADRID × JUVENTUS · BERNABÉU · 05/11/2008 · APLAUDIDO", groups: [
+  ["Juventus 2008-09", team(JUV0809, {
+    delpiero: { label: "DEL PIERO", skin: "clara", hair: "escuro", style: "curto", beard: "rala", number: "10", name: "DEL PIERO", note: "capitão, dois gols" },
+    delpieroC: { label: "DEL PIERO (CAPITÃO)", kit: JUV0809C, skin: "clara", hair: "escuro", style: "curto", beard: "rala", number: "10", name: "DEL PIERO", note: "capitão, dois gols" },
+    juv8: { label: "JUVENTUS 8", skin: "clara", hair: "castanho", style: "curto", number: "8" },
+    juv9: { label: "JUVENTUS 9", skin: "media", hair: "preto", style: "raspado", number: "9" } })],
+  ["Real Madrid 2008-09", team(RMA0809, {
+    rm4: { label: "MADRID 4", skin: "clara", hair: "castanho", style: "medio", number: " " },
+    rm3: { label: "MADRID 3", skin: "media", hair: "preto", style: "raspado", number: " " },
+    rm5: { label: "MADRID 5", skin: "clara", hair: "escuro", style: "curto", number: " " },
+    rm12: { label: "MADRID 12", skin: "media", hair: "preto", style: "medio", number: " " },
+    casillas: { label: "GOLEIRO", kit: gk("#2d6b3a", "#141414"), skin: "clara", hair: "escuro", style: "curto", beard: "rala", number: " ", note: "goleiro" } })] ] };
+export const castL1 = (v) => Object.fromEntries(CASTS_L1[v].groups.flatMap(([, g]) => Object.entries(g).map(([k, t]) => [k, player(t.kit, t)])));
+// sem nome nas costas (antes da revelação): só o número
+export const castL1Plain = (v) => Object.fromEntries(CASTS_L1[v].groups.flatMap(([, g]) => Object.entries(g).map(([k, t]) => [k, player(t.kit, t, { name: "", drawName: () => "" })])));
+
+CASTS_L1.p4_milla = { title: "CAMARÕES × COLÔMBIA · NÁPOLES · 23/06/1990 · A DANÇA", groups: [
+  ["Camarões 1990", team(CMR90, {
+    milla: { label: "ROGER MILLA", skin: "negra", hair: "preto", style: "raspado", beard: "bigode", number: "9", note: "38 anos, entra do banco" },
+    millaold: { label: "MILLA 1994", skin: "negra", hair: "grisalho", style: "raspado", beard: "bigode", number: "9", note: "42 anos" },
+    omam: { label: "OMAM-BIYIK", skin: "negra", hair: "preto", style: "curto", number: "7" },
+    c4: { label: "CAMARÕES 4", skin: "negra", hair: "preto", style: "afro", number: "4" },
+    c20: { label: "CAMARÕES 20", skin: "negra", hair: "preto", style: "curto", number: "20" } })],
+  ["Colômbia 1990", team(COL90, {
+    higuita: { label: "GOLEIRO", kit: gk("#2a2a2e", "#141414"), skin: "media", hair: "preto", style: "longo", number: "1", note: "cabelo cacheado comprido" },
+    col2: { label: "COLÔMBIA 2", skin: "media", hair: "preto", style: "medio", number: " " },
+    col3: { label: "COLÔMBIA 3", skin: "negra", hair: "preto", style: "curto", number: " " } })] ] };
+
+CASTS_L1.p5_glass = { title: "CARLISLE × PLYMOUTH · BRUNTON PARK · 08/05/1999 · O GOLEIRO", groups: [
+  ["Carlisle 1999", team(CAR99, {
+    glass: { label: "JIMMY GLASS", kit: gk("#c8202a", "#5a0d12", " "), skin: "clara", hair: "castanho", style: "curto", note: "goleiro emprestado, camisa vermelha" },
+    dobie: { label: "CABECEIO", skin: "clara", hair: "castanho", style: "curto" },
+    car4: { label: "CARLISLE 4", skin: "clara", hair: "preto", style: "raspado" },
+    car6: { label: "CARLISLE 6", skin: "media", hair: "escuro", style: "medio" },
+    boss: { label: "TÉCNICO", kit: SUIT("#1d3f94"), skin: "clara", hair: "escuro", style: "curto" } })],
+  ["Plymouth 1999", team(PLY99, {
+    plygk: { label: "GOLEIRO PLYMOUTH", kit: gk("#e8c21a", "#5a4a00", " "), skin: "clara", hair: "loiro", style: "curto" },
+    ply2: { label: "PLYMOUTH 2", skin: "clara", hair: "castanho", style: "medio" },
+    ply3: { label: "PLYMOUTH 3", skin: "negra", hair: "preto", style: "curto" },
+    ply4: { label: "PLYMOUTH 4", skin: "clara", hair: "loiro", style: "raspado" } })] ] };
+
+CASTS_L1.p7_maldini = { title: "WEMBLEY 1963 → OLD TRAFFORD 2003 · PAI E FILHO", groups: [
+  ["Milan 1963 (branco)", team(MIL63W, { cesare: { label: "CESARE 1963", skin: "clara", hair: "escuro", style: "curto" } })],
+  ["Casa (anos 70)", team(SHIRT_DAD, { pai: { label: "CESARE (PAI)", skin: "clara", hair: "escuro", style: "curto" } })],
+  ["Milan listrado", team(MILHOME, { kid: { label: "PAOLO 8", skin: "clara", hair: "castanho", style: "curto" }, teen: { label: "PAOLO 16", skin: "clara", hair: "castanho", style: "medio" } })],
+  ["Milan nº 3", team(MILHOME3, { adult: { label: "PAOLO", skin: "clara", hair: "castanho", style: "medio" } })],
+  ["Milan 2003 (branco)", team(MIL03W, { paolo: { label: "PAOLO 2003", skin: "clara", hair: "castanho", style: "medio" } })] ] };
+CASTS_L1.p8_messi = { title: "ROSARIO 1990s · A AVÓ CELIA", groups: [
+  ["Grandoli", team(GRA92, { leo: { label: "LEO (5)", skin: "clara", hair: "castanho", style: "curto" }, leo10: { label: "LEO (10)", skin: "clara", hair: "castanho", style: "medio" },
+    k1: { label: "COLEGA", skin: "media", hair: "preto", style: "curto" }, k2: { label: "COLEGA 2", skin: "clara", hair: "loiro", style: "curto" } })],
+  ["Família", team(CARDIGAN, { celia: { label: "AVÓ CELIA", skin: "clara", hair: "grisalho", style: "coque" } })],
+  ["Técnico", team(TRACK, { coach: { label: "TÉCNICO", skin: "clara", hair: "escuro", style: "curto", beard: "bigode" } })],
+  ["Barcelona 2004-05", team(BAR0405, { messi: { label: "MESSI", skin: "clara", hair: "castanho", style: "medio" } })] ] };
+CASTS_L1.p9_maracanazo = { title: "MARACANÃ · 16/07/1950", groups: [
+  ["Brasil 1950", team(BRA50, { bra1: { label: "BRASIL", skin: "media", hair: "preto", style: "curto" }, bra2: { label: "BRASIL 2", skin: "negra", hair: "preto", style: "raspado" }, gkb: { kit: gk("#8a8a86", "#1d1d1f", " "), label: "GOLEIRO", skin: "negra", hair: "preto", style: "raspado" } })],
+  ["Uruguai 1950", team(URU50, { ghiggia: { label: "GHIGGIA", skin: "clara", hair: "escuro", style: "curto", number: "7" }, uru: { label: "URUGUAI", skin: "clara", hair: "escuro", style: "curto" } })] ] };
+CASTS_L1.p6_pele = { title: "BAURU 1950 → ESTOCOLMO 1958 · A PROMESSA", groups: [
+  ["Bauru 1950", team(TEE_CREAM, {
+    dico: { label: "O MENINO (9)", skin: "negra", hair: "preto", style: "raspado", note: "descalço" },
+    dad: { label: "O PAI", kit: SHIRT_DAD, skin: "negra", hair: "preto", style: "raspado", beard: "bigode" },
+    viz1: { label: "VIZINHO", kit: SHIRT_DAD, skin: "media", hair: "escuro", style: "curto" },
+    viz2: { label: "VIZINHO 2", skin: "clara", hair: "grisalho", style: "curto" } })],
+  ["Suécia 1958", team(BRA58, {
+    p17: { label: "17 ANOS", skin: "negra", hair: "preto", style: "raspado", number: "10" },
+    gk58: { label: "GOLEIRO", kit: gk("#2a2a2e", "#141414", " "), skin: "media", hair: "preto", style: "curto" },
+    bra2: { label: "BRASIL", skin: "media", hair: "preto", style: "curto", number: " " } })],
+  ["Suécia", team(SWE58, { swe: { label: "SUÉCIA", skin: "clara", hair: "loiro", style: "curto" } })] ] };
+CASTS_L1.p10_neymar = { title: "BRASIL 2014 · A CAMISA SEM O JOGADOR", groups: [
+  ["Brasil 2014", team(BRA14, { neymar: { kit: BRA14NEY, label: "NEYMAR (22)", skin: "media", hair: "preto", style: "espetado" },
+    tsilva: { kit: BRA14C, label: "THIAGO SILVA", skin: "media", hair: "preto", style: "raspado" },
+    dluiz: { label: "DAVID LUIZ", skin: "clara", hair: "castanho", style: "afro" },
+    jcesar: { kit: gk("#3a8a3c", "#111", "12"), label: "JULIO CÉSAR", skin: "clara", hair: "preto", style: "raspado" },
+    bra: { label: "BRASIL", skin: "negra", hair: "preto", style: "raspado" } })],
+  ["Alemanha 2014", team(GER14A, { ger: { label: "ALEMANHA", skin: "clara", hair: "loiro", style: "curto" }, ger2: { label: "ALEMANHA 2", skin: "clara", hair: "castanho", style: "curto" } })],
+  ["Casa", team(HOODIE, { neyhome: { label: "NEYMAR EM CASA", skin: "media", hair: "preto", style: "espetado" } })],
+  ["Colômbia", team(REF74, { col: { label: "ADVERSÁRIO (silhueta)", skin: "media", hair: "preto", style: "curto" } })] ] };
