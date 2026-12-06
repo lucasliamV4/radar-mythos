@@ -27,6 +27,13 @@ bash animador/setup.sh
 - **Se `criterios_animacao` ainda estiver em v0 (vazio) ou o processo do Figma não existir:** NÃO renderize vídeo final. Você pode adiantar e submeter só as etapas personagem e poses (para o revisor começar a treinar você). Registre o bloqueio em `ops_incidents` e avise o dono.
 - **Os 4 vídeos refeitos em 06/12 (#13, #12, #2, #4) foram reprovados pelo dono:** traço tremido, por causa das texturas do pós "doodle", e arquibancada em outro estilo. Não reaproveite esses renders. Refaça seguindo o processo original quando ele estiver disponível.
 
+## 3b. REGRA DE VISUAL (P0, reprovação do dono em 06/12)
+O dono REPROVOU os renders de #13 Messi, #12 Maldini, #2 Glass e #4 Del Piero entregues em 06/12 (branch renders, commits db9f923 e 59b04e8) por dois motivos: "estão tremidos" e "a arquibancada tem um estilo de desenho diferente do que fazemos habitualmente". O diagnóstico completo está em `migration_context` id 13 (chat "finalizador agendado 1"). Não repita esses erros:
+1. **Sem tremor.** O tremor vem do pós "doodle" de `lote3/tools/post.py`: deslocamento de pixels, sépia e papel com texturas geradas pelo `gen_tex.py`, que trocam a cada 3 quadros. Os vídeos publicados no canal são vetor limpo e chapado, sem papel, sépia ou traço tremido. **Renderize sempre com `FM_SEM_DOODLE=1`** até o dono entregar as texturas e o pipeline originais.
+2. **Arquibancada no estilo do canal.** Não use o `stadium()` de `rig/fm2.mjs` como está: uma parede densa de bolinhas coloridas que pulam (`jump`) e piscam. Não desenhe bonecos de torcedor na frente: use `FM_SEM_BONECOS=1` e não chame `fans()` de `rig/torcida.mjs`. O estilo publicado (ex.: youtube tHDuxhnp_Sg, "92'") é a torcida em **fileiras horizontais de traços/pílulas escuras, no fundo, paradas**, sem pulo nem pisca-pisca. Ajuste o módulo para esse desenho.
+3. **Conferir antes de entregar.** Meça cada mp4 com `rotinas/tremor.py` (branch main). Nas cenas sem movimento de câmera, a diferença entre quadros seguidos deve ficar estável (referência: cerca de 1,1–1,2), sem salto periódico a cada 3 quadros, e as cenas de estádio não podem piscar. Compare a capa e os quadros-chave com os quadros dos vídeos publicados (i.ytimg.com).
+4. **Na dúvida, não entregue.** Se não conseguir garantir os itens 1–3, deixe o vídeo em 'animacao', anote o motivo em `notes` e na tarefa, e avise o dono. Nunca marque 'pronto' nem coloque na grade um vídeo com tremor ou com a arquibancada de bolinhas.
+
 ## 4. Produção por etapas (Figma → código → render)
 Para cada vídeo, nesta ordem de prioridade: revisões reprovadas a corrigir → tarefas `refazer_video` → itens 'animacao'/'roteiro' por priority (o roteirista define a ordem) → estoque.
 
