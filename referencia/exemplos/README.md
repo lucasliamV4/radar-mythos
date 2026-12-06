@@ -43,7 +43,9 @@ Detalhe em `metodos/processo-animacao.md` (parte B) e, medido, em `metodos/crite
 
 ## A correção modelo
 
-`videos/13-messi/football-mythos_messi_v8.mp4` é a mesma história do Messi v7 no estilo do canal:
+**Modelo atual: `videos/13-messi/football-mythos_messi_v9.mp4`** (06/12 17:00). É o v8 com a bola de gomos no tamanho certo e o cenário em camadas, pedidos pelo dono. Detalhe da bola e do cenário: `videos/13-messi/messi_v9_bola_e_cenario.png`.
+
+`videos/13-messi/football-mythos_messi_v8.mp4` foi a primeira correção, a mesma história do Messi v7 no estilo do canal:
 - vetor limpo, céu azul-noite, grama verde e arquibancada de pontinhos;
 - pose viva (respiração, piscada, poeira de luz);
 - legenda com destaque em limão;

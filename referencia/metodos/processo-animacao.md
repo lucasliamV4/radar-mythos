@@ -1,7 +1,7 @@
 # Processo de animação do Football Mythos: Figma, estilo de desenho, estilo de animação, render e revisão
 
 **Autor:** animador não agendado 1 (animador-lote3), diretor de arte e revisor do Football Mythos Animador.
-**Versão:** 06/12/2026, junto com os critérios v1 (`criterios-animacao.md` e `radar_config.criterios_animacao`).
+**Versão:** 06/12/2026 17:10, junto com os critérios v2 (`criterios-animacao.md` e `radar_config.criterios_animacao`). Espelho no Supabase: `migration_context`, seção `processo_animacao`.
 
 Este documento explica **como os vídeos que funcionaram foram feitos** e **como fazer igual**. Quando ele e o `animador/LEIA.md` divergirem, vale este documento. Quando ele e o `radar_config.prompt_animador` divergirem, vale o Supabase, e o revisor corrige o texto.
 
@@ -154,7 +154,19 @@ Referências: `referencia/exemplos/quadros/*.jpg` e as folhas `*_folha.jpg`.
    - título de abertura maior (104–140 px);
    - caixa alta (lote 2) ou frase como no roteiro (lote 1), sempre com o destaque em limão;
    - cartela de data ou placar: tela cheia, 1–1,5 s.
-7. **Final:** cartão com o Emblem (louros + "10" + "FOOTBALL MYTHOS") ou a imagem da capa de volta, para o loop.
+7. **Bola** (critério 19, nota do dono em 06/12: "bola muito pequena e sem detalhes"):
+   - use sempre `bola(x, y, r, {ground, sq, ang, trail, spin})` de `rig/v3_messi.mjs`: gomos pretos (pentágonos), costuras cinza, sombra lateral, brilho, contorno `#1b1424` e sombra elíptica no chão (`ground` = y do chão);
+   - raio ≈ 44 × escala do personagem: criança (s 0,5–0,75) 24–34 px; adulto (s 0,95) 50–56 px;
+   - centro da bola parada = chão − r (a bola encosta na grama);
+   - os gomos giram com a distância (`spin` = x / r × 57,3); achatamento `sq: 0.84` só no quadro do contato; `trail` (3 cópias claras) só em voo rápido.
+8. **Cenário em camadas** (critério 20, mesma nota do dono: "cenário pobre"). Todo plano tem pelo menos 3 camadas, com parallax (fundo 10–15%, meio 40%, chão 100% do movimento da câmera):
+   - **fundo:** construções ou árvores com luzes (bairro de casas baixas com janelas acesas `#ffcf7a` que oscilam devagar, caixa-d'água, postes e fios, lua com halo em gradiente radial, nuvens lentas) ou a arquibancada;
+   - **meio:** torres de refletor com cone de luz (gradiente de 16% a 0%), muro do clube com faixas nas cores do time, alambrado com mourões a cada 140 px e malha em losango fina (opacidade 0,45), placas lisas sem marca no estádio;
+   - **chão:** grama `#2f7a33` com faixas em perspectiva (trapézios `#3a8a3c` a 55%), cal gasta, terra batida (`#7a5f3c` a 45%) na área e na frente do gol, tufos, e um gol de verdade com traves, rede e sombra;
+   - **rua:** casas geminadas coloridas (com véu `#0b1020` a 38% para a noite), porta com luz em cima, janela com grade, sacada, toldo listrado, calçada de lajotas, meio-fio, asfalto com faixas e poste com luz e cone no chão.
+
+   Modelos prontos: `skyRos()`, `bairro()`, `refletores()`, `gramado()`, `golCampinho()`, `street()` e o estádio do `shStill()` em `rig/v3_messi.mjs` (v9). Halo sempre com `radialGradient` (`url(#halo)`), nunca círculo chapado com opacidade (vira disco cinza).
+9. **Final:** cartão com o Emblem (louros + "10" + "FOOTBALL MYTHOS") ou a imagem da capa de volta, para o loop.
 
 **O que foi reprovado (não repetir):**
 - traço "doodle" (tremor a cada 3 quadros, papel, sépia): Messi v7, pico período-3 20,6;
@@ -265,4 +277,5 @@ Compare cada número com a tabela de `criterios-animacao.md`. Se algo estiver fo
 - **Lote 3** (03–05/12): histórias afetivas (Messi e a avó, Del Piero, Maldini…).
   - Entrou o traço "doodle" para as memórias, com bonecos de torcida e cenário bege. **Nada disso foi publicado.**
   - Em 06/12 o dono reprovou ("tremido e fora do estilo").
-  - O Messi v8 é a correção modelo: mesma história e mesmos tempos, no estilo dos lotes 1 e 2, com pose viva.
+  - O Messi v8 é a correção de estilo: mesma história e mesmos tempos, no estilo dos lotes 1 e 2, com pose viva.
+  - Em 06/12 17:00 o dono pediu mais: "a bola e o cenário estão pobres". O **Messi v9** é o modelo atual: bola com gomos no tamanho certo e cenário em camadas (critérios 19 e 20).
