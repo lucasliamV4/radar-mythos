@@ -88,7 +88,7 @@ function shHook(l, len, s0 = 1.0, s1 = 1.07) { const c = camBlock(l, len, [{ s0,
 // 1 · a escalação: a folha com os 11 nomes; uma marca de texto desce a lista e chega ao fim sem o nome dele; RAMOS acende
 const XI = ["DIOGO COSTA", "DALOT", "PEPE", "RÚBEN DIAS", "GUERREIRO", "WILLIAM CARVALHO", "OTÁVIO", "BRUNO FERNANDES", "BERNARDO SILVA", "JOÃO FÉLIX", "GONÇALO RAMOS"];
 function shSheet(l) {
-  const len = S.tun - S.sheet, u = BZ.io(clamp((l - 10) / (len - 50))), ty = -200 * u, scan = clamp((l - 34) / 70), hlR = l >= q(SEG[5][0]) - S.sheet - 2;
+  const len = S.tun - S.sheet, u = BZ.io(clamp((l - 10) / (len - 50))), ty = 140 - 120 * u, scan = clamp((l - 34) / 70), hlR = l >= q(SEG[5][0]) - S.sheet - 2;
   const c = camBlock(l, len, [{ s0: 1.0, s1: 1.08, x0: 10, x1: -10 }], 540, 1000);
   let s = `<rect width="1080" height="1920" fill="#0c0f18"/>` + `<g opacity="0.5">` + stadium(l, LUS({ y0: 120, h: 500, jump: 0.2 })) + `</g><rect width="1080" height="1920" fill="#0c0f18" fill-opacity="0.55"/>`;
   s += `<rect y="1500" width="1080" height="420" fill="#1a1f2c"/><rect y="1500" width="1080" height="8" fill="#2a3048"/>` + dust(l, 1500, 18);
