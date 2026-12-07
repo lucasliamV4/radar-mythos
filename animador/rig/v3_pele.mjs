@@ -24,7 +24,7 @@ const base = castL1Plain("p6_pele");
 const AD = { head: 0.8, arm: 1.2, sx: 1.16, sy: 1.22, adult: 1 };            // build adulto padrão (critério 6)
 const bare = (M) => ({ ...M, boot: { base: M.skin.base, line: M.skin.line, rim: M.skin.rim, rimo: 0.3, shc: M.skin.shc, sho: 0.3, sole: M.skin.sh }, sock: { base: M.skin.base, sh: M.skin.sh, line: M.skin.line, band: M.skin.base } });
 const adult = (M, beard) => ({ ...M, build: AD, ...(beard ? { beard } : {}) });
-const C = { ...base, dico: { ...bare(base.dico), build: { head: 1.0 } }, dad: adult(base.dad, "barba"), viz1: adult(base.viz1), viz2: adult(base.viz2), p17: adult(base.p17), gk58: adult(base.gk58), bra2: adult(base.bra2), swe: adult(base.swe) };
+const C = { ...base, dico: { ...bare(base.dico), barefoot: true, build: { head: 1.0 } }, dad: adult(base.dad, "barba"), viz1: adult(base.viz1), viz2: adult(base.viz2), p17: adult(base.p17), gk58: adult(base.gk58), bra2: adult(base.bra2), swe: adult(base.swe) };
 
 // ---------- pose viva: respiração (1,2% de altura, ciclo de 2,6 s) + piscada de 3 quadros a cada 3 s ----------
 let FR = 0;
@@ -42,8 +42,9 @@ function caption(f) {
   if (process.env.FM_NOTEXT) return "";
   for (let i = 0; i < SEG.length - 1; i++) {
     const a = q(SEG[i][0]) - 2, b = Math.min(q(SEG[i][1]) + 10, q(SEG[i + 1][0]) - 3);
-    if (f >= a && f < b) { const t = TXT[i].replace(/"/g, "“").replace(/“$/, "”");
-      return text(t.toUpperCase(), HL[i] ?? 99, f - a, { size: 84, x: 130, y: 362, maxW: 820, style: "blur", stagger: 1, out: b - a - 6 }); }
+    const kept = i === 17, bb = kept ? S.end : b;   // "Kept." vira a cartela "ONE PROMISE. KEPT." (KEPT em limão) até a pergunta
+    if (f >= a && f < bb) { const t = kept ? "One promise. Kept." : TXT[i].replace(/"/g, "“").replace(/“$/, "”");
+      return text(t.toUpperCase(), kept ? 2 : HL[i] ?? 99, f - a, { size: 84, x: 130, y: 362, maxW: 820, style: "blur", stagger: 1, out: bb - a - 6 }); }
   }
   return "";
 }

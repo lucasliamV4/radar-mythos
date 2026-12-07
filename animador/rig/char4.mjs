@@ -311,6 +311,13 @@ export function leg(name, lg, footAng, M, far) {
     `<path d="${shift(sockPoly, mul(LIGHT, 9))}" fill="${far ? shade(S.base, 0.9) : S.base}"/><path d="${band}" fill="${S.band}"/></g>`;
   let s = `<g id="${id(name)}">`;
   s += fused("pele", [thigh, shin], sk, { s: 12, inner: sockLayer + creaseAt(lg.hip, lg.knee, lg.ankle, 18, sk.line) });
+  if (M.barefoot) { // pé descalço (cor da pele): calcanhar, arco, dedos; sem sola nem travas
+    const foot = BT("M-17,-15 C-25,-6 -25,8 -20,17 C-8,21 28,21 56,19 C67,18 72,13 69,8 C63,2 48,0 35,-4 C25,-8 17,-14 11,-21 C6,-24 -6,-20 -17,-15 Z");
+    s += solid("pe", foot, { base: sk.base, line: sk.line, rim: sk.rim ?? sk.base, rimo: 0.3, shc: sk.shc ?? sk.sh, sho: 0.3 }, { s: 8 });
+    s += `<g id="${id("pe_detalhes")}">` + [[50, 10, 52, 18], [58, 9, 60, 17], [64, 9, 66, 15]].map(([a1, b1, a2, b2]) => `<path d="${BT(`M${a1},${b1} L${a2},${b2}`)}" stroke="${sk.line}" stroke-width="2.2" stroke-opacity="0.6" stroke-linecap="round"/>`).join("") +
+      `<path d="${BT("M-6,6 C8,12 26,12 40,8")}" fill="none" stroke="${sk.line}" stroke-width="2" stroke-opacity="0.35" stroke-linecap="round"/></g>`;
+    return s + `</g>`;
+  }
   s += solid("chuteira", boot, M.boot, { s: 8 });
   s += `<g id="${id("chuteira_detalhes")}"><path d="${BT("M-24,14 L71,14 C74,16 72,19 66,20 L-23,20 Z")}" fill="${M.boot.sole}"/>` +
     [-18, 0, 36, 54].map((x) => `<path d="${BT(`M${x},20 L${x + 8},20 L${x + 7},24 L${x + 1},24 Z`)}" fill="${M.boot.line}"/>`).join("") +
