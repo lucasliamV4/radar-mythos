@@ -1,7 +1,7 @@
 // Elencos do lote 1 (roteiros 7–18): traços de fotos da época sobre o rosto estilizado do rig.
 import { BVB2223, MUN0304 } from "./kits2.mjs";
 import { M0523, SCP0203 } from "./kits3.mjs";
-import { PSG1314, AND1314, BRA50, URU50, BRA54, ZAI74, REF74, JUV0809, JUV0809C, RMA0809, CMR90, COL90, CAR99, PLY99, TEE_CREAM, SHIRT_DAD, BRA58, SWE58, MIL63W, MIL03W, MILHOME, MILHOME3, GRA92, BAR0405, CARDIGAN, TRACK, BRA14NEY, BRA14, BRA14C, GER14A, HOODIE } from "./kits5.mjs";
+import { PSG1314, AND1314, BRA50, URU50, BRA54, ZAI74, REF74, JUV0809, JUV0809C, RMA0809, CMR90, COL90, CAR99, PLY99, TEE_CREAM, SHIRT_DAD, BRA58, SWE58, MIL63W, MIL03W, MILHOME, MILHOME3, GRA92, BAR0405, CARDIGAN, TRACK, BRA14NEY, BRA14, BRA14C, GER14A, HOODIE, POR22, POR22CR, POR22GR, SUI22A } from "./kits5.mjs";
 import { BAR8283, RMA8283, MUN9899, BAY99, BAY2223, TEE_YEL, COACH, SUIT, REF, gk, POR04, POR16, GRE04, BRA21, ARG21 } from "./kits4.mjs";
 import { player } from "./chars.mjs";
 const team = (kit, list) => Object.fromEntries(Object.entries(list).map(([k, t]) => [k, { kit, ...t }]));
@@ -159,6 +159,19 @@ CASTS_L1.p3_delpiero = { title: "REAL MADRID × JUVENTUS · BERNABÉU · 05/11/2
     casillas: { label: "GOLEIRO", kit: gk("#2d6b3a", "#141414"), skin: "clara", hair: "escuro", style: "curto", beard: "rala", number: " ", note: "goleiro" } })] ] };
 export const castL1 = (v) => Object.fromEntries(CASTS_L1[v].groups.flatMap(([, g]) => Object.entries(g).map(([k, t]) => [k, player(t.kit, t)])));
 // sem nome nas costas (antes da revelação): só o número
+// #49 · Portugal 6–1 Suíça · Lusail · 06/12/2022 · Ronaldo começa no banco; Gonçalo Ramos (21) faz hat-trick na 1ª partida como titular
+CASTS_L1.p49_ronaldo = { title: "PORTUGAL × SUÍÇA · COPA 2022 · RONALDO NO BANCO", groups: [
+  ["Portugal 2022", team(POR22, {
+    ronaldo: { kit: POR22CR, label: "RONALDO (37)", skin: "media", hair: "escuro", style: "curto", build: { head: 0.8, arm: 1.2, sx: 1.16, sy: 1.22, adult: 1 }, note: "no banco, braços cruzados" },
+    ramos: { kit: POR22GR, label: "GONÇALO RAMOS (21)", skin: "clara", hair: "escuro", style: "curto", beard: "rala", build: { head: 0.8, arm: 1.2, sx: 1.16, sy: 1.22, adult: 1 }, note: "1ª vez titular, hat-trick" },
+    por2: { label: "PORTUGAL 2", skin: "media", hair: "preto", style: "curto", beard: "barba", build: { head: 0.8, arm: 1.2, sx: 1.16, sy: 1.22, adult: 1 } },
+    por3: { label: "PORTUGAL 3", skin: "clara", hair: "castanho", style: "medio", build: { head: 0.8, arm: 1.2, sx: 1.16, sy: 1.22, adult: 1 } } })],
+  ["Suíça 2022", team(SUI22A, {
+    sui1: { label: "SUÍÇA 1", skin: "clara", hair: "castanho", style: "curto", beard: "rala", build: { head: 0.8, arm: 1.2, sx: 1.16, sy: 1.22, adult: 1 } },
+    sui2: { label: "SUÍÇA 2", skin: "negra", hair: "preto", style: "raspado", build: { head: 0.8, arm: 1.2, sx: 1.16, sy: 1.22, adult: 1 } },
+    sommer: { kit: gk("#2b2f38", "#f2c400"), label: "GOLEIRO SUÍÇO", skin: "clara", hair: "castanho", style: "curto", build: { head: 0.8, arm: 1.2, sx: 1.16, sy: 1.22, adult: 1 } } })],
+  ["arbitragem", { bandeira: { kit: REF, label: "ASSISTENTE", skin: "media", hair: "preto", style: "raspado", build: { head: 0.8, arm: 1.2, sx: 1.16, sy: 1.22, adult: 1 }, note: "bandeira de impedimento" } }] ] };
+
 export const castL1Plain = (v) => Object.fromEntries(CASTS_L1[v].groups.flatMap(([, g]) => Object.entries(g).map(([k, t]) => [k, player(t.kit, t, { name: "", drawName: () => "" })])));
 
 CASTS_L1.p4_milla = { title: "CAMARÕES × COLÔMBIA · NÁPOLES · 23/06/1990 · A DANÇA", groups: [

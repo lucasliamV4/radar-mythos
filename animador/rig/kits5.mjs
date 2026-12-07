@@ -85,3 +85,15 @@ const gerHoops = [0.05, 0.2, 0.35].map((y) => ({ pts: rect(-1.3, 1.3, y, y + 0.0
 export const GER14A = kit({ base: "#141414", line: "#000", shc: "#000", sho: 0.3, hem: "#101010", collar: crew("#c8102e", 8), cuff: "#141414",
   front: gerHoops, back: gerHoops, side: gerHoops, name: "", number: " ", numStyle: { fill: "#f4f4f0" }, shorts: shorts("#f4f4f0", "#141414", "#7a7f86"), sock: sock("#141414", "#c8102e", "#000") });
 export const HOODIE = kit({ base: "#2a3340", line: "#0e1218", shc: "#05070a", sho: 0.3, hem: "#242c38", collar: crew("#2a3340", 10), cuff: "#2a3340", name: "", number: " ", numStyle: { fill: "#fff" } });
+// Portugal 2022 titular (Copa do Catar): vermelha "Pepper Red" com a faixa verde em diagonal (do ombro direito de quem veste até o quadril esquerdo,
+// frente e costas), calção verde, meião vermelho. Suíça 2022 fora: branca com gola e punhos vermelhos, calção e meião brancos. Sem escudo nem marca.
+const P22 = { red: "#d0213a", green: "#0b5a3c", dark: "#4a0410" };
+const p22Diag = [{ pts: [[-1.5, -0.45], [-1.08, -0.45], [1.5, 1.02], [1.5, 1.34], [-1.5, -0.2]], fill: P22.green }];
+const POR22P = { base: P22.red, line: P22.dark, shc: "#2a0005", sho: 0.28, hem: "#b81c32", collar: crew("#b81c32", 8), cuff: P22.red,
+  front: p22Diag, back: p22Diag.map((p) => ({ ...p, pts: p.pts.map(([x, y]) => [-x, y]) })), side: p22Diag, numStyle: { fill: "#f4f4f0" },
+  shorts: shorts(P22.green, P22.red, "#03261a"), sock: sock(P22.red, P22.red, P22.dark) };
+export const POR22 = kit({ ...POR22P, name: "", number: " " });
+export const POR22CR = kit({ ...POR22P, name: "", number: "7" });
+export const POR22GR = kit({ ...POR22P, name: "", number: "26" });
+export const SUI22A = kit({ base: "#f6f6f3", line: "#6b7079", shc: "#1d2430", sho: 0.16, hem: "#e1e2e5", collar: crew("#d52b1e", 8), cuff: "#d52b1e",
+  name: "", number: " ", numStyle: { fill: "#d52b1e" }, shorts: shorts("#f6f6f3", "#d52b1e", "#6b7079"), sock: sock("#f6f6f3", "#d52b1e", "#8f98a3") });
