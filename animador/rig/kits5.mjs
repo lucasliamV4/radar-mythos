@@ -112,3 +112,24 @@ export const FRA02 = kit({ base: "#1a3c8f", line: "#0a1a48", shc: "#040c26", sho
   name: "", number: "10", numStyle: { fill: "#f4f4f0" }, shorts: shorts("#f4f4f0", "#1a3c8f", "#8a919c"), sock: sock("#d0213a", "#f4f4f0", "#5a0612") });
 export const KOR02 = kit({ base: "#d0213a", line: "#5a0612", shc: "#2a0005", sho: 0.28, hem: "#b81a30", collar: crew("#141414", 9), cuff: "#141414",
   name: "", number: " ", numStyle: { fill: "#f4f4f0" }, shorts: shorts("#1f3f8a", "#d0213a", "#0d1f4a"), sock: sock("#d0213a", "#141414", "#5a0612") });
+// #17 Euro 2016 (final, Saint-Denis, 10/07/2016) — Portugal de vermelho (gola em V e punhos verdes, calção vermelho), França de azul-marinho
+// com calção branco e meião vermelho. Equipe médica de verde. Sem escudo nem marca.
+const PT16 = { red: "#c8102e", green: "#00664b" };
+const POR16P = { base: PT16.red, line: "#4a0410", shc: "#2a0005", sho: 0.28, hem: "#a50d26", collar: { type: "v", color: PT16.green, w: 7 }, cuff: PT16.green,
+  front: [{ pts: rect(-1.6, 1.6, -0.2, 0.02), fill: "#a50d26" }], name: "", numStyle: { fill: "#f4f4f0" }, shorts: shorts(PT16.red, PT16.green, "#4a0410"), sock: sock(PT16.red, PT16.green, "#4a0410") };
+export const POR16CR = kit({ ...POR16P, number: "7", armband: "#e8b400" });
+export const POR16CRX = kit({ ...POR16P, number: "7" });              // sem a braçadeira (depois de tirar)
+export const POR16ED = kit({ ...POR16P, number: "9" });
+export const POR16N = kit({ ...POR16P, number: " " });
+export const FRA16 = kit({ base: "#1d2c66", line: "#0a1236", shc: "#040820", sho: 0.28, rim: "#7f93d6", rimo: 0.3, hem: "#19285c", collar: crew("#d0213a", 7), cuff: "#1d2c66",
+  name: "", number: " ", numStyle: { fill: "#f4f4f0" }, shorts: shorts("#f4f4f0", "#1d2c66", "#8a919c"), sock: sock("#d0213a", "#1d2c66", "#5a0612") });
+export const MEDIC = kit({ base: "#2f7d4a", line: "#103a20", shc: "#05190c", sho: 0.28, hem: "#2a7042", collar: crew("#f4f4f0", 7), cuff: "#2f7d4a",
+  name: "", number: " ", numStyle: { fill: "#f4f4f0" }, shorts: shorts("#1b1d22", "#1b1d22", "#000"), sock: sock("#1b1d22", "#1b1d22", "#000") });
+// #77 cartões — Inglaterra × Argentina (Wembley, 23/07/1966): Argentina de listras celeste e branca com calção preto; árbitro de preto. Sem escudo nem marca.
+const ARG66S = [-1.5, -0.9, -0.3, 0.3, 0.9, 1.5].map((x) => ({ pts: rect(x - 0.15, x + 0.15, -0.4, 1.3), fill: "#7fb8e6" }));
+export const ARG66 = kit({ base: "#f4f4f0", line: "#5a6b7a", shc: "#1d2430", sho: 0.16, hem: "#e2e6ea", collar: crew("#f4f4f0", 8), cuff: "#f4f4f0",
+  front: ARG66S, back: ARG66S, side: ARG66S, name: "", number: " ", numStyle: { fill: "#1b1d22" }, shorts: shorts("#1b1d22", "#1b1d22", "#000"), sock: sock("#1b1d22", "#1b1d22", "#000"), armband: "#f4f4f0" });
+export const ENG66 = kit({ base: "#f4f2ea", line: "#6a6a66", shc: "#2a2a28", sho: 0.16, hem: "#e2e0d8", collar: crew("#f4f2ea", 9), cuff: "#f4f2ea",
+  name: "", number: " ", numStyle: { fill: "#1b2a4e" }, shorts: shorts("#1b2a4e", "#1b2a4e", "#0a1224"), sock: sock("#f4f2ea", "#f4f2ea", "#8a919c") });
+export const REF66 = kit({ base: "#141414", line: "#000", shc: "#000", sho: 0.3, hem: "#0e0e0e", collar: crew("#f2f2ef", 7), cuff: "#141414",
+  name: "", number: " ", numStyle: { fill: "#fff" }, shorts: shorts("#141414", "#141414", "#000"), sock: sock("#141414", "#141414", "#000") });

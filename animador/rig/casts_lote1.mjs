@@ -1,7 +1,7 @@
 // Elencos do lote 1 (roteiros 7–18): traços de fotos da época sobre o rosto estilizado do rig.
 import { BVB2223, MUN0304 } from "./kits2.mjs";
 import { M0523, SCP0203 } from "./kits3.mjs";
-import { PSG1314, AND1314, BRA50, URU50, BRA54, ZAI74, REF74, JUV0809, JUV0809C, RMA0809, CMR90, COL90, CAR99, PLY99, TEE_CREAM, SHIRT_DAD, BRA58, SWE58, MIL63W, MIL03W, MILHOME, MILHOME3, GRA92, BAR0405, CARDIGAN, TRACK, BRA14NEY, BRA14, BRA14C, GER14A, HOODIE, POR22, POR22CR, POR22GR, SUI22A, FRA31, ENG31, BRA70, ENG70, FRA02, KOR02 } from "./kits5.mjs";
+import { PSG1314, AND1314, BRA50, URU50, BRA54, ZAI74, REF74, JUV0809, JUV0809C, RMA0809, CMR90, COL90, CAR99, PLY99, TEE_CREAM, SHIRT_DAD, BRA58, SWE58, MIL63W, MIL03W, MILHOME, MILHOME3, GRA92, BAR0405, CARDIGAN, TRACK, BRA14NEY, BRA14, BRA14C, GER14A, HOODIE, POR22, POR22CR, POR22GR, SUI22A, FRA31, ENG31, BRA70, ENG70, FRA02, KOR02, POR16CR, POR16CRX, POR16ED, POR16N, FRA16, MEDIC, ARG66, ENG66, REF66 } from "./kits5.mjs";
 import { BAR8283, RMA8283, MUN9899, BAY99, BAY2223, TEE_YEL, COACH, SUIT, REF, gk, POR04, POR16, GRE04, BRA21, ARG21 } from "./kits4.mjs";
 import { player } from "./chars.mjs";
 const team = (kit, list) => Object.fromEntries(Object.entries(list).map(([k, t]) => [k, { kit, ...t }]));
@@ -208,6 +208,44 @@ CASTS_L1.p39_zidane = { title: "FRANÇA 2002 · O REI MACHUCADO", groups: [
     fr4: { label: "FRANÇA 4", skin: "media", hair: "preto", style: "curto", beard: "rala", number: " ", build: AD52 } })],
   ["Coreia do Sul 2002", team(KOR02, {
     kr1: { label: "COREIA 1", skin: "clara", hair: "preto", style: "curto", build: AD52 } })] ] };
+
+// #17 · final da Euro 2016 (Saint-Denis, 10/07/2016): Ronaldo sai de maca aos 25', vira "técnico" na beira do campo; Éder decide aos 109'
+CASTS_L1.p17_euro16 = { title: "PORTUGAL × FRANÇA · FINAL DA EURO 2016", groups: [
+  ["Portugal 2016", team(POR16N, {
+    ronaldo: { kit: POR16CR, label: "RONALDO (31)", skin: "media", hair: "castanho", style: "espetado", build: AD52, note: "capitão, joelho esquerdo" },
+    ronaldoX: { kit: POR16CRX, label: "RONALDO SEM BRAÇADEIRA", skin: "media", hair: "castanho", style: "espetado", build: AD52 },
+    eder: { kit: POR16ED, label: "ÉDER (28)", skin: "negra", hair: "preto", style: "curto", beard: "rala", build: AD52, note: "entrou no 2º tempo, gol aos 109'" },
+    por2: { label: "PORTUGAL 2", skin: "clara", hair: "escuro", style: "curto", beard: "barba", build: AD52 },
+    por3: { label: "PORTUGAL 3", skin: "media", hair: "preto", style: "raspado", build: AD52 },
+    santos: { kit: SUIT("#1f2a44", "#2a2d34"), label: "TÉCNICO", skin: "clara", hair: "grisalho", style: "calvo", build: AD52 } })],
+  ["França 2016", team(FRA16, {
+    fra1: { label: "FRANÇA 1", skin: "clara", hair: "castanho", style: "raspado", beard: "barba", build: AD52, note: "o choque no joelho" },
+    fra2: { label: "FRANÇA 2", skin: "negra", hair: "preto", style: "raspado", build: AD52 },
+    gkF: { kit: gk("#2b2f38", "#9aa3b2", " "), label: "GOLEIRO FRANCÊS", skin: "clara", hair: "escuro", style: "curto", build: AD52 } })],
+  ["equipe médica", team(MEDIC, {
+    med1: { label: "MÉDICO 1", skin: "clara", hair: "escuro", style: "curto", build: AD52 },
+    med2: { label: "MÉDICO 2", skin: "media", hair: "preto", style: "raspado", build: AD52 } })] ] };
+
+// #77 · origem dos cartões: Inglaterra × Argentina (Wembley, 23/07/1966), o capitão argentino expulso não sai · Ken Aston no semáforo de Londres
+CASTS_L1.p77_cartoes = { title: "WEMBLEY 1966 · O SEMÁFORO DE KEN ASTON", groups: [
+  ["Argentina 1966", team(ARG66, { capt: { label: "CAPITÃO ARGENTINO", skin: "media", hair: "preto", style: "curto", build: { ...AD52, sy: 1.3 }, note: "alto, braçadeira" } })],
+  ["Inglaterra 1966", team(ENG66, { eng1: { label: "INGLATERRA 1", skin: "clara", hair: "castanho", style: "curto", build: AD52 }, eng2: { label: "INGLATERRA 2", skin: "clara", hair: "loiro", style: "calvo", build: AD52 } })],
+  ["arbitragem", { ref: { kit: REF66, label: "ÁRBITRO", skin: "clara", hair: "escuro", style: "calvo", build: AD52, note: "baixo, careca" },
+    aston: { kit: SUIT("#2a2d34", "#2f333b"), label: "KEN ASTON", skin: "clara", hair: "escuro", style: "curto", build: AD52, note: "chefe dos árbitros, de terno" } }] ] };
+
+// #79 · Pickles (1966): o dono que passeia com o collie no sul de Londres (não identificável), de sobretudo
+CASTS_L1.p79_pickles = { title: "PICKLES · A TAÇA ROUBADA (1966)", groups: [
+  ["Londres 1966", { dono: { kit: SUIT("#5a4632", "#4a3a2a"), label: "O DONO", skin: "clara", hair: "escuro", style: "curto", build: AD52, note: "sobretudo, passeio com o cão" },
+    guarda: { kit: SUIT("#1b2a4e", "#16203c"), label: "POLICIAL", skin: "clara", hair: "castanho", style: "curto", build: AD52 } }] ] };
+
+// #74 · Ronaldinho: 5 coisas — Brasil (amarela, 10) no close · Barcelona 2004-05 (Ronaldinho 10, Messi 30 de costas) · o menino do futsal
+const RON = { label: "RONALDINHO", skin: "negra", hair: "preto", style: "longo", build: AD52, note: "cabelo comprido preso com faixa, sorriso largo" };
+CASTS_L1.p74_ronaldinho = { title: "RONALDINHO · 5 COISAS", groups: [
+  ["Brasil", { ron: { ...RON, kit: BRA70 } }],
+  ["Barcelona 2004-05", team(BAR0405, { ronB: { ...RON, number: "10" }, messi30: { label: "MESSI (17)", skin: "clara", hair: "castanho", style: "medio", number: "30", build: AD52, note: "de costas, 1º gol oficial (01/05/2005)" },
+    bar3: { label: "BARÇA 3", skin: "clara", hair: "escuro", style: "curto", number: " ", build: AD52 } })],
+  ["adversário", { gkA: { kit: gk("#2b2f38", "#f2c400", " "), label: "GOLEIRO", skin: "clara", hair: "escuro", style: "curto", build: AD52 } }],
+  ["infância", { kid: { kit: TEE_YEL, label: "O MENINO (13)", skin: "negra", hair: "preto", style: "curto", build: { head: 1.0 }, note: "criança" } }] ] };
 
 export const castL1Plain = (v) => Object.fromEntries(CASTS_L1[v].groups.flatMap(([, g]) => Object.entries(g).map(([k, t]) => [k, player(t.kit, t, { name: "", drawName: () => "" })])));
 
