@@ -107,3 +107,8 @@ export const BRA70 = kit({ base: "#f7d117", line: "#6b5a00", shc: "#3a2a00", sho
   name: "", number: "10", numStyle: { fill: "#009b3a" }, shorts: shorts("#1f3f8a", "#f4f4f0", "#0d1f4a"), sock: sock("#f6f6f2", "#f6f6f2", "#7a8290") });
 export const ENG70 = kit({ base: "#f6f6f3", line: "#6b7079", shc: "#1d2430", sho: 0.16, hem: "#e1e2e5", collar: crew("#1b2a4e", 10), cuff: "#f6f6f3",
   name: "", number: "6", numStyle: { fill: "#1b2a4e" }, shorts: shorts("#f6f6f3", "#1b2a4e", "#8a919c"), sock: sock("#f6f6f3", "#1b2a4e", "#8a919c") });
+// #39 Zidane 2002 — França (azul, gola e detalhes brancos/vermelhos, calção branco, meião vermelho) · Coreia do Sul (vermelha) no amistoso de Suwon. Sem escudo nem marca.
+export const FRA02 = kit({ base: "#1a3c8f", line: "#0a1a48", shc: "#040c26", sho: 0.28, rim: "#7f9be0", rimo: 0.3, hem: "#173580", collar: crew("#f4f4f0", 10, "#d0213a"), cuff: "#f4f4f0",
+  name: "", number: "10", numStyle: { fill: "#f4f4f0" }, shorts: shorts("#f4f4f0", "#1a3c8f", "#8a919c"), sock: sock("#d0213a", "#f4f4f0", "#5a0612") });
+export const KOR02 = kit({ base: "#d0213a", line: "#5a0612", shc: "#2a0005", sho: 0.28, hem: "#b81a30", collar: crew("#141414", 9), cuff: "#141414",
+  name: "", number: " ", numStyle: { fill: "#f4f4f0" }, shorts: shorts("#1f3f8a", "#d0213a", "#0d1f4a"), sock: sock("#d0213a", "#141414", "#5a0612") });

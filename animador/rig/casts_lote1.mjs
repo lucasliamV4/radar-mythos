@@ -1,7 +1,7 @@
 // Elencos do lote 1 (roteiros 7–18): traços de fotos da época sobre o rosto estilizado do rig.
 import { BVB2223, MUN0304 } from "./kits2.mjs";
 import { M0523, SCP0203 } from "./kits3.mjs";
-import { PSG1314, AND1314, BRA50, URU50, BRA54, ZAI74, REF74, JUV0809, JUV0809C, RMA0809, CMR90, COL90, CAR99, PLY99, TEE_CREAM, SHIRT_DAD, BRA58, SWE58, MIL63W, MIL03W, MILHOME, MILHOME3, GRA92, BAR0405, CARDIGAN, TRACK, BRA14NEY, BRA14, BRA14C, GER14A, HOODIE, POR22, POR22CR, POR22GR, SUI22A, FRA31, ENG31, BRA70, ENG70 } from "./kits5.mjs";
+import { PSG1314, AND1314, BRA50, URU50, BRA54, ZAI74, REF74, JUV0809, JUV0809C, RMA0809, CMR90, COL90, CAR99, PLY99, TEE_CREAM, SHIRT_DAD, BRA58, SWE58, MIL63W, MIL03W, MILHOME, MILHOME3, GRA92, BAR0405, CARDIGAN, TRACK, BRA14NEY, BRA14, BRA14C, GER14A, HOODIE, POR22, POR22CR, POR22GR, SUI22A, FRA31, ENG31, BRA70, ENG70, FRA02, KOR02 } from "./kits5.mjs";
 import { BAR8283, RMA8283, MUN9899, BAY99, BAY2223, TEE_YEL, COACH, SUIT, REF, gk, POR04, POR16, GRE04, BRA21, ARG21 } from "./kits4.mjs";
 import { player } from "./chars.mjs";
 const team = (kit, list) => Object.fromEntries(Object.entries(list).map(([k, t]) => [k, { kit, ...t }]));
@@ -198,6 +198,16 @@ CASTS_L1.p24_matthaus = { title: "MAN UTD × BAYERN · 1999 · MATTHÄUS PEDE PA
     mu2: { label: "UNITED 2", skin: "negra", hair: "preto", style: "raspado", number: " ", name: "", build: AD52 },
     mu3: { label: "UNITED 3", skin: "clara", hair: "castanho", style: "curto", number: " ", name: "", build: AD52 },
     schmeichel: { kit: gk("#2f8a4a", "#141414"), label: "SCHMEICHEL", skin: "clara", hair: "loiro", style: "curto", number: " ", name: "", build: AD52 } })] ] };
+
+// #39 · Zidane na Copa de 2002: lesão na coxa no amistoso contra a Coreia do Sul (Suwon, 26/05/2002); França cai na fase de grupos sem marcar gol
+CASTS_L1.p39_zidane = { title: "FRANÇA 2002 · O REI MACHUCADO", groups: [
+  ["França 2002", team(FRA02, {
+    zidane: { label: "ZIDANE (29)", skin: "media", hair: "escuro", style: "careca", build: AD52, note: "coxa esquerda" },
+    fr2: { label: "FRANÇA 2", skin: "negra", hair: "preto", style: "raspado", number: " ", build: AD52 },
+    fr3: { label: "FRANÇA 3", skin: "clara", hair: "castanho", style: "curto", number: " ", build: AD52 },
+    fr4: { label: "FRANÇA 4", skin: "media", hair: "preto", style: "curto", beard: "rala", number: " ", build: AD52 } })],
+  ["Coreia do Sul 2002", team(KOR02, {
+    kr1: { label: "COREIA 1", skin: "clara", hair: "preto", style: "curto", build: AD52 } })] ] };
 
 export const castL1Plain = (v) => Object.fromEntries(CASTS_L1[v].groups.flatMap(([, g]) => Object.entries(g).map(([k, t]) => [k, player(t.kit, t, { name: "", drawName: () => "" })])));
 
