@@ -1,7 +1,7 @@
 // Elencos do lote 1 (roteiros 7–18): traços de fotos da época sobre o rosto estilizado do rig.
 import { BVB2223, MUN0304 } from "./kits2.mjs";
 import { M0523, SCP0203 } from "./kits3.mjs";
-import { PSG1314, AND1314, BRA50, URU50, BRA54, ZAI74, REF74, JUV0809, JUV0809C, RMA0809, CMR90, COL90, CAR99, PLY99, TEE_CREAM, SHIRT_DAD, BRA58, SWE58, MIL63W, MIL03W, MILHOME, MILHOME3, GRA92, BAR0405, CARDIGAN, TRACK, BRA14NEY, BRA14, BRA14C, GER14A, HOODIE, POR22, POR22CR, POR22GR, SUI22A } from "./kits5.mjs";
+import { PSG1314, AND1314, BRA50, URU50, BRA54, ZAI74, REF74, JUV0809, JUV0809C, RMA0809, CMR90, COL90, CAR99, PLY99, TEE_CREAM, SHIRT_DAD, BRA58, SWE58, MIL63W, MIL03W, MILHOME, MILHOME3, GRA92, BAR0405, CARDIGAN, TRACK, BRA14NEY, BRA14, BRA14C, GER14A, HOODIE, POR22, POR22CR, POR22GR, SUI22A, FRA31, ENG31, BRA70, ENG70 } from "./kits5.mjs";
 import { BAR8283, RMA8283, MUN9899, BAY99, BAY2223, TEE_YEL, COACH, SUIT, REF, gk, POR04, POR16, GRE04, BRA21, ARG21 } from "./kits4.mjs";
 import { player } from "./chars.mjs";
 const team = (kit, list) => Object.fromEntries(Object.entries(list).map(([k, t]) => [k, { kit, ...t }]));
@@ -171,6 +171,33 @@ CASTS_L1.p49_ronaldo = { title: "PORTUGAL × SUÍÇA · COPA 2022 · RONALDO NO 
     sui2: { label: "SUÍÇA 2", skin: "negra", hair: "preto", style: "raspado", build: { head: 0.8, arm: 1.2, sx: 1.16, sy: 1.22, adult: 1 } },
     sommer: { kit: gk("#2b2f38", "#f2c400"), label: "GOLEIRO SUÍÇO", skin: "clara", hair: "castanho", style: "curto", build: { head: 0.8, arm: 1.2, sx: 1.16, sy: 1.22, adult: 1 } } })],
   ["arbitragem", { bandeira: { kit: REF, label: "ASSISTENTE", skin: "media", hair: "preto", style: "raspado", build: { head: 0.8, arm: 1.2, sx: 1.16, sy: 1.22, adult: 1 }, note: "bandeira de impedimento" } }] ] };
+
+// #52 · por que os jogadores trocam de camisa: França 5–2 Inglaterra (Colombes, 1931) · Pelé e Bobby Moore (Guadalajara, 1970)
+const AD52 = { head: 0.8, arm: 1.2, sx: 1.16, sy: 1.22, adult: 1 };
+CASTS_L1.p52_troca = { title: "TROCA DE CAMISAS · 1931 E 1970", groups: [
+  ["França 1931", team(FRA31, {
+    fr1: { label: "FRANÇA 1", skin: "clara", hair: "escuro", style: "curto", beard: "bigode", build: AD52 },
+    fr2: { label: "FRANÇA 2", skin: "clara", hair: "castanho", style: "curto", build: AD52 },
+    fr3: { label: "FRANÇA 3", skin: "media", hair: "preto", style: "curto", build: AD52 } })],
+  ["Inglaterra 1931", team(ENG31, {
+    en1: { label: "INGLATERRA 1", skin: "clara", hair: "loiro", style: "curto", build: AD52 } })],
+  ["1970", {
+    pele: { kit: BRA70, label: "PELÉ (29)", skin: "negra", hair: "preto", style: "curto", build: AD52, note: "Brasil 1–0 Inglaterra, Guadalajara" },
+    moore: { kit: ENG70, label: "BOBBY MOORE (29)", skin: "clara", hair: "loiro", style: "curto", build: AD52, note: "capitão da Inglaterra" },
+    peleT: { kit: ENG70, label: "PELÉ COM A 6", skin: "negra", hair: "preto", style: "curto", build: AD52 },
+    mooreT: { kit: BRA70, label: "MOORE COM A 10", skin: "clara", hair: "loiro", style: "curto", build: AD52 } }] ] };
+
+// #24 · Part 2 de 1999: Matthäus (38) pede para sair aos 80'; do banco, vê o United virar nos acréscimos (Camp Nou, 26/05/1999)
+CASTS_L1.p24_matthaus = { title: "MAN UTD × BAYERN · 1999 · MATTHÄUS PEDE PARA SAIR", groups: [
+  ["Bayern 1998-99", team(BAY99, {
+    lothar: { label: "MATTHÄUS (38)", skin: "clara", hair: "castanho", style: "medio", number: " ", name: "", build: AD52, note: "líbero, campeão do mundo em 1990" },
+    by2: { label: "BAYERN 2", skin: "clara", hair: "loiro", style: "curto", number: " ", name: "", build: AD52 },
+    kahn: { kit: gk("#2f8f5a", "#141414"), label: "KAHN", skin: "clara", hair: "loiro", style: "espetado", number: " ", name: "", build: AD52 } })],
+  ["Manchester United 1998-99", team(MUN9899, {
+    mu1: { label: "UNITED 1", skin: "clara", hair: "loiro", style: "curto", number: " ", name: "", build: AD52 },
+    mu2: { label: "UNITED 2", skin: "negra", hair: "preto", style: "raspado", number: " ", name: "", build: AD52 },
+    mu3: { label: "UNITED 3", skin: "clara", hair: "castanho", style: "curto", number: " ", name: "", build: AD52 },
+    schmeichel: { kit: gk("#2f8a4a", "#141414"), label: "SCHMEICHEL", skin: "clara", hair: "loiro", style: "curto", number: " ", name: "", build: AD52 } })] ] };
 
 export const castL1Plain = (v) => Object.fromEntries(CASTS_L1[v].groups.flatMap(([, g]) => Object.entries(g).map(([k, t]) => [k, player(t.kit, t, { name: "", drawName: () => "" })])));
 

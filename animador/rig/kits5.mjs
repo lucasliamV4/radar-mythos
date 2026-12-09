@@ -97,3 +97,13 @@ export const POR22CR = kit({ ...POR22P, name: "", number: "7" });
 export const POR22GR = kit({ ...POR22P, name: "", number: "26" });
 export const SUI22A = kit({ base: "#f6f6f3", line: "#6b7079", shc: "#1d2430", sho: 0.16, hem: "#e1e2e5", collar: crew("#d52b1e", 8), cuff: "#d52b1e",
   name: "", number: " ", numStyle: { fill: "#d52b1e" }, shorts: shorts("#f6f6f3", "#d52b1e", "#6b7079"), sock: sock("#f6f6f3", "#d52b1e", "#8f98a3") });
+// #52 troca de camisas — França × Inglaterra (Colombes, 14/05/1931): França de azul com gola branca, Inglaterra de branco com calção escuro ·
+// Brasil × Inglaterra (Guadalajara, 07/06/1970): Brasil amarelo com gola verde e calção azul; Inglaterra de branco. Sem escudo nem marca.
+export const FRA31 = kit({ base: "#1f3f9a", line: "#0b1a48", shc: "#050d2a", sho: 0.28, hem: "#1b378a", collar: crew("#f4f4f0", 11), cuff: "#f4f4f0",
+  name: "", number: " ", numStyle: { fill: "#f4f4f0" }, shorts: shorts("#f4f4f0", "#f4f4f0", "#8a919c"), sock: sock("#c8102e", "#1f3f9a", "#5a0612") });
+export const ENG31 = kit({ base: "#f4f2ea", line: "#6a6a66", shc: "#2a2a28", sho: 0.16, hem: "#e2e0d8", collar: crew("#1b2a4e", 10), cuff: "#f4f2ea",
+  name: "", number: " ", numStyle: { fill: "#1b2a4e" }, shorts: shorts("#1b2a4e", "#1b2a4e", "#0a1224"), sock: sock("#1b2a4e", "#f4f2ea", "#0a1224") });
+export const BRA70 = kit({ base: "#f7d117", line: "#6b5a00", shc: "#3a2a00", sho: 0.2, hem: "#dcb800", collar: crew("#009b3a", 11), cuff: "#009b3a",
+  name: "", number: "10", numStyle: { fill: "#009b3a" }, shorts: shorts("#1f3f8a", "#f4f4f0", "#0d1f4a"), sock: sock("#f6f6f2", "#f6f6f2", "#7a8290") });
+export const ENG70 = kit({ base: "#f6f6f3", line: "#6b7079", shc: "#1d2430", sho: 0.16, hem: "#e1e2e5", collar: crew("#1b2a4e", 10), cuff: "#f6f6f3",
+  name: "", number: "6", numStyle: { fill: "#1b2a4e" }, shorts: shorts("#f6f6f3", "#1b2a4e", "#8a919c"), sock: sock("#f6f6f3", "#1b2a4e", "#8a919c") });
