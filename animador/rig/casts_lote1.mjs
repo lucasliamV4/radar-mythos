@@ -1,7 +1,7 @@
 // Elencos do lote 1 (roteiros 7–18): traços de fotos da época sobre o rosto estilizado do rig.
 import { BVB2223, MUN0304 } from "./kits2.mjs";
 import { M0523, SCP0203 } from "./kits3.mjs";
-import { PSG1314, AND1314, BRA50, URU50, BRA54, ZAI74, REF74, JUV0809, JUV0809C, RMA0809, CMR90, COL90, CAR99, PLY99, TEE_CREAM, SHIRT_DAD, BRA58, SWE58, MIL63W, MIL03W, MILHOME, MILHOME3, GRA92, BAR0405, CARDIGAN, TRACK, BRA14NEY, BRA14, BRA14C, GER14A, HOODIE, POR22, POR22CR, POR22GR, SUI22A, FRA31, ENG31, BRA70, ENG70, FRA02, KOR02, POR16CR, POR16CRX, POR16ED, POR16N, FRA16, MEDIC, ARG66, ENG66, REF66 } from "./kits5.mjs";
+import { PSG1314, AND1314, BRA50, URU50, BRA54, ZAI74, REF74, JUV0809, JUV0809C, RMA0809, CMR90, COL90, CAR99, PLY99, TEE_CREAM, SHIRT_DAD, BRA58, SWE58, MIL63W, MIL03W, MILHOME, MILHOME3, GRA92, BAR0405, CARDIGAN, TRACK, BRA14NEY, BRA14, BRA14C, GER14A, HOODIE, POR22, POR22CR, POR22GR, SUI22A, FRA31, ENG31, BRA70, ENG70, FRA02, KOR02, POR16CR, POR16CRX, POR16ED, POR16N, FRA16, MEDIC, ARG66, ENG66, REF66, FRA06Z, FRA06, ITA06, ENG06, WHT94, BRA94, ITA82, WHU96, WHU96_16, WHU96_10, KITMAN, REDG } from "./kits5.mjs";
 import { BAR8283, RMA8283, MUN9899, BAY99, BAY2223, TEE_YEL, COACH, SUIT, REF, gk, POR04, POR16, GRE04, BRA21, ARG21 } from "./kits4.mjs";
 import { player } from "./chars.mjs";
 const team = (kit, list) => Object.fromEntries(Object.entries(list).map(([k, t]) => [k, { kit, ...t }]));
@@ -246,6 +246,44 @@ CASTS_L1.p74_ronaldinho = { title: "RONALDINHO · 5 COISAS", groups: [
     bar3: { label: "BARÇA 3", skin: "clara", hair: "escuro", style: "curto", number: " ", build: AD52 } })],
   ["adversário", { gkA: { kit: gk("#2b2f38", "#f2c400", " "), label: "GOLEIRO", skin: "clara", hair: "escuro", style: "curto", build: AD52 } }],
   ["infância", { kid: { kit: TEE_YEL, label: "O MENINO (13)", skin: "negra", hair: "preto", style: "curto", build: { head: 1.0 }, note: "criança" } }] ] };
+
+// #18 · Zidane, final da Copa 2006 (Berlim, 09/07/2006): último jogo; cavadinha aos 7', cabeçada defendida, expulsão na prorrogação, passa ao lado da taça
+CASTS_L1.p18_zidane06 = { title: "FRANÇA × ITÁLIA · BERLIM 2006 · O ÚLTIMO JOGO", groups: [
+  ["França 2006", team(FRA06, { zidane: { kit: FRA06Z, label: "ZIDANE (34)", skin: "media", hair: "escuro", style: "careca", build: AD52, note: "capitão, último jogo" },
+    fr2: { label: "FRANÇA 2", skin: "negra", hair: "preto", style: "raspado", build: AD52 } })],
+  ["Itália 2006", team(ITA06, { def: { label: "ZAGUEIRO ITALIANO", skin: "clara", hair: "escuro", style: "raspado", beard: "barba", build: { ...AD52, sy: 1.25 }, note: "alto; não identificável" },
+    it2: { label: "ITÁLIA 2", skin: "clara", hair: "castanho", style: "curto", build: AD52 },
+    gkI: { kit: gk("#2b2f38", "#9aa3b2", " "), label: "GOLEIRO ITALIANO", skin: "clara", hair: "castanho", style: "curto", build: AD52 } })],
+  ["arbitragem", { ref: { kit: REF66, label: "ÁRBITRO", skin: "clara", hair: "castanho", style: "calvo", build: AD52 } }] ] };
+
+// #75 · ranking: as 5 comemorações mais malucas (Crouch 2006 · Klinsmann 1994 · Bebeto 1994 · Tardelli 1982 · Milla 1990). Só o protagonista de cada item é parecido; o resto é genérico.
+CASTS_L1.p75_comemora = { title: "RANKING · 5 COMEMORAÇÕES", groups: [
+  ["#5 Inglaterra 2006", team(ENG06, { crouch: { label: "CROUCH (25)", skin: "clara", hair: "castanho", style: "raspado", build: { ...AD52, sx: 0.98, sy: 1.42 }, note: "muito alto e magro" },
+    eng2: { label: "INGLATERRA 2", skin: "clara", hair: "loiro", style: "curto", build: AD52 } })],
+  ["#4 time inglês 1994", team(WHT94, { klins: { label: "KLINSMANN (29)", skin: "clara", hair: "loiro", style: "medio", build: AD52 },
+    tm2: { label: "COMPANHEIRO", skin: "clara", hair: "castanho", style: "curto", build: AD52 } })],
+  ["#3 Brasil 1994", team(BRA94, { bebeto: { label: "BEBETO (30)", skin: "media", hair: "preto", style: "curto", build: AD52 },
+    br2: { label: "BRASIL 2", skin: "negra", hair: "preto", style: "raspado", number: " ", build: AD52 },
+    br3: { label: "BRASIL 3", skin: "media", hair: "preto", style: "medio", number: " ", build: AD52 } })],
+  ["#2 Itália 1982", team(ITA82, { tardelli: { label: "TARDELLI (27)", skin: "media", hair: "escuro", style: "medio", build: AD52, note: "cabelo escuro cheio" } })],
+  ["#1 Camarões 1990", team(CMR90, { milla: { label: "ROGER MILLA (38)", skin: "negra", hair: "preto", style: "raspado", beard: "bigode", number: "9", build: AD52 } })] ] };
+
+// #76 · Futre exige a 10 (1996): só Futre é parecido; roupeiro, técnico e o companheiro são genéricos (sem nomes na tela).
+CASTS_L1.p76_futre = { title: "FUTRE · A CAMISA 10 · 1996", groups: [
+  ["time inglês 1996", team(WHU96, { futre: { label: "FUTRE (30)", skin: "clara", hair: "escuro", style: "medio", build: AD52, note: "cabelo escuro médio" },
+    futre16: { kit: WHU96_16, label: "FUTRE COM A 16", skin: "clara", hair: "escuro", style: "medio", build: AD52 },
+    futre10: { kit: WHU96_10, label: "FUTRE COM A 10", skin: "clara", hair: "escuro", style: "medio", build: AD52 },
+    mate: { kit: WHU96_10, label: "COMPANHEIRO DA 10", skin: "clara", hair: "castanho", style: "curto", build: AD52 } })],
+  ["comissão", { kitman: { kit: KITMAN, label: "ROUPEIRO", skin: "clara", hair: "grisalho", style: "calvo", build: AD52 },
+    boss: { kit: SUIT("#2a2f3a"), label: "TÉCNICO", skin: "clara", hair: "grisalho", style: "curto", build: AD52 } }] ] };
+
+// #83 · origem da regra do recuo (1992): todos genéricos (nenhum jogador real).
+CASTS_L1.p83_recuo = { title: "A REGRA DO RECUO · 1992", groups: [
+  ["time de branco", team(WHT94, { def1: { label: "ZAGUEIRO 1", skin: "clara", hair: "castanho", style: "curto", build: AD52 },
+    def2: { label: "ZAGUEIRO 2", skin: "negra", hair: "preto", style: "raspado", build: AD52 },
+    gk: { kit: gk("#2f8a3a", "#1a5a24", " "), label: "GOLEIRO", skin: "clara", hair: "loiro", style: "medio", build: AD52 } })],
+  ["time de vermelho", team(REDG, { att: { label: "ATACANTE", skin: "media", hair: "preto", style: "medio", build: AD52 } })],
+  ["arbitragem", { ref: { kit: REF66, label: "ÁRBITRO", skin: "clara", hair: "grisalho", style: "calvo", build: AD52 } }] ] };
 
 export const castL1Plain = (v) => Object.fromEntries(CASTS_L1[v].groups.flatMap(([, g]) => Object.entries(g).map(([k, t]) => [k, player(t.kit, t, { name: "", drawName: () => "" })])));
 

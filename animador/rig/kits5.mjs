@@ -133,3 +133,32 @@ export const ENG66 = kit({ base: "#f4f2ea", line: "#6a6a66", shc: "#2a2a28", sho
   name: "", number: " ", numStyle: { fill: "#1b2a4e" }, shorts: shorts("#1b2a4e", "#1b2a4e", "#0a1224"), sock: sock("#f4f2ea", "#f4f2ea", "#8a919c") });
 export const REF66 = kit({ base: "#141414", line: "#000", shc: "#000", sho: 0.3, hem: "#0e0e0e", collar: crew("#f2f2ef", 7), cuff: "#141414",
   name: "", number: " ", numStyle: { fill: "#fff" }, shorts: shorts("#141414", "#141414", "#000"), sock: sock("#141414", "#141414", "#000") });
+// #18 Zidane, final da Copa 2006 (Berlim, 09/07/2006): França de branco (camisa da final), Itália de azul com calção branco. Sem escudo nem marca.
+const FRA06P = { base: "#f4f4f0", line: "#6a6f78", shc: "#2a2d34", sho: 0.16, hem: "#e2e4e8", collar: crew("#1a3c8f", 9, "#d0213a"), cuff: "#1a3c8f",
+  front: [{ pts: rect(-1.55, -1.35, -0.4, 1.3), fill: "#1a3c8f" }, { pts: rect(1.35, 1.55, -0.4, 1.3), fill: "#d0213a" }], name: "", numStyle: { fill: "#1a3c8f" },
+  shorts: shorts("#f4f4f0", "#1a3c8f", "#8a919c"), sock: sock("#f4f4f0", "#1a3c8f", "#8a919c") };
+export const FRA06Z = kit({ ...FRA06P, number: "10", armband: "#1a3c8f" });
+export const FRA06 = kit({ ...FRA06P, number: " " });
+export const ITA06 = kit({ base: "#1f4fa8", line: "#0a1f4a", shc: "#04102a", sho: 0.28, rim: "#8fb0f0", rimo: 0.3, hem: "#1b469a", collar: crew("#f4f4f0", 8), cuff: "#1f4fa8",
+  name: "", number: " ", numStyle: { fill: "#f4f4f0" }, shorts: shorts("#f4f4f0", "#1f4fa8", "#8a919c"), sock: sock("#1f4fa8", "#f4f4f0", "#0a1f4a") });
+// #75 ranking de comemorações. Sem escudo, patrocinador ou marca.
+// Inglaterra 2006 (branca, calção azul-marinho) · time inglês de 1994 de branco e azul-marinho (genérico) · Brasil 1994 · Itália 1982
+export const ENG06 = kit({ base: "#f6f6f3", line: "#6b7079", shc: "#1d2430", sho: 0.16, hem: "#e1e2e5", collar: crew("#1b2a4e", 9), cuff: "#f6f6f3",
+  name: "", number: " ", numStyle: { fill: "#1b2a4e" }, shorts: shorts("#1b2a4e", "#c8102e", "#0b1428"), sock: sock("#f6f6f3", "#1b2a4e", "#7a8290") });
+export const WHT94 = kit({ base: "#f6f6f3", line: "#6b7079", shc: "#1d2430", sho: 0.16, hem: "#e1e2e5", collar: crew("#14204a", 10), cuff: "#14204a",
+  name: "", number: " ", numStyle: { fill: "#14204a" }, shorts: shorts("#14204a", "#f6f6f3", "#060c22"), sock: sock("#f6f6f3", "#14204a", "#7a8290") });
+export const BRA94 = kit({ base: "#f7d117", line: "#6b5a00", shc: "#3a2a00", sho: 0.2, hem: "#dcb800", collar: crew("#009b3a", 10), cuff: "#009b3a",
+  name: "", number: "7", numStyle: { fill: "#1f3f8a" }, shorts: shorts("#1f3f8a", "#f4f4f0", "#0d1f4a"), sock: sock("#f6f6f2", "#f6f6f2", "#7a8290") });
+export const ITA82 = kit({ base: "#2b5fb3", line: "#0d2552", shc: "#061633", sho: 0.28, rim: "#8fb0f0", rimo: 0.3, hem: "#2556a6", collar: crew("#2b5fb3", 9, "#f4f4f0"), cuff: "#2b5fb3",
+  name: "", number: "14", numStyle: { fill: "#f4f4f0" }, shorts: shorts("#f4f4f0", "#2b5fb3", "#8a919c"), sock: sock("#2b5fb3", "#f4f4f0", "#0d2552") });
+// #76 Futre no time inglês de 1996: corpo grená, mangas azul-celeste (cores do clube, sem escudo nem patrocinador). 16 e 10 nas costas.
+const WHUP = { base: "#7a1f3d", line: "#3a0716", shc: "#1e0008", sho: 0.28, rim: "#d77a98", rimo: 0.3, hem: "#6c1a36", collar: crew("#8fc6ea", 10), cuff: "#7a1f3d",
+  sleeve: (o) => `<path d="${o.SP("M-120,-140 L120,-140 L120,140 L-120,140 Z")}" fill="#8fc6ea"/><path d="${o.SP("M-120,-140 L120,-140 L120,-120 L-120,-120 Z")}" fill="#5e9cc4" fill-opacity="0.5"/>`,
+  name: "", numStyle: { fill: "#f4f4f0", stroke: "#3a0716", sw: 0.04 }, shorts: shorts("#f4f4f0", "#7a1f3d", "#8a919c"), sock: sock("#7a1f3d", "#8fc6ea", "#3a0716") };
+export const WHU96 = kit({ ...WHUP, number: " " });
+export const WHU96_16 = kit({ ...WHUP, number: "16" });
+export const WHU96_10 = kit({ ...WHUP, number: "10" });
+export const KITMAN = kit({ base: "#2a2f3a", line: "#0b0d14", shc: "#04060a", sho: 0.3, hem: "#232833", collar: crew("#2a2f3a", 9), cuff: "#2a2f3a", name: "", number: " ", numStyle: { fill: "#f4f4f0" }, shorts: shorts("#2a2f3a", "#2a2f3a", "#0b0d14"), sock: sock("#2a2f3a", "#2a2f3a", "#0b0d14") });
+// #83 regra do recuo: time genérico de vermelho (sem escudo, sem país)
+export const REDG = kit({ base: "#c8202a", line: "#5a0612", shc: "#2a0005", sho: 0.28, hem: "#b81a24", collar: crew("#f4f4f0", 9), cuff: "#f4f4f0",
+  name: "", number: " ", numStyle: { fill: "#f4f4f0" }, shorts: shorts("#f4f4f0", "#c8202a", "#8a919c"), sock: sock("#c8202a", "#f4f4f0", "#5a0612") });
